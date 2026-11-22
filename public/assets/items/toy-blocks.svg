@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <ellipse cx="60" cy="110" rx="45" ry="8" fill="#3D2E24" opacity="0.12" />
+  
+  <!-- Stack of 3 building blocks -->
+  <!-- Bottom Block: Blue -->
+  <rect x="25" y="70" width="70" height="35" rx="6" fill="#3B82F6" stroke="#1E3A8A" stroke-width="2.5" />
+  <rect x="30" y="74" width="60" height="8" rx="2" fill="#60A5FA" opacity="0.6" />
+  <text x="60" y="94" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#FFFFFF" text-anchor="middle">A</text>
+
+  <!-- Middle Block: Yellow -->
+  <rect x="35" y="38" width="50" height="32" rx="5" fill="#FBBF24" stroke="#B45309" stroke-width="2.5" />
+  <rect x="40" y="42" width="40" height="6" rx="2" fill="#FDE68A" opacity="0.6" />
+  <text x="60" y="60" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#78350F" text-anchor="middle">B</text>
+
+  <!-- Top Roof Block: Red Triangle -->
+  <polygon points="60,6 35,38 85,38" fill="#EF4444" stroke="#991B1B" stroke-width="2.5" stroke-linejoin="round" />
+  <circle cx="60" cy="24" r="5" fill="#FDE047" />
+</svg>

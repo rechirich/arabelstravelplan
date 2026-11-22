@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 400" width="240" height="400">
+  <!-- Om Donis: Friendly smiling uncle in Jogja -->
+  <ellipse cx="120" cy="385" rx="65" ry="12" fill="#3D2E24" opacity="0.12" />
+  
+  <!-- Sneakers -->
+  <ellipse cx="95" cy="378" rx="18" ry="10" fill="#FFFFFF" stroke="#3D2E24" stroke-width="2.5" />
+  <ellipse cx="145" cy="378" rx="18" ry="10" fill="#FFFFFF" stroke="#3D2E24" stroke-width="2.5" />
+  <path d="M 82 376 L 108 376" stroke="#3B82F6" stroke-width="3" />
+  <path d="M 132 376 L 158 376" stroke="#3B82F6" stroke-width="3" />
+
+  <!-- Chino Pants (Beige) -->
+  <path d="M 80 230 L 75 365 L 110 365 L 118 260 L 122 260 L 130 365 L 165 365 L 160 230 Z" fill="#D4B996" stroke="#3D2E24" stroke-width="2.5" stroke-linejoin="round" />
+
+  <!-- Modern Batik / Casual Linen Shirt (Warm Terracotta / Marooon) -->
+  <path d="M 70 120 L 40 180 L 62 188 L 68 240 L 172 240 L 178 188 L 200 180 L 170 120 Z" fill="#993B2B" stroke="#3D2E24" stroke-width="2.5" stroke-linejoin="round" />
+  <!-- Subtle pattern motif -->
+  <circle cx="100" cy="160" r="3" fill="#E8B44F" opacity="0.8" />
+  <circle cx="140" cy="160" r="3" fill="#E8B44F" opacity="0.8" />
+  <circle cx="120" cy="190" r="3" fill="#E8B44F" opacity="0.8" />
+  <circle cx="95" cy="215" r="3" fill="#E8B44F" opacity="0.8" />
+  <circle cx="145" cy="215" r="3" fill="#E8B44F" opacity="0.8" />
+
+  <!-- Left Arm (Hand in pocket) -->
+  <rect x="42" y="180" width="16" height="35" rx="8" fill="#E8BD9A" stroke="#3D2E24" stroke-width="2" />
+  <!-- Right Arm (Friendly waving) -->
+  <path d="M 175 145 Q 210 130 205 100" fill="none" stroke="#E8BD9A" stroke-width="16" stroke-linecap="round" />
+  <circle cx="205" cy="95" r="11" fill="#E8BD9A" stroke="#3D2E24" stroke-width="2" />
+
+  <!-- Neck -->
+  <rect x="110" y="105" width="20" height="22" fill="#E8BD9A" />
+
+  <!-- Head -->
+  <ellipse cx="120" cy="75" rx="42" ry="46" fill="#E8BD9A" stroke="#3D2E24" stroke-width="3" />
+  <circle cx="78" cy="75" r="9" fill="#E8BD9A" stroke="#3D2E24" stroke-width="2" />
+  <circle cx="162" cy="75" r="9" fill="#E8BD9A" stroke="#3D2E24" stroke-width="2" />
+
+  <!-- Hair (Neat black hair with side part) -->
+  <path d="M 76 65 C 75 25 165 25 164 65 C 150 45 135 42 120 42 C 100 42 85 45 76 65 Z" fill="#2E2B2A" stroke="#3D2E24" stroke-width="2" />
+
+  <!-- Eyes with friendly crow's feet and smile -->
+  <path d="M 95 68 Q 103 64 111 68" fill="none" stroke="#3D2E24" stroke-width="2.5" stroke-linecap="round" />
+  <path d="M 129 68 Q 137 64 145 68" fill="none" stroke="#3D2E24" stroke-width="2.5" stroke-linecap="round" />
+  <circle cx="103" cy="75" r="4.5" fill="#3D2E24" />
+  <circle cx="101" cy="73" r="1.5" fill="#FFFFFF" />
+  <circle cx="137" cy="75" r="4.5" fill="#3D2E24" />
+  <circle cx="135" cy="73" r="1.5" fill="#FFFFFF" />
+
+  <!-- Big happy smile -->
+  <path d="M 104 94 Q 120 108 136 94" fill="none" stroke="#3D2E24" stroke-width="3" stroke-linecap="round" />
+  <ellipse cx="94" cy="90" rx="5" ry="3.5" fill="#FFAAA6" opacity="0.6" />
+  <ellipse cx="146" cy="90" rx="5" ry="3.5" fill="#FFAAA6" opacity="0.6" />
+</svg>

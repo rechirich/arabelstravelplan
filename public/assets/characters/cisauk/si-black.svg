@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <!-- Shadow -->
+  <ellipse cx="100" cy="180" rx="45" ry="10" fill="#3D2E24" opacity="0.12" />
+  
+  <!-- Tiny Kitten Tail -->
+  <path d="M 132 154 C 155 150 168 132 165 118 C 162 108 152 116 148 130 C 144 142 135 152 128 155 Z" 
+        fill="#262529" stroke="#3D2E24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Petite Kitten Body -->
+  <ellipse cx="100" cy="142" rx="42" ry="34" fill="#262529" stroke="#3D2E24" stroke-width="2.5" />
+  
+  <!-- White Chest / Neck (Tuxedo Bib) -->
+  <path d="M 90 120 Q 100 115 110 120 Q 115 140 100 152 Q 85 140 90 120 Z" fill="#FFFFFF" stroke="#3D2E24" stroke-width="1.5" />
+
+  <!-- White Little Paws (Socks) -->
+  <ellipse cx="85" cy="172" rx="11" ry="7" fill="#FFFFFF" stroke="#3D2E24" stroke-width="2.5" />
+  <ellipse cx="115" cy="172" rx="11" ry="7" fill="#FFFFFF" stroke="#3D2E24" stroke-width="2.5" />
+  <line x1="82" y1="174" x2="82" y2="177" stroke="#3D2E24" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="87" y1="174" x2="87" y2="177" stroke="#3D2E24" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="112" y1="174" x2="112" y2="177" stroke="#3D2E24" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="117" y1="174" x2="117" y2="177" stroke="#3D2E24" stroke-width="1.5" stroke-linecap="round"/>
+
+  <!-- Large Cute Kitten Head -->
+  <ellipse cx="100" cy="85" rx="42" ry="36" fill="#262529" stroke="#3D2E24" stroke-width="2.5" />
+  
+  <!-- Big Ears -->
+  <path d="M 66 65 L 52 28 L 82 48 Z" fill="#262529" stroke="#3D2E24" stroke-width="2.5" stroke-linejoin="round" />
+  <path d="M 66 58 L 57 37 L 78 49 Z" fill="#FFAAA6" />
+  <path d="M 134 65 L 148 28 L 118 48 Z" fill="#262529" stroke="#3D2E24" stroke-width="2.5" stroke-linejoin="round" />
+  <path d="M 134 58 L 143 37 L 122 49 Z" fill="#FFAAA6" />
+
+  <!-- Big Sparkling Amber Eyes -->
+  <circle cx="84" cy="84" r="9" fill="#F4B942" stroke="#3D2E24" stroke-width="2" />
+  <circle cx="84" cy="84" r="5" fill="#1C1B1F" />
+  <circle cx="82" cy="81" r="2.5" fill="#FFFFFF" />
+  <circle cx="86" cy="86" r="1" fill="#FFFFFF" />
+
+  <circle cx="116" cy="84" r="9" fill="#F4B942" stroke="#3D2E24" stroke-width="2" />
+  <circle cx="116" cy="84" r="5" fill="#1C1B1F" />
+  <circle cx="114" cy="81" r="2.5" fill="#FFFFFF" />
+  <circle cx="118" cy="86" r="1" fill="#FFFFFF" />
+
+  <!-- Cute Nose & Mouth -->
+  <polygon points="100,92 97,88 103,88" fill="#FFAAA6" />
+  <path d="M 97 93 Q 100 97 103 93" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" />
+
+  <!-- White Whiskers on dark fur -->
+  <line x1="72" y1="90" x2="52" y2="87" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" />
+  <line x1="73" y1="94" x2="50" y2="95" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" />
+  <line x1="128" y1="90" x2="148" y2="87" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" />
+  <line x1="127" y1="94" x2="150" y2="95" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" />
+
+  <ellipse cx="70" cy="94" rx="5" ry="3.5" fill="#FFAAA6" opacity="0.4" />
+  <ellipse cx="130" cy="94" rx="5" ry="3.5" fill="#FFAAA6" opacity="0.4" />
+</svg>

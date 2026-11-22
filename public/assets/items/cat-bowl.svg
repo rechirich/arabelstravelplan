@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <!-- Cat Food Bowl -->
+  <ellipse cx="60" cy="95" rx="45" ry="12" fill="#3D2E24" opacity="0.15" />
+  
+  <!-- Outer Bowl -->
+  <path d="M 15 55 Q 15 90 60 90 Q 105 90 105 55 Z" fill="#F43F5E" stroke="#3D2E24" stroke-width="3" stroke-linejoin="round" />
+  <!-- Rim -->
+  <ellipse cx="60" cy="55" rx="45" ry="14" fill="#FB7185" stroke="#3D2E24" stroke-width="3" />
+  <!-- Inner Food (Delicious kibble / fish treats) -->
+  <ellipse cx="60" cy="56" rx="36" ry="10" fill="#92400E" />
+  
+  <!-- Food Bits / Fish shape -->
+  <ellipse cx="50" cy="55" rx="7" ry="4" fill="#D97706" />
+  <ellipse cx="65" cy="57" rx="8" ry="4.5" fill="#D97706" />
+  <ellipse cx="78" cy="54" rx="6" ry="3.5" fill="#B45309" />
+
+  <!-- Cute Paw Print on Front of Bowl -->
+  <ellipse cx="60" cy="74" rx="8" ry="6" fill="#FFFFFF" opacity="0.9" />
+  <circle cx="53" cy="65" r="2.5" fill="#FFFFFF" opacity="0.9" />
+  <circle cx="58" cy="63" r="2.5" fill="#FFFFFF" opacity="0.9" />
+  <circle cx="63" cy="63" r="2.5" fill="#FFFFFF" opacity="0.9" />
+  <circle cx="68" cy="65" r="2.5" fill="#FFFFFF" opacity="0.9" />
+</svg>

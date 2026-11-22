@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 360" width="240" height="360">
+  <!-- Rafael: 4yo classmate, slightly shy or playful smile -->
+  <ellipse cx="120" cy="340" rx="60" ry="12" fill="#3D2E24" opacity="0.12" />
+  
+  <!-- Shoes -->
+  <ellipse cx="95" cy="330" rx="18" ry="10" fill="#EF4444" stroke="#3D2E24" stroke-width="2.5" />
+  <ellipse cx="145" cy="330" rx="18" ry="10" fill="#EF4444" stroke="#3D2E24" stroke-width="2.5" />
+  
+  <!-- Shorts (Grey) -->
+  <path d="M 85 240 L 80 290 L 115 290 L 120 255 L 125 290 L 160 290 L 155 240 Z" fill="#6B7280" stroke="#3D2E24" stroke-width="2.5" stroke-linejoin="round" />
+  <!-- Legs -->
+  <rect x="85" y="290" width="20" height="35" rx="8" fill="#F2C59D" stroke="#3D2E24" stroke-width="2" />
+  <rect x="135" y="290" width="20" height="35" rx="8" fill="#F2C59D" stroke="#3D2E24" stroke-width="2" />
+
+  <!-- T-shirt (Orange with cute star) -->
+  <path d="M 75 160 L 60 200 L 80 208 L 85 245 L 155 245 L 160 208 L 180 200 L 165 160 Z" fill="#F97316" stroke="#3D2E24" stroke-width="2.5" stroke-linejoin="round" />
+  <!-- Star emblem on chest -->
+  <path d="M 120 185 L 123 192 L 130 193 L 125 198 L 127 205 L 120 201 L 113 205 L 115 198 L 110 193 L 117 192 Z" fill="#FDE047" stroke="#3D2E24" stroke-width="1.5"/>
+
+  <!-- Arms -->
+  <rect x="58" y="200" width="16" height="35" rx="8" fill="#F2C59D" stroke="#3D2E24" stroke-width="2" />
+  <circle cx="66" cy="240" r="9" fill="#F2C59D" stroke="#3D2E24" stroke-width="2" />
+  <rect x="166" y="200" width="16" height="35" rx="8" fill="#F2C59D" stroke="#3D2E24" stroke-width="2" />
+  <circle cx="174" cy="240" r="9" fill="#F2C59D" stroke="#3D2E24" stroke-width="2" />
+
+  <!-- Head -->
+  <rect x="110" y="140" width="20" height="22" fill="#F2C59D" />
+  <ellipse cx="120" cy="100" rx="46" ry="48" fill="#F2C59D" stroke="#3D2E24" stroke-width="3" />
+  
+  <circle cx="74" cy="102" r="10" fill="#F2C59D" stroke="#3D2E24" stroke-width="2" />
+  <circle cx="166" cy="102" r="10" fill="#F2C59D" stroke="#3D2E24" stroke-width="2" />
+
+  <!-- Hair (Black spiky/neat kid haircut) -->
+  <path d="M 72 85 C 72 45 168 45 168 85 C 160 62 145 60 120 60 C 95 60 80 62 72 85 Z" fill="#262529" stroke="#3D2E24" stroke-width="2" />
+  <path d="M 90 70 L 105 85 L 115 72 L 130 85 L 145 70" fill="none" stroke="#262529" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Eyes & Eyebrows -->
+  <path d="M 94 90 Q 102 87 110 90" fill="none" stroke="#3D2E24" stroke-width="2.5" stroke-linecap="round" />
+  <path d="M 130 90 Q 138 87 146 90" fill="none" stroke="#3D2E24" stroke-width="2.5" stroke-linecap="round" />
+  <circle cx="102" cy="101" r="5" fill="#3D2E24" />
+  <circle cx="100" cy="99" r="1.5" fill="#FFFFFF" />
+  <circle cx="138" cy="101" r="5" fill="#3D2E24" />
+  <circle cx="136" cy="99" r="1.5" fill="#FFFFFF" />
+
+  <!-- Gentle friendly smile -->
+  <path d="M 108 118 Q 120 128 132 118" fill="none" stroke="#3D2E24" stroke-width="3" stroke-linecap="round" />
+  <ellipse cx="94" cy="114" rx="6" ry="4" fill="#FFAAA6" opacity="0.6" />
+  <ellipse cx="146" cy="114" rx="6" ry="4" fill="#FFAAA6" opacity="0.6" />
+</svg>

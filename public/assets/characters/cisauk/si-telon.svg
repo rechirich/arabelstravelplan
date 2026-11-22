@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <filter id="soft-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#5a4033" flood-opacity="0.15"/>
+    </filter>
+  </defs>
+  <!-- Shadow -->
+  <ellipse cx="100" cy="180" rx="55" ry="12" fill="#3D2E24" opacity="0.12" />
+  
+  <!-- Tail -->
+  <path d="M 145 150 C 175 140 185 105 170 95 C 160 88 152 105 155 125 C 156 135 150 148 140 155 Z" 
+        fill="#FFFFFF" stroke="#3D2E24" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  <!-- Tail orange tip -->
+  <path d="M 170 95 C 160 88 154 98 160 110 C 168 112 178 102 170 95 Z" fill="#F49D37" />
+
+  <!-- Body -->
+  <ellipse cx="100" cy="135" rx="52" ry="42" fill="#FFFFFF" stroke="#3D2E24" stroke-width="3" />
+  <!-- Orange patch on back -->
+  <path d="M 120 110 C 145 118 152 140 138 155 C 125 150 120 130 120 110 Z" fill="#F49D37" />
+  <!-- Black patch on back -->
+  <path d="M 60 115 C 50 130 52 150 70 156 C 65 140 68 125 60 115 Z" fill="#2E2B2A" />
+
+  <!-- Paws (Front) -->
+  <ellipse cx="82" cy="170" rx="14" ry="9" fill="#FFFFFF" stroke="#3D2E24" stroke-width="3" />
+  <ellipse cx="118" cy="170" rx="14" ry="9" fill="#FFFFFF" stroke="#3D2E24" stroke-width="3" />
+  <line x1="78" y1="172" x2="78" y2="176" stroke="#3D2E24" stroke-width="2" stroke-linecap="round"/>
+  <line x1="85" y1="172" x2="85" y2="176" stroke="#3D2E24" stroke-width="2" stroke-linecap="round"/>
+  <line x1="114" y1="172" x2="114" y2="176" stroke="#3D2E24" stroke-width="2" stroke-linecap="round"/>
+  <line x1="121" y1="172" x2="121" y2="176" stroke="#3D2E24" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Head -->
+  <ellipse cx="100" cy="80" rx="46" ry="38" fill="#FFFFFF" stroke="#3D2E24" stroke-width="3" />
+  
+  <!-- Left Ear -->
+  <path d="M 62 60 L 52 25 L 82 48 Z" fill="#F49D37" stroke="#3D2E24" stroke-width="3" stroke-linejoin="round" />
+  <path d="M 63 53 L 57 33 L 76 46 Z" fill="#FFC899" />
+  <!-- Right Ear -->
+  <path d="M 138 60 L 148 25 L 118 48 Z" fill="#2E2B2A" stroke="#3D2E24" stroke-width="3" stroke-linejoin="round" />
+  <path d="M 137 53 L 143 33 L 124 46 Z" fill="#585250" />
+
+  <!-- Head Patches -->
+  <!-- Orange right forehead patch -->
+  <path d="M 92 45 C 90 60 115 62 125 50 C 135 55 142 68 140 78 C 145 68 140 50 120 44 Z" fill="#F49D37" />
+  <!-- Black left patch -->
+  <path d="M 58 75 C 56 60 70 50 80 46 C 72 55 70 70 60 78 Z" fill="#2E2B2A" />
+
+  <!-- Eyes (Happy curved eyes for gentle storybook feel) -->
+  <path d="M 75 78 Q 83 71 91 78" fill="none" stroke="#3D2E24" stroke-width="3.5" stroke-linecap="round" />
+  <path d="M 109 78 Q 117 71 125 78" fill="none" stroke="#3D2E24" stroke-width="3.5" stroke-linecap="round" />
+
+  <!-- Cute Pink Nose & Mouth -->
+  <polygon points="100,86 96,82 104,82" fill="#FF9494" />
+  <path d="M 96 87 Q 100 92 104 87" fill="none" stroke="#3D2E24" stroke-width="2.5" stroke-linecap="round" />
+  
+  <!-- Whiskers -->
+  <line x1="68" y1="84" x2="48" y2="80" stroke="#3D2E24" stroke-width="2" stroke-linecap="round" />
+  <line x1="69" y1="89" x2="46" y2="90" stroke="#3D2E24" stroke-width="2" stroke-linecap="round" />
+  <line x1="132" y1="84" x2="152" y2="80" stroke="#3D2E24" stroke-width="2" stroke-linecap="round" />
+  <line x1="131" y1="89" x2="154" y2="90" stroke="#3D2E24" stroke-width="2" stroke-linecap="round" />
+
+  <!-- Rosy Cheeks -->
+  <ellipse cx="68" cy="88" rx="6" ry="4" fill="#FFB4B4" opacity="0.6" />
+  <ellipse cx="132" cy="88" rx="6" ry="4" fill="#FFB4B4" opacity="0.6" />
+</svg>

@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="skyBali" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="70%" stop-color="#BAE6FD"/>
+      <stop offset="100%" stop-color="#FEF08A"/>
+    </linearGradient>
+    <linearGradient id="oceanGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0284C7"/>
+      <stop offset="60%" stop-color="#06B6D4"/>
+      <stop offset="100%" stop-color="#67E8F9"/>
+    </linearGradient>
+    <linearGradient id="sandGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FEF08A"/>
+      <stop offset="50%" stop-color="#FDE047"/>
+      <stop offset="100%" stop-color="#FCD34D"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Sky -->
+  <rect width="1600" height="900" fill="url(#skyBali)"/>
+
+  <!-- Bright Warm Tropical Sun -->
+  <circle cx="220" cy="180" r="70" fill="#FBBF24" opacity="0.9"/>
+  <circle cx="220" cy="180" r="95" fill="#FDE047" opacity="0.4"/>
+
+  <!-- Fluffy clouds -->
+  <ellipse cx="650" cy="150" rx="90" ry="40" fill="#FFFFFF" opacity="0.8"/>
+  <ellipse cx="720" cy="135" rx="70" ry="35" fill="#FFFFFF" opacity="0.8"/>
+  <ellipse cx="1200" cy="160" rx="100" ry="45" fill="#FFFFFF" opacity="0.8"/>
+
+  <!-- Gentle Ocean Horizon & Waves -->
+  <polygon points="0,420 1600,420 1600,600 0,600" fill="url(#oceanGrad)"/>
+  
+  <!-- Wave Foams -->
+  <path d="M 0,550 Q 200,530 400,550 T 800,550 T 1200,550 T 1600,550 L 1600,620 L 0,620 Z" fill="#E0F2FE" opacity="0.7"/>
+  <path d="M 0,580 Q 250,560 500,580 T 1000,580 T 1500,580 T 1600,580 L 1600,640 L 0,640 Z" fill="#FFFFFF" opacity="0.8"/>
+
+  <!-- Soft Golden Sandy Beach -->
+  <polygon points="0,600 1600,600 1600,900 0,900" fill="url(#sandGrad)"/>
+
+  <!-- Coconut Palm Tree on Left -->
+  <g transform="translate(100, 160)">
+    <!-- Curved Trunk -->
+    <path d="M 30,550 Q 70,300 40,160 Q 20,300 -10,550 Z" fill="#78350F" stroke="#451A03" stroke-width="3"/>
+    <!-- Fronds -->
+    <path d="M 35,160 Q 150,90 240,190" fill="none" stroke="#15803D" stroke-width="12" stroke-linecap="round"/>
+    <path d="M 35,160 Q 70,50 110,30" fill="none" stroke="#16A34A" stroke-width="12" stroke-linecap="round"/>
+    <path d="M 35,160 Q -60,60 -110,120" fill="none" stroke="#15803D" stroke-width="12" stroke-linecap="round"/>
+    <path d="M 35,160 Q -80,140 -120,240" fill="none" stroke="#22C55E" stroke-width="12" stroke-linecap="round"/>
+    <path d="M 35,160 Q 120,130 180,240" fill="none" stroke="#22C55E" stroke-width="12" stroke-linecap="round"/>
+    <!-- Coconuts -->
+    <circle cx="30" cy="175" r="14" fill="#451A03"/>
+    <circle cx="48" cy="180" r="14" fill="#451A03"/>
+  </g>
+
+  <!-- Colorful Beach Umbrella & Mat on Right -->
+  <g transform="translate(1320, 520)">
+    <polygon points="0,170 120,130 180,230 60,270" fill="#F43F5E" opacity="0.8"/>
+    <!-- Umbrella Pole -->
+    <line x1="50" y1="210" x2="10" y2="20" stroke="#78350F" stroke-width="6" stroke-linecap="round"/>
+    <!-- Umbrella Canopy -->
+    <path d="M -70,30 Q 10,-40 90,30 Z" fill="#FBBF24" stroke="#D97706" stroke-width="3"/>
+    <path d="M -30,22 Q 10,-40 50,22 Z" fill="#EF4444"/>
+    <circle cx="10" cy="-40" r="5" fill="#DC2626"/>
+  </g>
+
+  <!-- Colorful Seashells on sand -->
+  <g class="seashell" transform="translate(480, 750)">
+    <path d="M 0,0 Q 15,-20 30,0 Q 15,10 0,0 Z" fill="#FB7185" stroke="#E11D48" stroke-width="2"/>
+    <line x1="15" y1="-18" x2="15" y2="4" stroke="#FFFFFF" stroke-width="1.5"/>
+  </g>
+  <g class="seashell" transform="translate(860, 780)">
+    <path d="M 0,0 Q 20,-25 40,0 Q 20,15 0,0 Z" fill="#A78BFA" stroke="#7C3AED" stroke-width="2"/>
+    <line x1="20" y1="-22" x2="20" y2="7" stroke="#FFFFFF" stroke-width="1.5"/>
+  </g>
+  <g class="seashell" transform="translate(1120, 720)">
+    <circle cx="0" cy="0" r="14" fill="#FCD34D" stroke="#D97706" stroke-width="2"/>
+    <!-- Starfish -->
+    <polygon points="0,-12 4,-3 12,-3 6,2 8,11 0,6 -8,11 -6,2 -12,-3 -4,-3" fill="#F97316"/>
+  </g>
+</svg>

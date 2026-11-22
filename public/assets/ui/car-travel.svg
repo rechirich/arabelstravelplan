@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 120" width="200" height="120">
+  <!-- Cute Vintage Yellow Road-trip Car -->
+  <ellipse cx="100" cy="110" rx="80" ry="8" fill="#3D2E24" opacity="0.15" />
+  
+  <!-- Wheels -->
+  <circle cx="55" cy="95" r="18" fill="#1F2937" stroke="#3D2E24" stroke-width="2" />
+  <circle cx="55" cy="95" r="8" fill="#E5E7EB" />
+  <circle cx="145" cy="95" r="18" fill="#1F2937" stroke="#3D2E24" stroke-width="2" />
+  <circle cx="145" cy="95" r="8" fill="#E5E7EB" />
+
+  <!-- Lower Body -->
+  <rect x="25" y="60" width="150" height="35" rx="10" fill="#FACC15" stroke="#854D0E" stroke-width="3" />
+  
+  <!-- Upper Cabin -->
+  <path d="M 45 60 L 65 30 L 135 30 L 155 60 Z" fill="#FDE047" stroke="#854D0E" stroke-width="3" stroke-linejoin="round" />
+  <!-- Windows -->
+  <polygon points="68,34 94,34 94,56 54,56" fill="#93C5FD" stroke="#60A5FA" stroke-width="2" />
+  <polygon points="102,34 130,34 144,56 102,56" fill="#93C5FD" stroke="#60A5FA" stroke-width="2" />
+  
+  <!-- Luggage on Roof -->
+  <rect x="75" y="18" width="50" height="12" rx="3" fill="#FB7185" stroke="#9F1239" stroke-width="2" />
+  <rect x="85" y="8" width="30" height="10" rx="2" fill="#38BDF8" stroke="#0369A1" stroke-width="2" />
+  <line x1="68" y1="30" x2="132" y2="30" stroke="#854D0E" stroke-width="2.5" />
+
+  <!-- Headlight -->
+  <ellipse cx="174" cy="74" rx="4" ry="7" fill="#FEF08A" stroke="#CA8A04" stroke-width="1.5" />
+  <!-- Taillight -->
+  <ellipse cx="26" cy="74" rx="3" ry="6" fill="#EF4444" stroke="#991B1B" stroke-width="1.5" />
+</svg>

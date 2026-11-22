@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 120" width="200" height="120">
+  <!-- Cute Rounded Cartoon Airplane for long trip (e.g. to Bali!) -->
+  <!-- Shadow -->
+  <ellipse cx="100" cy="112" rx="70" ry="6" fill="#3D2E24" opacity="0.1" />
+  
+  <!-- Tail Wing -->
+  <polygon points="40,25 20,55 50,55" fill="#EF4444" stroke="#991B1B" stroke-width="2.5" stroke-linejoin="round" />
+  
+  <!-- Main Fuselage -->
+  <ellipse cx="100" cy="65" rx="75" ry="24" fill="#FFFFFF" stroke="#3D2E24" stroke-width="3" />
+  <!-- Yellow body stripe -->
+  <path d="M 35 65 Q 100 70 170 65" fill="none" stroke="#FBBF24" stroke-width="7" />
+
+  <!-- Cockpit & Passenger Windows -->
+  <ellipse cx="150" cy="58" rx="8" ry="6" fill="#38BDF8" stroke="#0284C7" stroke-width="1.5" />
+  <circle cx="120" cy="58" r="4" fill="#38BDF8" stroke="#0284C7" stroke-width="1.5" />
+  <circle cx="95" cy="58" r="4" fill="#38BDF8" stroke="#0284C7" stroke-width="1.5" />
+  <circle cx="70" cy="58" r="4" fill="#38BDF8" stroke="#0284C7" stroke-width="1.5" />
+
+  <!-- Main Wing -->
+  <polygon points="80,68 120,68 100,105 70,105" fill="#3B82F6" stroke="#1D4ED8" stroke-width="2.5" stroke-linejoin="round" />
+  <!-- Propeller / nose cone -->
+  <ellipse cx="174" cy="65" rx="5" ry="10" fill="#EF4444" />
+</svg>

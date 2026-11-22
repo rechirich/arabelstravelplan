@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <!-- Shadow -->
+  <ellipse cx="100" cy="180" rx="54" ry="12" fill="#3D2E24" opacity="0.12" />
+  
+  <!-- Playful upright curved Tail -->
+  <path d="M 60 150 C 30 135 25 90 40 80 C 50 75 55 95 48 115 C 45 125 50 142 60 150 Z" 
+        fill="#FFFFFF" stroke="#3D2E24" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 40 80 C 50 75 53 85 45 98 C 36 94 33 85 40 80 Z" fill="#2E2B2A" />
+
+  <!-- Body -->
+  <ellipse cx="100" cy="136" rx="50" ry="40" fill="#FFFFFF" stroke="#3D2E24" stroke-width="3" />
+  <!-- Calico spots -->
+  <path d="M 75 110 C 60 120 62 145 80 150 C 85 135 85 120 75 110 Z" fill="#F49D37" />
+  <path d="M 125 115 C 140 125 138 148 120 152 C 115 140 118 122 125 115 Z" fill="#2E2B2A" />
+
+  <!-- Paws -->
+  <ellipse cx="80" cy="170" rx="13" ry="8" fill="#FFFFFF" stroke="#3D2E24" stroke-width="3" />
+  <ellipse cx="116" cy="170" rx="13" ry="8" fill="#FFFFFF" stroke="#3D2E24" stroke-width="3" />
+  <line x1="77" y1="172" x2="77" y2="175" stroke="#3D2E24" stroke-width="2" stroke-linecap="round"/>
+  <line x1="83" y1="172" x2="83" y2="175" stroke="#3D2E24" stroke-width="2" stroke-linecap="round"/>
+  <line x1="113" y1="172" x2="113" y2="175" stroke="#3D2E24" stroke-width="2" stroke-linecap="round"/>
+  <line x1="119" y1="172" x2="119" y2="175" stroke="#3D2E24" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Head -->
+  <ellipse cx="100" cy="82" rx="44" ry="36" fill="#FFFFFF" stroke="#3D2E24" stroke-width="3" />
+  
+  <!-- Left Ear -->
+  <path d="M 64 62 L 55 28 L 84 50 Z" fill="#2E2B2A" stroke="#3D2E24" stroke-width="3" stroke-linejoin="round" />
+  <path d="M 65 55 L 60 36 L 78 48 Z" fill="#585250" />
+  <!-- Right Ear -->
+  <path d="M 136 62 L 145 28 L 116 50 Z" fill="#F49D37" stroke="#3D2E24" stroke-width="3" stroke-linejoin="round" />
+  <path d="M 135 55 L 140 36 L 122 48 Z" fill="#FFC899" />
+
+  <!-- Face Patches -->
+  <path d="M 62 55 C 65 70 54 82 58 88 C 50 80 50 65 62 55 Z" fill="#F49D37" />
+  <path d="M 138 55 C 135 70 146 82 142 88 C 150 80 150 65 138 55 Z" fill="#2E2B2A" />
+
+  <!-- Curious round eyes -->
+  <circle cx="82" cy="80" r="7" fill="#ECA72C" stroke="#3D2E24" stroke-width="2" />
+  <circle cx="82" cy="80" r="3.5" fill="#2E2B2A" />
+  <circle cx="80" cy="78" r="1.5" fill="#FFFFFF" />
+
+  <circle cx="118" cy="80" r="7" fill="#ECA72C" stroke="#3D2E24" stroke-width="2" />
+  <circle cx="118" cy="80" r="3.5" fill="#2E2B2A" />
+  <circle cx="116" cy="78" r="1.5" fill="#FFFFFF" />
+
+  <!-- Nose & Mouth -->
+  <polygon points="100,88 96,84 104,84" fill="#FF9494" />
+  <path d="M 96 90 Q 100 95 104 90" fill="none" stroke="#3D2E24" stroke-width="2" stroke-linecap="round" />
+
+  <!-- Whiskers -->
+  <line x1="70" y1="88" x2="52" y2="85" stroke="#3D2E24" stroke-width="2" stroke-linecap="round" />
+  <line x1="71" y1="92" x2="50" y2="93" stroke="#3D2E24" stroke-width="2" stroke-linecap="round" />
+  <line x1="130" y1="88" x2="148" y2="85" stroke="#3D2E24" stroke-width="2" stroke-linecap="round" />
+  <line x1="129" y1="92" x2="150" y2="93" stroke="#3D2E24" stroke-width="2" stroke-linecap="round" />
+  
+  <ellipse cx="70" cy="92" rx="5" ry="3.5" fill="#FFB4B4" opacity="0.6" />
+  <ellipse cx="130" cy="92" rx="5" ry="3.5" fill="#FFB4B4" opacity="0.6" />
+</svg>

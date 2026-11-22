@@ -1,0 +1,232 @@
+/**
+ * Arabel's Traveling Plan - Game Configuration
+ * Easy to configure and expand destinations, costs, characters, and stickers.
+ */
+
+export const CONFIG = {
+  appName: "Arabel's Traveling Plan",
+  initialCoins: 10,
+  
+  // Destinations on the journey
+  destinations: [
+    {
+      id: 'cisauk',
+      name: 'Cisauk, Tangerang',
+      shortName: 'Cisauk',
+      title: 'Rumah Arabel',
+      description: 'Rumah dan halaman tercinta tempat Arabel tinggal bersama keluarga dan kucing-kucing manis.',
+      cost: 0,
+      unlockedByDefault: true,
+      familyMet: ['Mama', 'Papa', 'Bu Gun', 'Si Telon', 'Si Gemoy', 'Si Telin', 'Si Black'],
+      familyPreviewImages: [
+        'public/assets/characters/cisauk/mama.png',
+        'public/assets/characters/cisauk/papa.png',
+        'public/assets/characters/cisauk/bu-gun.png'
+      ],
+      bg: 'public/assets/backgrounds/rumah-cisauk.png',
+      coords: { x: 26, y: 56 }, // map/globe placement %
+      vehicle: 'car',
+      themeColor: '#10B981'
+    },
+    {
+      id: 'serang',
+      name: 'Serang, Banten',
+      shortName: 'Serang',
+      title: 'Rumah Sepupu',
+      description: 'Mengunjungi Mas Gavin, Mbak Adish, dan Mas Kinand untuk bermain bersama!',
+      cost: 10,
+      unlockedByDefault: false,
+      familyMet: ['Mas Gavin', 'Mbak Adish', 'Mas Kinand'],
+      familyPreviewImages: [
+        'public/assets/characters/serang/mas-gavin.png',
+        'public/assets/characters/serang/mbak-adish.png',
+        'public/assets/characters/serang/mas-kinand.png'
+      ],
+      bg: 'public/assets/backgrounds/serang.png',
+      coords: { x: 14, y: 48 },
+      vehicle: 'car',
+      themeColor: '#F59E0B',
+      activity: {
+        id: 'penalty',
+        title: 'Tendangan Penalti Sepak Bola',
+        instruction: 'Tendang bola ke gawang dan cetak gol melawan Mas Gavin, Mbak Adish, atau Mas Kinand!',
+        souvenirId: 'souvenir_serang',
+        souvenirName: 'Medali Sepak Bola Serang',
+        souvenirIcon: 'public/assets/items/bola.png',
+        rewardCoins: 15
+      }
+    },
+    {
+      id: 'magelang',
+      name: 'Magelang, Jawa Tengah',
+      shortName: 'Magelang',
+      title: 'Rumah Kungbah & Titit',
+      description: 'Mengunjungi Titit (Eyang Putri) dan Kungbah (Eyang Kakung) di kebun yang asri!',
+      cost: 20,
+      unlockedByDefault: false,
+      familyMet: ['Kungbah (Eyang Kakung)', 'Titit (Eyang Putri)'],
+      familyPreviewImages: [
+        'public/assets/characters/magelang/kungbah.png',
+        'public/assets/characters/magelang/titit.png'
+      ],
+      bg: 'public/assets/backgrounds/magelang.png',
+      coords: { x: 50, y: 58 },
+      vehicle: 'car',
+      themeColor: '#3B82F6',
+      activity: {
+        id: 'fruits',
+        title: 'Menghitung Buah di Kebun',
+        instruction: 'Hitung buah di pohon apel, jeruk, dan mangga bersama Kungbah & Titit!',
+        souvenirId: 'souvenir_magelang',
+        souvenirName: 'Keranjang Buah Magelang',
+        souvenirIcon: 'public/assets/items/tree-apple.png',
+        rewardCoins: 15
+      }
+    },
+    {
+      id: 'jogja',
+      name: 'D.I. Yogyakarta',
+      shortName: 'Jogja',
+      title: 'Rumah Oma & Opa (Babak Bonus)',
+      description: 'Babak bonus! Sapa Oma dan Opa di Yogyakarta untuk mendapatkan koin berkah!',
+      cost: 30,
+      unlockedByDefault: false,
+      familyMet: ['Oma', 'Opa', 'Om Donis'],
+      familyPreviewImages: [
+        'public/assets/characters/jogja/oma.png',
+        'public/assets/characters/jogja/opa.png'
+      ],
+      bg: 'public/assets/backgrounds/jogja.png',
+      coords: { x: 60, y: 64 },
+      vehicle: 'car',
+      themeColor: '#EC4899',
+      activity: {
+        id: 'bonus_greet',
+        title: 'Menyapa Oma & Opa (Bonus Koin)',
+        instruction: 'Ketuk Oma dan Opa untuk menyapa dan kumpulkan hingga 20 koin!',
+        souvenirId: 'souvenir_jogja',
+        souvenirName: 'Koin Berkah Oma & Opa',
+        souvenirIcon: 'public/assets/items/coin-motion.png',
+        rewardCoins: 20
+      }
+    },
+    {
+      id: 'bali',
+      name: 'Pulau Bali',
+      shortName: 'Bali',
+      title: 'Liburan Pantai Keluarga',
+      description: 'Liburan santai di pantai tropis, bermain air laut dan mencari kerang pelangi.',
+      cost: 40,
+      unlockedByDefault: false,
+      familyMet: ['Keluarga Arabel', 'Semua Sepupu & Eyang'],
+      familyPreviewImages: [
+        'public/assets/characters/arabel/arabel.png',
+        'public/assets/characters/cisauk/mama.png',
+        'public/assets/characters/cisauk/papa.png'
+      ],
+      bg: 'public/assets/backgrounds/bali-bg.svg',
+      coords: { x: 86, y: 66 },
+      vehicle: 'airplane',
+      themeColor: '#06B6D4',
+      activity: {
+        id: 'shells',
+        title: 'Mencari Kerang Pantai',
+        instruction: 'Ketuk kerang-kerang bercahaya di pasir pantai Bali!',
+        souvenirId: 'souvenir_bali',
+        souvenirName: 'Kerang Ajaib Pelangi',
+        souvenirIcon: 'public/assets/ui/map-pin.svg',
+        rewardCoins: 20
+      }
+    }
+  ],
+
+  // Stickers and Souvenirs that Arabel can collect
+  stickers: [
+    {
+      id: 'sticker_cat_food',
+      name: 'Stiker Kucing Kenyang',
+      desc: 'Diberikan saat Arabel memberi makan kucing dengan penuh kasih.',
+      icon: 'public/assets/items/cat-bowl.svg'
+    },
+    {
+      id: 'sticker_yarn_play',
+      name: 'Stiker Bola Ceria',
+      desc: 'Diberikan saat Arabel mengajak kucing bermain bola benang.',
+      icon: 'public/assets/items/yarn-ball.svg'
+    },
+    {
+      id: 'sticker_watering',
+      name: 'Stiker Bunga Tersenyum',
+      desc: 'Diberikan saat Arabel menyiram tanaman di halaman Cisauk.',
+      icon: 'public/assets/items/watering-can.svg'
+    },
+    {
+      id: 'sticker_tidy_toys',
+      name: 'Stiker Arabel Rajin',
+      desc: 'Diberikan saat Arabel merapikan mainan bersama Mama.',
+      icon: 'public/assets/items/toy-blocks.svg'
+    },
+    {
+      id: 'sticker_friends_sharing',
+      name: 'Stiker Sahabat Rukun',
+      desc: 'Diberikan saat Arabel bermain berbagi dan bergiliran bersama Reno & Rafael.',
+      icon: 'public/assets/characters/cisauk/reno.png'
+    },
+    {
+      id: 'souvenir_serang',
+      name: 'Menara Balok Serang',
+      desc: 'Kenang-kenangan bermain bersama Mas Gavin, Mbak Adish, dan Mas Kinand di Serang.',
+      icon: 'public/assets/items/toy-blocks.svg'
+    },
+    {
+      id: 'souvenir_magelang',
+      name: 'Keranjang Buah Magelang',
+      desc: 'Kenang-kenangan berkebun bersama Titit dan Kungbah di Magelang.',
+      icon: 'public/assets/items/cat-treat.svg'
+    },
+    {
+      id: 'souvenir_jogja',
+      name: 'Bakpia Manis Jogja',
+      desc: 'Kenang-kenangan menikmati camilan lezat bersama Oma, Opa, dan Om Donis.',
+      icon: 'public/assets/items/coin.svg'
+    },
+    {
+      id: 'souvenir_bali',
+      name: 'Kerang Ajaib Bali',
+      desc: 'Kenang-kenangan liburan seru di pantai Bali bersama seluruh keluarga tercinta.',
+      icon: 'public/assets/ui/map-pin.svg'
+    }
+  ],
+
+  // Cats available in Cisauk
+  cats: [
+    {
+      id: 'si-telon',
+      name: 'Si Telon',
+      subtitle: 'Kucing betina berbulu tiga warna',
+      icon: 'public/assets/characters/cisauk/si-telon.png',
+      sound: 'meow'
+    },
+    {
+      id: 'si-gemoy',
+      name: 'Si Gemoy',
+      subtitle: 'Kucing jantan abu-abu yang gembul',
+      icon: 'public/assets/characters/cisauk/si-gemoy.png',
+      sound: 'purr'
+    },
+    {
+      id: 'si-telin',
+      name: 'Si Telin',
+      subtitle: 'Saudara Si Telon yang manis',
+      icon: 'public/assets/characters/cisauk/si-telin.png',
+      sound: 'meow'
+    },
+    {
+      id: 'si-black',
+      name: 'Si Black',
+      subtitle: 'Anak Si Telin dengan leher dan kaki putih',
+      icon: 'public/assets/characters/cisauk/si-black.png',
+      sound: 'meow'
+    }
+  ]
+};

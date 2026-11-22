@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="skyJogja" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FED7AA"/>
+      <stop offset="50%" stop-color="#FFEDD5"/>
+      <stop offset="100%" stop-color="#FEF3C7"/>
+    </linearGradient>
+    <linearGradient id="terracottaFloor" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#EA580C"/>
+      <stop offset="100%" stop-color="#C2410C"/>
+    </linearGradient>
+    <linearGradient id="jogloRoof" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#9A3412"/>
+      <stop offset="100%" stop-color="#7C2D12"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Warm Evening Sky in Jogja -->
+  <rect width="1600" height="900" fill="url(#skyJogja)"/>
+
+  <!-- Distant Tropical Trees -->
+  <circle cx="200" cy="460" r="160" fill="#15803D" opacity="0.4"/>
+  <circle cx="1400" cy="450" r="170" fill="#15803D" opacity="0.4"/>
+
+  <!-- Traditional Javanese Joglo Pendopo -->
+  <!-- Upper trapezoid roof -->
+  <polygon points="560,110 1040,110 1140,240 460,240" fill="url(#jogloRoof)" stroke="#431407" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Middle extended roof eaves -->
+  <polygon points="430,240 1170,240 1340,380 260,380" fill="#C2410C" stroke="#7C2D12" stroke-width="5" stroke-linejoin="round"/>
+  
+  <!-- Wooden Carved Crown (Mamak / Genteng wuwungan) -->
+  <path d="M 540,110 Q 800,80 1060,110" fill="none" stroke="#D97706" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="800" cy="80" r="14" fill="#F59E0B" stroke="#78350F" stroke-width="3"/>
+
+  <!-- Carved Wooden Pillars (Soko Guru) -->
+  <rect x="360" y="380" width="28" height="290" rx="4" fill="#78350F" stroke="#451A03" stroke-width="3"/>
+  <rect x="580" y="380" width="24" height="290" rx="4" fill="#78350F" stroke="#451A03" stroke-width="3"/>
+  <rect x="1000" y="380" width="24" height="290" rx="4" fill="#78350F" stroke="#451A03" stroke-width="3"/>
+  <rect x="1212" y="380" width="28" height="290" rx="4" fill="#78350F" stroke="#451A03" stroke-width="3"/>
+
+  <!-- Javanese Hanging Brass Lanterns -->
+  <g transform="translate(680, 380)">
+    <line x1="0" y1="0" x2="0" y2="40" stroke="#78350F" stroke-width="3"/>
+    <ellipse cx="0" cy="55" rx="16" ry="16" fill="#FBBF24" stroke="#B45309" stroke-width="2"/>
+    <circle cx="0" cy="55" r="8" fill="#FFFBEB"/>
+  </g>
+  <g transform="translate(920, 380)">
+    <line x1="0" y1="0" x2="0" y2="40" stroke="#78350F" stroke-width="3"/>
+    <ellipse cx="0" cy="55" rx="16" ry="16" fill="#FBBF24" stroke="#B45309" stroke-width="2"/>
+    <circle cx="0" cy="55" r="8" fill="#FFFBEB"/>
+  </g>
+
+  <!-- Pendopo Stage / Raised Floor -->
+  <polygon points="200,660 1400,660 1600,900 0,900" fill="url(#terracottaFloor)"/>
+  
+  <!-- Terracotta Tile Grid -->
+  <line x1="200" y1="660" x2="1400" y2="660" stroke="#7C2D12" stroke-width="4"/>
+  <line x1="120" y1="730" x2="1480" y2="730" stroke="#9A3412" stroke-width="2"/>
+  <line x1="40" y1="810" x2="1560" y2="810" stroke="#9A3412" stroke-width="2"/>
+
+  <!-- Low Wooden Tea Table with Bakpia plate -->
+  <g id="tea-table" transform="translate(710, 680)">
+    <!-- Table top -->
+    <rect x="0" y="30" width="180" height="24" rx="8" fill="#78350F" stroke="#451A03" stroke-width="3"/>
+    <!-- Legs -->
+    <rect x="15" y="54" width="16" height="35" rx="4" fill="#78350F"/>
+    <rect x="149" y="54" width="16" height="35" rx="4" fill="#78350F"/>
+    
+    <!-- Plate with sweet Bakpia Jogja! -->
+    <ellipse cx="90" cy="28" rx="40" ry="12" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="2"/>
+    <circle cx="75" cy="25" r="8" fill="#FEF08A" stroke="#CA8A04" stroke-width="1.5"/>
+    <circle cx="90" cy="23" r="8" fill="#FEF08A" stroke="#CA8A04" stroke-width="1.5"/>
+    <circle cx="105" cy="25" r="8" fill="#FEF08A" stroke="#CA8A04" stroke-width="1.5"/>
+  </g>
+
+  <!-- Potted Frangipani / Kamboja -->
+  <g transform="translate(180, 640)">
+    <path d="M 0,50 L 50,50 L 40,90 L 10,90 Z" fill="#9A3412" stroke="#7C2D12" stroke-width="2"/>
+    <circle cx="25" cy="20" r="35" fill="#15803D"/>
+    <!-- White-yellow flower -->
+    <circle cx="20" cy="15" r="7" fill="#FFFFFF"/>
+    <circle cx="20" cy="15" r="3" fill="#FBBF24"/>
+  </g>
+</svg>

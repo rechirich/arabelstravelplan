@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="skyMagelang" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#93C5FD"/>
+      <stop offset="60%" stop-color="#BAE6FD"/>
+      <stop offset="100%" stop-color="#FEF3C7"/>
+    </linearGradient>
+    <linearGradient id="grassGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#86EFAC"/>
+      <stop offset="100%" stop-color="#4ADE80"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Sky with morning sunrise glow -->
+  <rect width="1600" height="900" fill="url(#skyMagelang)"/>
+
+  <!-- Morning Sun -->
+  <circle cx="1350" cy="180" r="70" fill="#FDE047" opacity="0.85"/>
+  <circle cx="1350" cy="180" r="95" fill="#FEF08A" opacity="0.4"/>
+
+  <!-- Distant Mountains (Merapi / Sumbing silhouette) -->
+  <polygon points="100,550 550,230 950,550" fill="#93C5FD" opacity="0.6"/>
+  <polygon points="650,550 1100,280 1550,550" fill="#A5B4FC" opacity="0.5"/>
+
+  <!-- Soft Green Hills (Magelang countryside) -->
+  <path d="M 0,550 Q 400,420 800,520 T 1600,480 L 1600,900 L 0,900 Z" fill="#6EE7B7" opacity="0.8"/>
+  <path d="M 0,590 Q 500,490 1000,570 T 1600,540 L 1600,900 L 0,900 Z" fill="#34D399" opacity="0.9"/>
+
+  <!-- Borobudur stupa iconic silhouette in distance -->
+  <g fill="#475569" opacity="0.4" transform="translate(480, 420) scale(0.6)">
+    <!-- Base -->
+    <rect x="20" y="80" width="160" height="20" rx="4"/>
+    <rect x="40" y="65" width="120" height="15" rx="3"/>
+    <!-- Central Stupa dome -->
+    <path d="M 60,65 Q 100,10 140,65 Z"/>
+    <rect x="96" y="0" width="8" height="30" rx="2"/>
+  </g>
+
+  <!-- Rolling Lush Orchard Grass -->
+  <path d="M 0,660 Q 600,610 1600,660 L 1600,900 L 0,900 Z" fill="url(#grassGrad)"/>
+
+  <!-- Eyang Kungbah's Fruit Tree (Ripe Red & Yellow Mangoes/Apples for Arabel to pick!) -->
+  <g id="fruit-tree" transform="translate(150, 220)">
+    <!-- Trunk -->
+    <path d="M 230,460 C 235,320 210,240 180,180 C 190,240 270,300 270,460 Z" fill="#78350F" stroke="#451A03" stroke-width="4"/>
+    <!-- Foliage Layers -->
+    <circle cx="150" cy="180" r="100" fill="#15803D"/>
+    <circle cx="280" cy="160" r="110" fill="#16A34A"/>
+    <circle cx="210" cy="90" r="110" fill="#22C55E"/>
+    <circle cx="210" cy="170" r="90" fill="#4ADE80" opacity="0.7"/>
+
+    <!-- Juicy Fruits -->
+    <g class="fruit" transform="translate(140, 150)">
+      <circle cx="0" cy="0" r="15" fill="#EF4444"/>
+      <path d="M -3,-14 Q 0,-20 8,-17" fill="none" stroke="#15803D" stroke-width="3"/>
+    </g>
+    <g class="fruit" transform="translate(240, 120)">
+      <circle cx="0" cy="0" r="16" fill="#F59E0B"/>
+      <path d="M -3,-15 Q 0,-21 8,-18" fill="none" stroke="#15803D" stroke-width="3"/>
+    </g>
+    <g class="fruit" transform="translate(290, 190)">
+      <circle cx="0" cy="0" r="15" fill="#EF4444"/>
+      <path d="M -3,-14 Q 0,-20 8,-17" fill="none" stroke="#15803D" stroke-width="3"/>
+    </g>
+    <g class="fruit" transform="translate(190, 210)">
+      <circle cx="0" cy="0" r="16" fill="#F59E0B"/>
+      <path d="M -3,-15 Q 0,-21 8,-18" fill="none" stroke="#15803D" stroke-width="3"/>
+    </g>
+  </g>
+
+  <!-- Cozy Garden Bench & Stone Pavers -->
+  <ellipse cx="1180" cy="740" rx="200" ry="40" fill="#D1D5DB" stroke="#9CA3AF" stroke-width="3" opacity="0.7"/>
+  <!-- Wooden Gazebo Post on the Right -->
+  <rect x="1350" y="440" width="22" height="280" rx="4" fill="#92400E" stroke="#78350F" stroke-width="3"/>
+  <polygon points="1260,450 1480,450 1440,400 1300,400" fill="#B45309" stroke="#78350F" stroke-width="3"/>
+</svg>
