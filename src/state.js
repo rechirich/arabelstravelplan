@@ -16,7 +16,8 @@ class GameState {
   getDefaultState() {
     return {
       coins: CONFIG.initialCoins,
-      unlockedDestinations: ['cisauk'],
+      // Every trip is available from the start; coins remain rewards for activities.
+      unlockedDestinations: CONFIG.destinations.map(destination => destination.id),
       currentDestination: 'cisauk',
       stickers: [],
       activeCatId: 'si-telon',
@@ -38,6 +39,11 @@ class GameState {
         return {
           ...this.getDefaultState(),
           ...parsed,
+          // Migrate older saves so every destination stays available.
+          unlockedDestinations: [...new Set([
+            ...this.getDefaultState().unlockedDestinations,
+            ...(Array.isArray(parsed.unlockedDestinations) ? parsed.unlockedDestinations : [])
+          ])],
           stats: {
             ...this.getDefaultState().stats,
             ...(parsed.stats || {})
