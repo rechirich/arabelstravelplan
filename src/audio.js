@@ -1,7 +1,18 @@
 /**
  * Arabel's Traveling Plan - Web Audio API Synthesizer
- * Gentle, warm, kid-friendly sound effects and cheerful Children's Song Background Music.
+ * Gentle, kid-friendly sound effects and original location-inspired background music.
  */
+
+const LOCATION_MUSIC = {
+  cisauk: { bpm: 108, root: 60, scale: [0, 2, 4, 7, 9, 12, 14], voice: 'pluck', melody: [[4, .5], [4, .5], [5, 1], [2, 1], [4, .75], [5, .25], [4, 1], [2, 1], [0, 1], [2, .5], [4, .5], [2, 1], [5, .5], [4, .5], [2, 1], [0, 1]], bass: [0, 3, 4, 3] },
+  serang: { bpm: 96, root: 62, scale: [0, 2, 4, 7, 9, 12, 14], voice: 'bamboo', melody: [[0, 1], [2, .5], [4, .5], [5, 1], [4, 1], [2, 1], [0, .5], [2, .5], [4, 1], [2, .5], [0, .5], [5, 1], [4, 1], [2, .5], [4, .5], [0, 1]], bass: [0, 4, 3, 4] },
+  magelang: { bpm: 92, root: 60, scale: [0, 2, 4, 7, 9, 12, 14], voice: 'gamelan', melody: [[0, 1], [2, 1], [4, .5], [2, .5], [0, 1], [4, 1], [5, 1], [4, 1], [2, .5], [0, .5], [2, 1], [4, 1], [2, 1], [0, 1]], bass: [0, 4, 2, 4] },
+  jogja: { bpm: 88, root: 65, scale: [0, 2, 3, 7, 9, 12, 14], voice: 'gamelan', melody: [[4, 1], [2, .5], [1, .5], [0, 1], [1, 1], [4, 1], [5, .5], [4, .5], [2, 1], [0, 1], [2, .5], [4, .5], [2, 1], [0, 1]], bass: [0, 3, 4, 3] },
+  bali: { bpm: 116, root: 67, scale: [0, 2, 4, 7, 11, 12, 14], voice: 'gamelan-bright', melody: [[4, .5], [2, .5], [4, .5], [5, .5], [4, 1], [2, .5], [4, .5], [0, 1], [2, .5], [4, .5], [5, .5], [4, .5], [2, 1], [4, .5], [2, .5], [0, 1]], bass: [0, 4, 2, 4] },
+  bunaken: { bpm: 100, root: 64, scale: [0, 2, 4, 7, 9, 12, 14], voice: 'water', melody: [[0, 1], [4, .5], [5, .5], [4, 1], [2, 1], [0, .5], [2, .5], [4, 1], [5, 1], [4, .5], [2, .5], [0, 1], [2, .5], [4, .5], [2, 1], [0, 1]], bass: [0, 3, 4, 3] },
+  tokyo: { bpm: 98, root: 62, scale: [0, 2, 4, 7, 9, 12, 14], voice: 'koto', melody: [[4, .5], [5, .5], [4, 1], [2, 1], [0, .5], [2, .5], [4, 1], [5, 1], [4, .5], [2, .5], [0, 1], [2, 1], [4, .5], [5, .5], [4, 1], [2, 1]], bass: [0, 4, 2, 4] },
+  sahara: { bpm: 104, root: 57, scale: [0, 3, 5, 7, 10, 12, 15], voice: 'kalimba', melody: [[0, .5], [2, .5], [4, 1], [3, .5], [2, .5], [0, 1], [4, .5], [5, .5], [4, 1], [2, 1], [0, .5], [2, .5], [3, 1], [2, .5], [0, .5], [4, 1]], bass: [0, 3, 4, 3] }
+};
 
 class SoundManager {
   constructor() {
@@ -10,6 +21,8 @@ class SoundManager {
     this.bgmPlaying = false;
     this.bgmTimer = null;
     this.bgmGainNode = null;
+    this.musicLocation = 'cisauk';
+    this.bgmVoices = new Map();
 
     const saved = localStorage.getItem('arabel_sound_enabled');
     if (saved !== null) {
@@ -52,128 +65,110 @@ class SoundManager {
   }
 
   // ==========================================================================
-  // BACKGROUND MUSIC (BGM): Lagu Anak-Anak "Naik Kereta Api" & "Bintang Kecil"
-  // ==========================================================================
+  // LOCATION MUSIC: original, gentle motifs with different regional colors.
+  // Synthesized timbres are playful nods to local instruments, not samples.
 
-  startBGM() {
+  setLocationMusic(locationId) {
+    if (!LOCATION_MUSIC[locationId] || this.musicLocation === locationId) return;
+    this.musicLocation = locationId;
+    if (!this.bgmPlaying || !this.enabled) return;
+    this.cancelBgmVoices();
+    this.scheduleBgmLoop();
+  }
+
+  startBGM(locationId = this.musicLocation) {
+    if (LOCATION_MUSIC[locationId]) this.musicLocation = locationId;
     if (!this.enabled || this.bgmPlaying) return;
     this.init();
     if (!this.ctx) return;
-
     this.bgmPlaying = true;
     this.scheduleBgmLoop();
   }
 
   stopBGM() {
     this.bgmPlaying = false;
+    this.cancelBgmVoices();
+  }
+
+  cancelBgmVoices() {
     if (this.bgmTimer) {
       clearTimeout(this.bgmTimer);
       this.bgmTimer = null;
     }
+    const now = this.ctx?.currentTime || 0;
+    this.bgmVoices.forEach(({ oscillator, gain }) => {
+      try {
+        gain.gain.cancelScheduledValues(now);
+        gain.gain.setValueAtTime(Math.max(0.0001, gain.gain.value), now);
+        gain.gain.linearRampToValueAtTime(0.0001, now + 0.045);
+        oscillator.stop(now + 0.05);
+      } catch { /* A note may already have ended. */ }
+    });
+    this.bgmVoices.clear();
   }
 
   scheduleBgmLoop() {
     if (!this.bgmPlaying || !this.enabled || !this.ctx) return;
-
-    const beat = 0.28; // ~107 BPM cheerful tempo
-    const now = this.ctx.currentTime + 0.05;
-
-    // Frequencies (Hz)
-    const N = {
-      C3: 130.81, G3: 196.00, F3: 174.61, A3: 220.00,
-      C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00, A4: 440.00, B4: 493.88,
-      C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, A5: 880.00
-    };
-
-    // Part 1: "Naik Kereta Api" (Cheerful Indonesian Children's Theme)
-    const melody1 = [
-      // "Na-ik ke-re-ta a-pi tut tut tut"
-      [N.G4, 0.5], [N.C5, 0.75], [N.C5, 0.5], [N.C5, 0.5], [N.E5, 0.75], [N.D5, 0.5], [N.C5, 0.5], [N.D5, 0.5], [N.E5, 1.0],
-      // "Si-a-pa hen-dak tu-rut"
-      [N.C5, 0.5], [N.D5, 0.5], [N.E5, 0.5], [N.F5, 0.5], [N.G5, 0.75], [N.F5, 0.5], [N.E5, 0.5], [N.D5, 0.5], [N.C5, 1.0],
-      // "Ke Ban-dung Su-ra-ba-ya"
-      [N.G4, 0.5], [N.C5, 0.5], [N.D5, 0.5], [N.E5, 0.5], [N.F5, 0.5], [N.G5, 0.5], [N.E5, 0.5], [N.C5, 0.5], [N.D5, 1.0],
-      // "Bo-leh-lah na-ik de-ngan per-cu-ma"
-      [N.C5, 0.5], [N.D5, 0.5], [N.E5, 0.5], [N.F5, 0.5], [N.G5, 0.75], [N.E5, 0.5], [N.D5, 0.5], [N.C5, 1.5]
-    ];
-
-    // Part 2: "Bintang Kecil" (Gentle variation)
-    const melody2 = [
-      [N.C5, 0.75], [N.C5, 0.75], [N.G5, 0.75], [N.G5, 0.75], [N.A5, 0.75], [N.A5, 0.75], [N.G5, 1.5],
-      [N.F5, 0.75], [N.F5, 0.75], [N.E5, 0.75], [N.E5, 0.75], [N.D5, 0.75], [N.D5, 0.75], [N.C5, 1.5],
-      [N.G5, 0.75], [N.G5, 0.75], [N.F5, 0.75], [N.F5, 0.75], [N.E5, 0.75], [N.E5, 0.75], [N.D5, 1.5],
-      [N.C5, 0.75], [N.C5, 0.75], [N.G5, 0.75], [N.G5, 0.75], [N.A5, 0.75], [N.A5, 0.75], [N.G5, 1.5]
-    ];
-
-    const fullMelody = [...melody1, ...melody2];
-
-    let t = now;
-    fullMelody.forEach(([freq, dur]) => {
-      this.playMusicBoxNote(freq, t, dur * beat * 0.9);
-      t += dur * beat;
+    const theme = LOCATION_MUSIC[this.musicLocation] || LOCATION_MUSIC.cisauk;
+    const beat = 60 / theme.bpm;
+    const now = this.ctx.currentTime + 0.06;
+    let time = now;
+    theme.melody.forEach(([degree, beats]) => {
+      const semitone = theme.scale[degree];
+      const frequency = 440 * (2 ** ((theme.root + semitone + 12 - 69) / 12));
+      this.playBgmNote(frequency, time, beat * beats * 0.88, theme, 0.25);
+      time += beat * beats;
     });
 
-    // Gentle Bass Line
-    const bassChords = [
-      N.C3, N.G3, N.C3, N.F3, N.C3, N.G3, N.C3, N.G3,
-      N.C3, N.G3, N.C3, N.F3, N.C3, N.G3, N.C3, N.G3,
-      N.C3, N.F3, N.C3, N.G3, N.C3, N.F3, N.G3, N.C3
-    ];
-    let bt = now;
-    bassChords.forEach(freq => {
-      this.playBassNote(freq, bt, beat * 1.5);
-      bt += beat * 2;
+    const melodyDuration = time - now;
+    theme.bass.forEach((degree, index) => {
+      const semitone = theme.scale[degree];
+      const frequency = 440 * (2 ** ((theme.root + semitone - 12 - 69) / 12));
+      this.playBgmNote(frequency, now + index * beat * 4, beat * 2.8, theme, 0.105, true);
     });
-
-    const totalDuration = (t - now) * 1000;
-    this.bgmTimer = setTimeout(() => {
-      this.scheduleBgmLoop();
-    }, totalDuration - 50);
+    const bassDuration = beat * ((theme.bass.length - 1) * 4 + 2.8);
+    const phraseDuration = Math.max(melodyDuration, bassDuration);
+    this.bgmTimer = setTimeout(() => this.scheduleBgmLoop(), Math.max(1000, phraseDuration * 1000 - 80));
   }
 
-  playMusicBoxNote(freq, time, duration) {
+  playBgmNote(freq, time, duration, theme, amplitude, isBass = false) {
     if (!this.ctx || !this.bgmGainNode) return;
-
-    const osc = this.ctx.createOscillator();
+    const oscillator = this.ctx.createOscillator();
     const gain = this.ctx.createGain();
-
-    osc.type = 'sine';
-    osc.frequency.setValueAtTime(freq, time);
-
-    gain.gain.setValueAtTime(0.001, time);
-    gain.gain.linearRampToValueAtTime(0.3, time + 0.015);
-    gain.gain.exponentialRampToValueAtTime(0.001, time + duration);
-
-    osc.connect(gain);
+    const voice = theme.voice;
+    oscillator.type = isBass ? 'triangle' : ['bamboo', 'water'].includes(voice) ? 'sine' : 'triangle';
+    oscillator.frequency.setValueAtTime(freq, time);
+    const attack = voice === 'bamboo' ? 0.055 : 0.014;
+    const peak = amplitude * (isBass ? 0.8 : 1);
+    gain.gain.setValueAtTime(0.0001, Math.max(0, time - 0.01));
+    gain.gain.linearRampToValueAtTime(peak, time + attack);
+    gain.gain.exponentialRampToValueAtTime(0.0001, time + Math.max(0.09, duration));
+    oscillator.connect(gain);
     gain.connect(this.bgmGainNode);
+    oscillator.start(time);
+    oscillator.stop(time + duration + 0.025);
+    this.bgmVoices.set(oscillator, { oscillator, gain });
+    oscillator.onended = () => this.bgmVoices.delete(oscillator);
 
-    osc.start(time);
-    osc.stop(time + duration + 0.02);
+    if (!isBass && ['gamelan', 'gamelan-bright', 'koto', 'kalimba'].includes(voice)) {
+      const overtone = this.ctx.createOscillator();
+      const overtoneGain = this.ctx.createGain();
+      overtone.type = 'sine';
+      overtone.frequency.setValueAtTime(freq * (voice.startsWith('gamelan') ? 2.015 : 2), time);
+      overtoneGain.gain.setValueAtTime(0.0001, Math.max(0, time - 0.01));
+      overtoneGain.gain.linearRampToValueAtTime(peak * 0.16, time + attack);
+      overtoneGain.gain.exponentialRampToValueAtTime(0.0001, time + Math.max(0.08, duration * 0.6));
+      overtone.connect(overtoneGain);
+      overtoneGain.connect(this.bgmGainNode);
+      overtone.start(time);
+      overtone.stop(time + duration * 0.6 + 0.025);
+      this.bgmVoices.set(overtone, { oscillator: overtone, gain: overtoneGain });
+      overtone.onended = () => this.bgmVoices.delete(overtone);
+    }
   }
-
-  playBassNote(freq, time, duration) {
-    if (!this.ctx || !this.bgmGainNode) return;
-
-    const osc = this.ctx.createOscillator();
-    const gain = this.ctx.createGain();
-
-    osc.type = 'triangle';
-    osc.frequency.setValueAtTime(freq, time);
-
-    gain.gain.setValueAtTime(0.001, time);
-    gain.gain.linearRampToValueAtTime(0.18, time + 0.02);
-    gain.gain.exponentialRampToValueAtTime(0.001, time + duration);
-
-    osc.connect(gain);
-    gain.connect(this.bgmGainNode);
-
-    osc.start(time);
-    osc.stop(time + duration + 0.02);
-  }
-
-  // ==========================================================================
+  // ========================================================================
   // SOUND EFFECTS (SFX)
-  // ==========================================================================
+  // ========================================================================
 
   playPop() {
     if (!this.enabled) return;

@@ -19,6 +19,7 @@ import { renderJogjaScene } from './scenes/jogja.js';
 import { renderBaliScene } from './scenes/bali.js';
 import { renderBunakenScene } from './scenes/bunaken.js';
 import { renderTokyoScene } from './scenes/tokyo.js';
+import { renderSaharaScene } from './scenes/sahara.js';
 
 class GameApp {
   constructor() {
@@ -82,7 +83,7 @@ class GameApp {
     const toName = this.getLocationName(toId);
 
     // Island and international destinations use the airplane transition.
-    const flightDestinations = ['bali', 'bunaken', 'tokyo'];
+    const flightDestinations = ['bali', 'bunaken', 'tokyo', 'sahara'];
     const isFlight = flightDestinations.includes(fromId) || flightDestinations.includes(toId);
     const vehicle = isFlight ? 'airplane' : 'car';
 
@@ -105,6 +106,7 @@ class GameApp {
   renderCisauk() {
     this.currentView = 'cisauk';
     this.currentLocationId = 'cisauk';
+    sound.setLocationMusic('cisauk');
     if (this.topBarEl) {
       this.topBarEl.classList.remove('hidden');
     }
@@ -128,6 +130,7 @@ class GameApp {
   renderDestination(destId) {
     this.currentView = destId;
     this.currentLocationId = destId;
+    sound.setLocationMusic(destId);
     if (this.topBarEl) {
       this.topBarEl.classList.remove('hidden');
     }
@@ -156,6 +159,9 @@ class GameApp {
         break;
       case 'tokyo':
         renderTokyoScene(this.contentContainer, navCallbacks);
+        break;
+      case 'sahara':
+        renderSaharaScene(this.contentContainer, navCallbacks);
         break;
       default:
         this.renderCisauk();

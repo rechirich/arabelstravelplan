@@ -1,7 +1,7 @@
 /**
  * Scene: Interactive Travel Map of Indonesia and Japan
  * Specification:
- * - 2/3 Left Viewport: Illustrated travel map with Java, Bali, Bunaken and Tokyo.
+ * - 2/3 Left Viewport: Interactive globe with Indonesian, Japanese, and African destinations.
  * - Each location uses its specific landmark illustration:
  *   - Serang: Mercusuar Cikoneng / Anyer
  *   - Cisauk: Stasiun Kereta Cisauk
@@ -144,6 +144,24 @@ export function renderTravelMapScene(container, { onSelectDestination, onBackHom
       characters: [
         { name: 'Sushi', avatar: 'public/assets/ui/avatars/sushi-shop.svg', role: 'Restoran tradisional' },
         { name: 'Ramen', avatar: 'public/assets/ui/avatars/ramen-shop.svg', role: 'Restoran tradisional' }
+      ]
+    },
+    {
+      id: 'sahara',
+      name: 'Gurun Sahara, Afrika',
+      shortName: 'Sahara',
+      title: 'Safari Hitung Hewan Afrika',
+      landmark: 'public/assets/sahara/savannah.jpg',
+      landmarkName: 'Padang Savana Afrika',
+      description: 'Amati hewan-hewan Afrika di savana, hitung jumlahnya, dan jawab 10 soal untuk mengumpulkan koin.',
+      cost: 0,
+      coords: { x: 63, y: 40 },
+      geo: { lon: 12, lat: 23 },
+      vehicle: 'airplane',
+      characters: [
+        { name: 'Singa', avatar: 'public/assets/sahara/animals/animal-01.png', role: 'Raja savana' },
+        { name: 'Gajah', avatar: 'public/assets/sahara/animals/animal-02.png', role: 'Teman Afrika' },
+        { name: 'Jerapah', avatar: 'public/assets/sahara/animals/animal-03.png', role: 'Teman Afrika' }
       ]
     }
   ];

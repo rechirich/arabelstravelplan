@@ -187,6 +187,32 @@ export const CONFIG = {
         instruction: 'Pilih restoran dan ketuk bahan-bahan yang ingin Arabel nikmati.',
         restaurants: ['sushi', 'ramen']
       }
+    },
+    {
+      id: 'sahara',
+      name: 'Gurun Sahara, Afrika',
+      shortName: 'Sahara',
+      title: 'Safari Hitung Hewan Afrika',
+      description: 'Hitung kawanan satwa Afrika yang terlihat di padang savana. Jawab 10 soal dan kumpulkan koin!',
+      cost: 0,
+      unlockedByDefault: true,
+      familyMet: ['Singa', 'Gajah', 'Jerapah', 'Zebra'],
+      familyPreviewImages: [
+        'public/assets/sahara/animals/animal-01.png',
+        'public/assets/sahara/animals/animal-02.png',
+        'public/assets/sahara/animals/animal-03.png'
+      ],
+      bg: 'public/assets/sahara/savannah.jpg',
+      coords: { x: 55, y: 34 },
+      vehicle: 'airplane',
+      themeColor: '#D97706',
+      activity: {
+        id: 'sahara-counting',
+        title: 'Menghitung Hewan Afrika',
+        instruction: 'Hitung 1 sampai 5 hewan yang muncul. Ada 10 soal; setiap jawaban benar mendapat 1 koin.',
+        rounds: 10,
+        rewardCoinsPerCorrectAnswer: 1
+      }
     }
   ],
 

@@ -2,6 +2,10 @@ import * as THREE from '../vendor/three.module.js';
 
 const R = 3;
 const RAD = Math.PI / 180;
+const DEFAULT_FOV = 36;
+const MIN_ZOOM = 0.82;
+const MAX_ZOOM = 10;
+const MAX_SURFACE_EDGE = 16 * RAD;
 
 function geoVector(lon, lat, radius = R) {
   const phi = lat * RAD;
@@ -14,13 +18,47 @@ function geoVector(lon, lat, radius = R) {
 }
 
 function paletteFor(feature, latitude, longitude) {
-  if (Math.abs(latitude) > 68) return new THREE.Color('#eaf7fb');
-  if (latitude >= 12 && latitude <= 34 && (longitude >= -18 && longitude <= 55 || longitude >= 115 && longitude <= 150 || longitude >= -125 && longitude <= -105)) return new THREE.Color('#d9b56e');
-  if (Math.abs(latitude) < 18) return new THREE.Color('#71b951');
-  const colors = ['#67ad50', '#79b956', '#6da94b', '#86bd5c', '#75b34e'];
+  if (Math.abs(latitude) > 68) return new THREE.Color('#f5fcff');
+  if (latitude >= 12 && latitude <= 34 && ((longitude >= -18 && longitude <= 55) || (longitude >= 115 && longitude <= 150) || (longitude >= -125 && longitude <= -105))) return new THREE.Color('#f3d77a');
+  if (Math.abs(latitude) < 18) return new THREE.Color('#8fe079');
+  const colors = ['#8be276', '#a5e985', '#72d66f', '#c0ec83', '#78e0a2', '#b6e879', '#f2d77b'];
   const name = feature.properties?.NAME || feature.properties?.ADMIN || 'land';
   const hash = [...name].reduce((sum, char) => sum + char.charCodeAt(0), 0);
   return new THREE.Color(colors[hash % colors.length]);
+}
+
+function surfaceAngle(a, b) {
+  const latA = a.lat * RAD;
+  const latB = b.lat * RAD;
+  const deltaLon = (a.lon - b.lon) * RAD;
+  const cosine = Math.sin(latA) * Math.sin(latB) + Math.cos(latA) * Math.cos(latB) * Math.cos(deltaLon);
+  return Math.acos(THREE.MathUtils.clamp(cosine, -1, 1));
+}
+
+function addSphericalTriangle(buffers, triangle, color, depth = 0) {
+  const [a, b, c] = triangle;
+  const edgeAB = surfaceAngle(a, b);
+  const edgeBC = surfaceAngle(b, c);
+  const edgeCA = surfaceAngle(c, a);
+  if (depth < 6 && Math.max(edgeAB, edgeBC, edgeCA) > MAX_SURFACE_EDGE) {
+    const ab = { lon: (a.lon + b.lon) / 2, lat: (a.lat + b.lat) / 2 };
+    const bc = { lon: (b.lon + c.lon) / 2, lat: (b.lat + c.lat) / 2 };
+    const ca = { lon: (c.lon + a.lon) / 2, lat: (c.lat + a.lat) / 2 };
+    addSphericalTriangle(buffers, [a, ab, ca], color, depth + 1);
+    addSphericalTriangle(buffers, [ab, b, bc], color, depth + 1);
+    addSphericalTriangle(buffers, [ca, bc, c], color, depth + 1);
+    addSphericalTriangle(buffers, [ab, bc, ca], color, depth + 1);
+    return;
+  }
+
+  const start = buffers.positions.length / 3;
+  for (const coordinate of triangle) {
+    const point = geoVector(coordinate.lon, coordinate.lat, R + 0.045);
+    buffers.positions.push(point.x, point.y, point.z);
+    buffers.normals.push(point.x / point.length(), point.y / point.length(), point.z / point.length());
+    buffers.colors.push(color.r, color.g, color.b);
+  }
+  buffers.indices.push(start, start + 1, start + 2);
 }
 
 function unwrapRing(ring) {
@@ -60,24 +98,30 @@ function addPolygon(feature, coordinates, buffers) {
   const lon = center.lon / outer.length;
   const lat = center.lat / outer.length;
   const geometry = new THREE.ShapeGeometry(shape, 1);
-  const positions = geometry.attributes.position;
-  const offset = buffers.positions.length / 3;
   const color = paletteFor(feature, lat, lon);
-  for (let i = 0; i < positions.count; i++) {
-    const point = geoVector(positions.getX(i), positions.getY(i), R + 0.045);
-    buffers.positions.push(point.x, point.y, point.z);
-    buffers.normals.push(point.x / point.length(), point.y / point.length(), point.z / point.length());
-    buffers.colors.push(color.r, color.g, color.b);
-  }
+  const positions = geometry.attributes.position;
   const indices = geometry.index ? geometry.index.array : Array.from({ length: positions.count }, (_, i) => i);
-  for (const index of indices) buffers.indices.push(offset + index);
+  for (let i = 0; i + 2 < indices.length; i += 3) {
+    const triangle = [indices[i], indices[i + 1], indices[i + 2]].map(index => ({ lon: positions.getX(index), lat: positions.getY(index) }));
+    addSphericalTriangle(buffers, triangle, color);
+  }
   geometry.dispose();
 
-  // A fine, sunlit coastline follows the real polygon outline and makes the raised land edge legible.
-  const outline = unwrapRing(coordinates[0]);
-  const outlinePoints = outline.map(([x, y]) => geoVector(x, y, R + 0.052));
-  for (let i = 0; i < outlinePoints.length - 1; i++) {
-    buffers.coastlines.push(...outlinePoints[i].toArray(), ...outlinePoints[i + 1].toArray());
+  // Country and coastline outlines follow the supplied geographic polygon boundaries.
+  for (const rawRing of coordinates) {
+    const outline = unwrapRing(rawRing).map(([ringLon, ringLat]) => ({ lon: ringLon, lat: ringLat }));
+    for (let i = 0; i + 1 < outline.length; i++) {
+      const a = outline[i];
+      const b = outline[i + 1];
+      const segments = Math.max(1, Math.ceil(surfaceAngle(a, b) / MAX_SURFACE_EDGE));
+      for (let segment = 0; segment < segments; segment++) {
+        const t0 = segment / segments;
+        const t1 = (segment + 1) / segments;
+        const pointA = geoVector(a.lon + (b.lon - a.lon) * t0, a.lat + (b.lat - a.lat) * t0, R + 0.052);
+        const pointB = geoVector(a.lon + (b.lon - a.lon) * t1, a.lat + (b.lat - a.lat) * t1, R + 0.052);
+        buffers.coastlines.push(...pointA.toArray(), ...pointB.toArray());
+      }
+    }
   }
 }
 
@@ -87,52 +131,11 @@ function installLandGeometry(group, buffers) {
   geometry.setAttribute('normal', new THREE.Float32BufferAttribute(buffers.normals, 3));
   geometry.setAttribute('color', new THREE.Float32BufferAttribute(buffers.colors, 3));
   geometry.setIndex(buffers.indices);
-  const land = new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.94, metalness: 0, side: THREE.DoubleSide }));
-  land.castShadow = true;
-  land.receiveShadow = true;
+  const land = new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.88, metalness: 0, side: THREE.DoubleSide }));
   group.add(land);
   const coastGeometry = new THREE.BufferGeometry();
   coastGeometry.setAttribute('position', new THREE.Float32BufferAttribute(buffers.coastlines, 3));
-  group.add(new THREE.LineSegments(coastGeometry, new THREE.LineBasicMaterial({ color: '#bed47c', transparent: true, opacity: 0.7 })));
-}
-
-function addMountain(group, lon, lat, height, color = '#8eab59') {
-  const base = geoVector(lon, lat, R + 0.055);
-  const normal = base.clone().normalize();
-  const mountain = new THREE.Mesh(
-    new THREE.ConeGeometry(height * 0.55, height, 6, 1),
-    new THREE.MeshStandardMaterial({ color, roughness: 1, flatShading: true })
-  );
-  mountain.position.copy(base).addScaledVector(normal, height * 0.38);
-  mountain.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), normal);
-  mountain.castShadow = true;
-  group.add(mountain);
-  const snow = new THREE.Mesh(
-    new THREE.ConeGeometry(height * 0.19, height * 0.32, 6, 1),
-    new THREE.MeshStandardMaterial({ color: '#fff8e7', roughness: 0.9, flatShading: true })
-  );
-  snow.position.copy(base).addScaledVector(normal, height * 0.87);
-  snow.quaternion.copy(mountain.quaternion);
-  group.add(snow);
-}
-
-function addTree(group, lon, lat, scale = 0.09, palm = false) {
-  const base = geoVector(lon, lat, R + 0.054);
-  const normal = base.clone().normalize();
-  const trunk = new THREE.Mesh(
-    new THREE.CylinderGeometry(scale * 0.1, scale * 0.13, scale * 0.8, 5),
-    new THREE.MeshStandardMaterial({ color: palm ? '#9e6940' : '#725038', roughness: 1 })
-  );
-  trunk.position.copy(base).addScaledVector(normal, scale * 0.4);
-  trunk.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), normal);
-  group.add(trunk);
-  const crown = new THREE.Mesh(
-    palm ? new THREE.SphereGeometry(scale * 0.62, 5, 4) : new THREE.ConeGeometry(scale * 0.58, scale * 1.1, 5),
-    new THREE.MeshStandardMaterial({ color: palm ? '#269c54' : '#327849', roughness: 1, flatShading: true })
-  );
-  crown.position.copy(base).addScaledVector(normal, scale * 1.05);
-  crown.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), normal);
-  group.add(crown);
+  group.add(new THREE.LineSegments(coastGeometry, new THREE.LineBasicMaterial({ color: '#e9ffdc', transparent: true, opacity: 0.82 })));
 }
 
 function makeMarker(dest) {
@@ -142,9 +145,11 @@ function makeMarker(dest) {
   button.dataset.destination = dest.id;
   const offsets = {
     serang: [-34, -27], cisauk: [42, -30], magelang: [-38, 30],
-    jogja: [45, 34], bali: [55, -5], bunaken: [38, -17], tokyo: [36, -10]
+    jogja: [45, 34], bali: [55, -5], bunaken: [38, -17], tokyo: [36, -10], sahara: [-43, -25]
   };
   const [dx, dy] = offsets[dest.id] || [34, -20];
+  button.dataset.labelX = String(dx);
+  button.dataset.labelY = String(dy);
   button.style.setProperty('--label-x', `${dx}px`);
   button.style.setProperty('--label-y', `${dy}px`);
   button.innerHTML = `<span class="globe-marker-pin">${dest.id === 'cisauk' ? '🏠' : '📍'}</span><span class="globe-marker-leader" style="width:${Math.hypot(dx, dy)}px;transform:rotate(${Math.atan2(dy, dx)}rad)"></span><span class="globe-marker-badge"><span class="globe-marker-name">${dest.shortName}</span><span class="globe-marker-lock">${dest.unlocked ? '⭐' : '🔒'}</span></span>`;
@@ -154,18 +159,14 @@ function makeMarker(dest) {
 
 export function mountWorldGlobe(host, destinations, { onSelect, onUnlockStatus }) {
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color('#71d7df');
-  scene.fog = new THREE.Fog('#a4e6e4', 9, 18);
+  scene.background = new THREE.Color('#75e1e7');
 
-  const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 40);
+  const camera = new THREE.PerspectiveCamera(DEFAULT_FOV, 1, 0.1, 40);
   camera.position.set(0, 0, 9.2);
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.7));
-  renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.25;
+  renderer.toneMapping = THREE.NoToneMapping;
   renderer.domElement.className = 'world-globe-canvas';
   renderer.domElement.setAttribute('aria-label', 'Globe 3D yang dapat diputar untuk menjelajahi destinasi');
   host.appendChild(renderer.domElement);
@@ -175,24 +176,22 @@ export function mountWorldGlobe(host, destinations, { onSelect, onUnlockStatus }
   world.rotation.x = 7 * RAD;
   scene.add(world);
 
-  scene.add(new THREE.HemisphereLight('#f0ffff', '#627749', 2.05));
-  const keyLight = new THREE.DirectionalLight('#fff4d8', 3.1);
+  scene.add(new THREE.HemisphereLight('#f4ffff', '#b8d782', 1.8));
+  const keyLight = new THREE.DirectionalLight('#fff7df', 2.1);
   keyLight.position.set(-5, 7, 8);
-  keyLight.castShadow = true;
-  keyLight.shadow.mapSize.set(1024, 1024);
   scene.add(keyLight);
-  const fill = new THREE.DirectionalLight('#a2f5ff', 1.05);
+  const fill = new THREE.DirectionalLight('#b7f8ff', 0.85);
   fill.position.set(6, -2, 4);
   scene.add(fill);
 
   const ocean = new THREE.Mesh(
     new THREE.SphereGeometry(R, 64, 48),
-    new THREE.MeshPhysicalMaterial({ color: '#20b9c3', roughness: 0.48, metalness: 0.02, clearcoat: 0.3, clearcoatRoughness: 0.45 })
+    new THREE.MeshStandardMaterial({ color: '#22c7d2', roughness: 0.56, metalness: 0 })
   );
   world.add(ocean);
   const core = new THREE.Mesh(
     new THREE.SphereGeometry(R - 0.075, 48, 32),
-    new THREE.MeshStandardMaterial({ color: '#826246', roughness: 1 })
+    new THREE.MeshStandardMaterial({ color: '#0c99a9', roughness: 1 })
   );
   world.add(core);
 
@@ -211,24 +210,6 @@ export function mountWorldGlobe(host, destinations, { onSelect, onUnlockStatus }
     });
     installLandGeometry(countryLayer, buffers);
 
-    // Stylized terrain cues placed on real mountain ranges and rainforest regions.
-    [
-      [-72, -18, 0.65], [-74, -8, 0.54], [-71, 0, 0.48], [-75, 8, 0.38],
-      [-112, 39, 0.55], [-105, 46, 0.48], [-123, 50, 0.42],
-      [8, 46, 0.43], [12, 47, 0.38], [15, 46, 0.35],
-      [82, 29, 0.65], [87, 28, 0.58], [92, 28, 0.54], [77, 32, 0.5],
-      [43, 37, 0.43], [35, 32, 0.34], [138, 36, 0.34], [140, 37, 0.29],
-      [100, 5, 0.22], [117, -1, 0.2], [120, -3, 0.18], [125, 1, 0.2], [134, -4, 0.19]
-    ].forEach(([lon, lat, height]) => addMountain(countryLayer, lon, lat, height, lat > 60 ? '#f7f4e7' : '#91aa58'));
-
-    [
-      [-63, -4, true], [-59, -8, true], [-52, -2, true], [-66, 1, true],
-      [24, -2, true], [29, 1, true], [33, -4, true],
-      [103, 2, true], [110, 1, true], [117, -2, true], [121, 0, true], [126, -3, true],
-      [105, -6, true], [113, -7, true], [120, -8, true], [128, -3, true], [136, -5, true],
-      [145, -6, true], [150, -4, true], [154, -6, true],
-      [20, 58, false], [28, 62, false], [35, 56, false], [65, 58, false], [95, 60, false]
-    ].forEach(([lon, lat, palm]) => addTree(countryLayer, lon, lat, 0.095, palm));
   }).catch(error => {
     console.error(error);
     host.classList.add('globe-data-error');
@@ -245,7 +226,14 @@ export function mountWorldGlobe(host, destinations, { onSelect, onUnlockStatus }
       event.stopPropagation();
       onSelect(dest.id);
     });
-    return { element, vector, dest };
+    return {
+      element,
+      vector,
+      dest,
+      labelOffset: [Number(element.dataset.labelX), Number(element.dataset.labelY)],
+      badge: element.querySelector('.globe-marker-badge'),
+      leader: element.querySelector('.globe-marker-leader')
+    };
   });
 
   const zoomControls = document.createElement('div');
@@ -257,7 +245,7 @@ export function mountWorldGlobe(host, destinations, { onSelect, onUnlockStatus }
   zoomControls.addEventListener('click', event => {
     const direction = event.target.closest('[data-zoom]')?.dataset.zoom;
     if (!direction) return;
-    targetZoom = THREE.MathUtils.clamp(targetZoom + (direction === 'in' ? 0.14 : -0.14), 0.82, 1.5);
+    targetZoom = THREE.MathUtils.clamp(targetZoom * (direction === 'in' ? 1.25 : 0.8), MIN_ZOOM, MAX_ZOOM);
   });
 
   let activeMarker = 'serang';
@@ -282,11 +270,11 @@ export function mountWorldGlobe(host, destinations, { onSelect, onUnlockStatus }
     const dx = event.clientX - pointer.x;
     const dy = event.clientY - pointer.y;
     if (Math.abs(dx) + Math.abs(dy) > 2) pointer.moved = true;
-    const scale = 0.0052 / zoom;
+    const scale = 0.0052;
     world.rotation.y += dx * scale;
     world.rotation.x = THREE.MathUtils.clamp(world.rotation.x + dy * scale, -0.75, 0.75);
-    inertiaY = dx * scale;
-    inertiaX = dy * scale;
+    inertiaY = THREE.MathUtils.clamp(dx * scale * 0.5, -0.05, 0.05);
+    inertiaX = THREE.MathUtils.clamp(dy * scale * 0.5, -0.05, 0.05);
     pointer.x = event.clientX;
     pointer.y = event.clientY;
   });
@@ -323,15 +311,33 @@ export function mountWorldGlobe(host, destinations, { onSelect, onUnlockStatus }
       inertiaX *= 0.92;
     }
     zoom += (targetZoom - zoom) * 0.12;
-    world.scale.setScalar(zoom);
+    const worldScale = Math.min(zoom, 1);
+    world.scale.setScalar(worldScale);
+    const lensZoom = Math.max(zoom, 1);
+    camera.fov = 2 * Math.atan(Math.tan(DEFAULT_FOV * RAD / 2) / lensZoom) / RAD;
+    camera.updateProjectionMatrix();
     renderer.render(scene, camera);
-    markerRows.forEach(({ element, vector }) => {
-      projected.copy(vector).multiplyScalar(zoom).applyQuaternion(world.quaternion).project(camera);
+    markerRows.forEach(({ element, vector, labelOffset, badge, leader }) => {
+      projected.copy(vector).multiplyScalar(worldScale).applyQuaternion(world.quaternion).project(camera);
       const visible = projected.z < 1 && vector.clone().applyQuaternion(world.quaternion).dot(camera.position) > 0;
       element.style.display = visible ? 'flex' : 'none';
       if (!visible) return;
-      element.style.left = `${(projected.x * 0.5 + 0.5) * host.clientWidth}px`;
-      element.style.top = `${(-projected.y * 0.5 + 0.5) * host.clientHeight}px`;
+      const markerX = (projected.x * 0.5 + 0.5) * host.clientWidth;
+      const markerY = (-projected.y * 0.5 + 0.5) * host.clientHeight;
+      element.style.left = `${markerX}px`;
+      element.style.top = `${markerY}px`;
+
+      const [preferredX, preferredY] = labelOffset;
+      const halfBadgeWidth = (badge.offsetWidth || 88) / 2;
+      const halfBadgeHeight = (badge.offsetHeight || 22) / 2;
+      const badgeCenterX = THREE.MathUtils.clamp(markerX + 10 + preferredX, halfBadgeWidth + 5, host.clientWidth - halfBadgeWidth - 5);
+      const badgeCenterY = THREE.MathUtils.clamp(markerY + 10 + preferredY, halfBadgeHeight + 5, host.clientHeight - halfBadgeHeight - 5);
+      const labelX = badgeCenterX - markerX - 10;
+      const labelY = badgeCenterY - markerY - 10;
+      badge.style.left = `calc(50% + ${labelX}px)`;
+      badge.style.top = `calc(50% + ${labelY}px)`;
+      leader.style.width = `${Math.hypot(labelX, labelY)}px`;
+      leader.style.transform = `rotate(${Math.atan2(labelY, labelX)}rad)`;
     });
   }
   animate();
