@@ -137,6 +137,56 @@ export const CONFIG = {
         souvenirIcon: 'public/assets/ui/map-pin.svg',
         rewardCoins: 20
       }
+    },
+    {
+      id: 'bunaken',
+      name: 'Bunaken, Sulawesi Utara',
+      shortName: 'Bunaken',
+      title: 'Snorkeling Bersama Hewan Laut',
+      description: 'Snorkeling selama 60 detik, menyapa penyu dan ikan warna-warni, lalu memberi mereka makan.',
+      cost: 0,
+      unlockedByDefault: true,
+      familyMet: ['Penyu laut', 'Ikan badut', 'Ikan kupu-kupu'],
+      familyPreviewImages: [
+        'public/assets/ui/avatars/marine-turtle.svg',
+        'public/assets/ui/avatars/marine-fish.svg',
+        'public/assets/ui/avatars/marine-starfish.svg'
+      ],
+      bg: 'public/assets/backgrounds/bunaken-bg.svg',
+      coords: { x: 67, y: 42 },
+      vehicle: 'airplane',
+      themeColor: '#06B6D4',
+      activity: {
+        id: 'snorkeling',
+        title: 'Snorkeling 60 Detik',
+        instruction: 'Ketuk hewan laut yang berenang untuk memberi mereka makan. Setiap hewan memberi 1 koin.',
+        durationSeconds: 60,
+        rewardCoinsPerCreature: 1
+      }
+    },
+    {
+      id: 'tokyo',
+      name: 'Tokyo, Jepang',
+      shortName: 'Tokyo',
+      title: 'Restoran Tradisional Jepang',
+      description: 'Pilih restoran sushi atau ramen, lalu racik makanan favorit Arabel dari bahan-bahan pilihan.',
+      cost: 0,
+      unlockedByDefault: true,
+      familyMet: ['Restoran Sushi Tradisional', 'Restoran Ramen Tradisional'],
+      familyPreviewImages: [
+        'public/assets/ui/avatars/sushi-shop.svg',
+        'public/assets/ui/avatars/ramen-shop.svg'
+      ],
+      bg: 'public/assets/backgrounds/tokyo-bg.svg',
+      coords: { x: 87, y: 20 },
+      vehicle: 'airplane',
+      themeColor: '#F97316',
+      activity: {
+        id: 'tokyo-dining',
+        title: 'Pilih Sushi atau Ramen',
+        instruction: 'Pilih restoran dan ketuk bahan-bahan yang ingin Arabel nikmati.',
+        restaurants: ['sushi', 'ramen']
+      }
     }
   ],
 
@@ -195,6 +245,18 @@ export const CONFIG = {
       name: 'Kerang Ajaib Bali',
       desc: 'Kenang-kenangan liburan seru di pantai Bali bersama seluruh keluarga tercinta.',
       icon: 'public/assets/ui/map-pin.svg'
+    },
+    {
+      id: 'souvenir_bunaken',
+      name: 'Stiker Sahabat Laut Bunaken',
+      desc: 'Kenang-kenangan bertemu hewan laut di Bunaken.',
+      icon: 'public/assets/ui/avatars/marine-turtle.svg'
+    },
+    {
+      id: 'souvenir_tokyo',
+      name: 'Stiker Makan Enak di Tokyo',
+      desc: 'Kenang-kenangan meracik sushi atau ramen favorit Arabel.',
+      icon: 'public/assets/ui/avatars/ramen-shop.svg'
     }
   ],
 

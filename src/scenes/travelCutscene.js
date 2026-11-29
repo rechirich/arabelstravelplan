@@ -21,12 +21,12 @@ export function renderTravelCutscene(container, options, maybeOnArrival) {
     const dest = options;
     toName = dest.name || dest.shortName || 'Tujuan';
     vehicle = dest.vehicle || 'car';
-    if (dest.id === 'bali') vehicle = 'airplane';
+    if (['bali', 'bunaken', 'tokyo'].includes(dest.id)) vehicle = 'airplane';
   } else if (options && typeof options === 'object') {
     fromName = options.fromName || 'Rumah Cisauk';
     toName = options.toName || (options.destination ? options.destination.name : 'Tujuan');
     vehicle = options.vehicle || (options.destination ? options.destination.vehicle : 'car');
-    if (fromName.toLowerCase().includes('bali') || toName.toLowerCase().includes('bali')) {
+    if (['bali', 'bunaken', 'tokyo'].some(place => `${fromName} ${toName}`.toLowerCase().includes(place))) {
       vehicle = 'airplane';
     }
     onArrival = options.onArrival || maybeOnArrival;

@@ -17,6 +17,8 @@ import { renderSerangScene } from './scenes/serang.js';
 import { renderMagelangScene } from './scenes/magelang.js';
 import { renderJogjaScene } from './scenes/jogja.js';
 import { renderBaliScene } from './scenes/bali.js';
+import { renderBunakenScene } from './scenes/bunaken.js';
+import { renderTokyoScene } from './scenes/tokyo.js';
 
 class GameApp {
   constructor() {
@@ -79,8 +81,9 @@ class GameApp {
     const fromName = this.getLocationName(fromId);
     const toName = this.getLocationName(toId);
 
-    // Vehicle determination: Bali uses flight; land destinations use car
-    const isFlight = fromId === 'bali' || toId === 'bali';
+    // Island and international destinations use the airplane transition.
+    const flightDestinations = ['bali', 'bunaken', 'tokyo'];
+    const isFlight = flightDestinations.includes(fromId) || flightDestinations.includes(toId);
     const vehicle = isFlight ? 'airplane' : 'car';
 
     // Show loading transition cutscene
@@ -147,6 +150,12 @@ class GameApp {
         break;
       case 'bali':
         renderBaliScene(this.contentContainer, navCallbacks);
+        break;
+      case 'bunaken':
+        renderBunakenScene(this.contentContainer, navCallbacks);
+        break;
+      case 'tokyo':
+        renderTokyoScene(this.contentContainer, navCallbacks);
         break;
       default:
         this.renderCisauk();

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1350 680" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="ocean" x2="0" y2="1"><stop stop-color="#b7e9f3"/><stop offset="1" stop-color="#82d2e3"/></linearGradient>
+    <linearGradient id="land" x2="0" y2="1"><stop stop-color="#a9dcae"/><stop offset="1" stop-color="#72bd8c"/></linearGradient>
+    <pattern id="dots" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.4" fill="#fff" opacity=".35"/></pattern>
+  </defs>
+  <rect width="1350" height="680" fill="url(#ocean)"/><rect width="1350" height="680" fill="url(#dots)"/>
+  <path d="M85 100q130-72 235 8t90 196q-50 52-101-3-60-66-136-38-106 39-150-35-30-51 62-128z" fill="#ffffff" opacity=".22"/>
+  <path d="M1000 520q140-75 260 8t35 110h-315q-71-61 20-118z" fill="#ffffff" opacity=".2"/>
+  <!-- Sumatra -->
+  <path d="M292 300q27-35 53-14l-19 51-31 39-24 61-29 36-22-10 19-49 18-51 17-39z" fill="url(#land)" stroke="#548c70" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M268 473q24 8 42 31t27 43l-22 8q-22-17-36-46z" fill="#72bd8c" stroke="#548c70" stroke-width="4"/>
+  <!-- Java and Bali -->
+  <path d="M390 545q66-22 139-12t117 17l-20 25q-77 7-151-4t-96-4z" fill="url(#land)" stroke="#548c70" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M650 562q20-9 39 1l-8 15q-20 5-34-4z" fill="#72bd8c" stroke="#548c70" stroke-width="4"/>
+  <path d="M710 566q12-8 23 1l-5 10q-12 5-21-2z" fill="#72bd8c" stroke="#548c70" stroke-width="3"/>
+  <!-- Borneo -->
+  <path d="M557 330q58-45 111-9 30 26 20 83-8 57-56 88-45-5-76-40-31-40-18-88z" fill="url(#land)" stroke="#548c70" stroke-width="5"/>
+  <!-- Sulawesi arms -->
+  <path d="M751 364q25-43 49-35l-2 55 38 33q4 18-12 25l-41-26-23 47q-18 6-24-10l24-50-48-9q-12-14-1-26z" fill="url(#land)" stroke="#548c70" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M781 348q7-33 31-44l15 9-22 42z" fill="#8dcd98" stroke="#548c70" stroke-width="4"/>
+  <!-- Lesser Sunda and New Guinea -->
+  <path d="M754 548q20-12 40-3l-8 15q-20 6-34-3m49-5q18-10 34-1l-7 13q-18 6-31-2m47-7q21-10 38 0l-8 13q-20 6-35-3" fill="none" stroke="#548c70" stroke-width="10" stroke-linecap="round"/>
+  <path d="M974 418q45-28 92-4l49 19-27 48q-42 31-91 17-39-15-45-50z" fill="url(#land)" stroke="#548c70" stroke-width="5"/>
+  <!-- Japan archipelago -->
+  <path d="M1110 186q22-22 46-15l16 15-21 22-27 5-23-11zM1164 227q18-19 36-8l10 14-16 18-28 0-13-11zM1194 271q16-14 30-5l7 12-17 13-24-5zM1220 306q14-11 25-3l5 10-17 10-19-6z" fill="url(#land)" stroke="#548c70" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Soft travel route -->
+  <path d="M462 543C580 516 663 474 777 394S1030 271 1148 203" fill="none" stroke="#fff8df" stroke-width="7" stroke-linecap="round" stroke-dasharray="5 19" opacity=".9"/>
+  <!-- Decorative clouds and sea sparkles -->
+  <g fill="#fff" opacity=".78"><path d="M109 176q0-17 18-17 5-22 28-15 11-22 32-5 22 0 22 20h-100z"/><path d="M910 115q0-13 14-13 4-17 22-12 8-18 24-4 17 0 17 15h-77z"/></g>
+  <g fill="#fff8df"><circle cx="185" cy="535" r="5"/><circle cx="876" cy="528" r="4"/><circle cx="1024" cy="304" r="5"/><circle cx="625" cy="206" r="4"/><circle cx="1081" cy="109" r="4"/></g>
+</svg>

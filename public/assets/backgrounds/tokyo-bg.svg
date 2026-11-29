@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs><linearGradient id="wall" x2="0" y2="1"><stop stop-color="#ffe9c9"/><stop offset="1" stop-color="#f4c991"/></linearGradient><linearGradient id="wood" x2="0" y2="1"><stop stop-color="#a96644"/><stop offset="1" stop-color="#704332"/></linearGradient></defs>
+  <rect width="1600" height="900" fill="url(#wall)"/>
+  <path d="M0 70h1600v54H0z" fill="#9b5444"/><path d="M0 124h1600v10H0z" fill="#f6c977"/>
+  <g opacity=".94"><rect x="140" y="180" width="300" height="390" rx="10" fill="#fff4df" stroke="#965a43" stroke-width="14"/><path d="M290 180v390m-150-190h300" stroke="#965a43" stroke-width="13"/><path d="M152 192h276v166H152z" fill="#d5eff1"/><path d="M152 374h276v184H152z" fill="#b8e1e5"/></g>
+  <circle cx="328" cy="253" r="42" fill="#ffd46e" opacity=".9"/><path d="M150 345q62-74 119-2 63-74 131 2" fill="none" stroke="#fff" stroke-width="16" opacity=".7"/>
+  <g transform="translate(1040 170)"><path d="M190 330V70h250v260" fill="#fff0d5" stroke="#995c42" stroke-width="16"/><path d="M165 94h300M180 140h270" stroke="#9f4947" stroke-width="34"/><path d="M148 74h326m-301-50h278" stroke="#773f3d" stroke-width="18" stroke-linecap="round"/><path d="M200 188h78v142h-78zm152 0h72v142h-72z" fill="#a74949"/><path d="M0 342h640v34H0z" fill="#7c4635"/></g>
+  <g transform="translate(680 175)"><path d="M65 305V80h310v225" fill="#fff1dc" stroke="#8d523d" stroke-width="14"/><path d="M44 93h350m-325-37h300" stroke="#b54847" stroke-width="26"/><path d="M72 133h296v85H72z" fill="#f2cf98"/><path d="M81 137h280v70H81z" fill="#f7e2bd"/><path d="M108 219v86m110-86v86m110-86v86" stroke="#8d523d" stroke-width="14"/><path d="M0 306h440v30H0z" fill="#704333"/></g>
+  <g><path d="M0 700h1600v200H0z" fill="url(#wood)"/><path d="M0 702h1600v24H0z" fill="#e3ac6e"/><path d="M0 785h1600" stroke="#c98d59" stroke-width="9" opacity=".7"/><path d="M0 848h1600" stroke="#c98d59" stroke-width="7" opacity=".55"/></g>
+  <g transform="translate(1160 45)"><path d="M0 0h170v170H0z" fill="#b54847"/><path d="M18 24h134v118H18z" fill="#ffd27a"/><path d="M84 26v115" stroke="#b54847" stroke-width="12"/><path d="M0 6h170M0 164h170" stroke="#783f3c" stroke-width="16"/></g>
+  <g fill="#f9e3bd" opacity=".55"><circle cx="550" cy="120" r="10"/><circle cx="585" cy="155" r="6"/><circle cx="560" cy="195" r="7"/><circle cx="930" cy="130" r="8"/></g>
+</svg>
