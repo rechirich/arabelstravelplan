@@ -48,11 +48,11 @@ export function renderSumatraScene(container) {
       </div>
       <button class="sumatra-greeting-card" id="sumatra-greeting" type="button" aria-label="Ketuk untuk mengganti sapaan daerah">
         <img src="${asset('arabel.png')}" alt="Arabel mengenakan pakaian adat Sumatera" />
-        <span class="sumatra-speech" aria-live="polite">
+        <span class="sumatra-greeting-bubble" aria-live="polite">
           <small id="sumatra-greeting-region"></small>
           <strong id="sumatra-greeting-text"></strong>
-          <span>Ketuk untuk sapaan lain</span>
         </span>
+        <span class="sumatra-greeting-hint">Ketuk Arabel untuk sapaan lain ↻</span>
       </button>
     </section>
 
@@ -117,7 +117,7 @@ export function renderSumatraScene(container) {
   function updateSuccessPhrase() {
     const phrase = localGreetings[successIndex];
     const button = scene.querySelector('#sumatra-success-phrase');
-    button.innerHTML = `<small>${phrase.region}</small><strong>${phrase.success}</strong><span>Ketuk untuk ucapan lain</span>`;
+    button.innerHTML = `<small>${phrase.region}</small><strong>${phrase.success}</strong><span>Ketuk untuk ucapan daerah lain ↻</span>`;
   }
 
   function makeTarget(item) {
