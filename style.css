@@ -5246,8 +5246,8 @@ html, body {
 .kalimantan-score{display:grid;grid-template-columns:auto auto;align-items:center;gap:1px 10px;flex:0 0 auto;padding:9px 14px;border:2px solid #fff;border-radius:18px;background:#fff9e9;color:#634421;box-shadow:0 5px 14px #0b261e35;text-align:right}
 .kalimantan-score span{font-size:11px;font-weight:800}.kalimantan-score strong{font-size:17px;font-weight:900}
 .kalimantan-cage-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:clamp(7px,1vw,14px);flex:1 1 auto;min-width:0;min-height:0}
-.kalimantan-animal-card{appearance:none;display:grid;place-items:center;min-width:0;min-height:0;overflow:hidden;padding:clamp(4px,.7vw,10px);border:2px solid #ffffffeb;border-radius:clamp(14px,1.5vw,22px);background:#fffffff0;box-shadow:0 8px 22px #09281f42;cursor:pointer;touch-action:manipulation;transition:background .2s,border-color .2s,transform .2s}
-.kalimantan-animal-card img{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;pointer-events:none;filter:drop-shadow(0 5px 5px #1d352524)}
+.kalimantan-animal-card{appearance:none;display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;overflow:hidden;padding:clamp(4px,.7vw,10px);border:2px solid #ffffffeb;border-radius:clamp(14px,1.5vw,22px);background:#fffffff0;box-shadow:0 8px 22px #09281f42;cursor:pointer;touch-action:manipulation;transition:background .2s,border-color .2s,transform .2s}
+.kalimantan-animal-card img{display:block;width:auto;height:100%;max-width:100%;max-height:100%;object-fit:contain;pointer-events:none;filter:drop-shadow(0 5px 5px #1d352524)}
 .kalimantan-animal-card:hover:not(:disabled){transform:translateY(-2px);background:#fff}
 .kalimantan-animal-card:focus-visible{outline:4px solid #ffe46c;outline-offset:2px}
 .kalimantan-animal-card:disabled{cursor:default}
