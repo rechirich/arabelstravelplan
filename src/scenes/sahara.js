@@ -28,7 +28,7 @@ function shuffled(items) {
   return result;
 }
 
-export function renderSaharaScene(container, { onBackHome, onOpenMap }) {
+export function renderSaharaScene(container) {
   const sceneEl = document.createElement('div');
   sceneEl.className = 'scene scene-destination scene-sahara';
   sceneEl.innerHTML = `
@@ -38,7 +38,6 @@ export function renderSaharaScene(container, { onBackHome, onOpenMap }) {
       <div class="sahara-location-pill">🌍 Gurun Sahara · Afrika</div>
       <div class="sahara-progress-pill">Soal <strong id="sahara-round">1</strong> / 10</div>
       <div class="sahara-score-pill">🪙 Koin didapat: <strong id="sahara-score">0</strong></div>
-      <button class="sahara-exit" id="sahara-exit" type="button">🏡 Selesai</button>
     </header>
 
     <main class="sahara-game-layout">
@@ -72,8 +71,6 @@ export function renderSaharaScene(container, { onBackHome, onOpenMap }) {
         <p class="sahara-total-coins">Total koin Arabel: <strong id="sahara-total-coins">0</strong> 🪙</p>
         <div class="sahara-result-actions">
           <button class="btn btn-secondary btn-large" id="sahara-replay" type="button">Main lagi 🐾</button>
-          <button class="btn btn-primary btn-large" id="sahara-map" type="button">Pilih destinasi 🗺️</button>
-          <button class="btn btn-primary btn-large" id="sahara-home" type="button">Pulang ke Cisauk 🏡</button>
         </div>
       </div>
     </section>
@@ -196,9 +193,6 @@ export function renderSaharaScene(container, { onBackHome, onOpenMap }) {
     renderQuestion();
   }
 
-  sceneEl.querySelector('#sahara-exit').addEventListener('click', () => { sound.playPop(); onBackHome?.(); });
-  sceneEl.querySelector('#sahara-home').addEventListener('click', () => { sound.playPop(); onBackHome?.(); });
-  sceneEl.querySelector('#sahara-map').addEventListener('click', () => { sound.playPop(); onOpenMap?.(); });
   sceneEl.querySelector('#sahara-replay').addEventListener('click', () => { sound.playPop(); startAgain(); });
 
   const observer = new MutationObserver(() => {

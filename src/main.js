@@ -136,32 +136,27 @@ class GameApp {
     }
     gameState.setCurrentDestination(destId);
 
-    const navCallbacks = {
-      onBackHome: () => this.travelTo('cisauk'),
-      onOpenMap: () => this.showTravelMap()
-    };
-
     switch (destId) {
       case 'serang':
-        renderSerangScene(this.contentContainer, navCallbacks);
+        renderSerangScene(this.contentContainer);
         break;
       case 'magelang':
-        renderMagelangScene(this.contentContainer, navCallbacks);
+        renderMagelangScene(this.contentContainer);
         break;
       case 'jogja':
-        renderJogjaScene(this.contentContainer, navCallbacks);
+        renderJogjaScene(this.contentContainer);
         break;
       case 'bali':
-        renderBaliScene(this.contentContainer, navCallbacks);
+        renderBaliScene(this.contentContainer);
         break;
       case 'bunaken':
-        renderBunakenScene(this.contentContainer, navCallbacks);
+        renderBunakenScene(this.contentContainer);
         break;
       case 'tokyo':
-        renderTokyoScene(this.contentContainer, navCallbacks);
+        renderTokyoScene(this.contentContainer);
         break;
       case 'sahara':
-        renderSaharaScene(this.contentContainer, navCallbacks);
+        renderSaharaScene(this.contentContainer);
         break;
       default:
         this.renderCisauk();

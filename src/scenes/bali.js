@@ -17,7 +17,7 @@ import { gameState } from '../state.js';
 import { sound } from '../audio.js';
 import { animateCoinFly } from '../components/celebration.js';
 
-export function renderBaliScene(container, { onBackHome, onOpenMap }) {
+export function renderBaliScene(container) {
   const sceneEl = document.createElement('div');
   sceneEl.className = 'scene scene-destination scene-bali';
 
@@ -157,8 +157,8 @@ export function renderBaliScene(container, { onBackHome, onOpenMap }) {
         </div>
 
         <div class="result-actions">
-          <button class="btn btn-primary btn-large" id="btn-bali-return-home">
-            <span>🏡 Kembali ke Rumah Cisauk</span>
+          <button class="btn btn-secondary btn-large" id="btn-dismiss-receipt">
+            <span>Tutup</span>
           </button>
         </div>
       </div>
@@ -170,13 +170,10 @@ export function renderBaliScene(container, { onBackHome, onOpenMap }) {
         <div class="result-star-burst">🪙 💖</div>
         <h2 class="result-title">Koin Kurang Sedikit!</h2>
         <p class="result-subtitle">Arabel butuh lebih banyak koin untuk membayar semua permen ini.</p>
-        <p class="result-hint">Yuk kembali ke Cisauk untuk main kucing atau siram bunga dan dapatkan koin! 🌸</p>
+        <p class="result-hint">Kurangi pilihan permen, atau gunakan ikon Rumah untuk kembali dan mengumpulkan koin. 🌸</p>
         <div class="result-actions">
           <button class="btn btn-secondary btn-large" id="btn-dismiss-need-coins">
             <span>Kurangi Pilihan Permen</span>
-          </button>
-          <button class="btn btn-primary btn-large" id="btn-earn-coins-home">
-            <span>🏡 Kumpulkan Koin di Cisauk</span>
           </button>
         </div>
       </div>
@@ -278,16 +275,8 @@ export function renderBaliScene(container, { onBackHome, onOpenMap }) {
     needCoinsModal.classList.add('hidden');
   });
 
-  sceneEl.querySelector('#btn-earn-coins-home').addEventListener('click', () => {
-    sound.playPop();
-    needCoinsModal.classList.add('hidden');
-    if (onBackHome) onBackHome();
-  });
-
-  // "Scene selanjutnya adalah kembali ke Rumah"
-  sceneEl.querySelector('#btn-bali-return-home').addEventListener('click', () => {
+  sceneEl.querySelector('#btn-dismiss-receipt').addEventListener('click', () => {
     sound.playPop();
     receiptModal.classList.add('hidden');
-    if (onBackHome) onBackHome();
   });
 }

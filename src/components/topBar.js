@@ -14,21 +14,13 @@ export function renderTopBar(container, { onGoHome, onOpenMap }) {
 
   topBar.innerHTML = `
     <div class="top-bar-left">
-      <button class="btn btn-nav btn-home" id="btn-top-home" title="Kembali ke Rumah Cisauk">
+      <button class="btn btn-nav btn-home" id="btn-top-home" title="Rumah Cisauk" aria-label="Rumah Cisauk">
         <span class="btn-icon">🏡</span>
-        <span class="btn-label">Rumah</span>
       </button>
 
-      <button class="btn btn-nav btn-map" id="btn-top-map" title="Buka Peta Perjalanan">
+      <button class="btn btn-nav btn-map" id="btn-top-map" title="Peta perjalanan" aria-label="Peta perjalanan">
         <span class="btn-icon">🗺️</span>
-        <span class="btn-label">Peta</span>
       </button>
-    </div>
-
-    <div class="top-bar-center">
-      <div class="game-logo-badge">
-        <img src="public/assets/ui/logo.png" class="topbar-logo-thumb" alt="Arabel's Travel Plan" />
-      </div>
     </div>
 
     <div class="top-bar-right">

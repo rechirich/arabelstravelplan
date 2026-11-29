@@ -18,7 +18,7 @@ import { gameState } from '../state.js';
 import { sound } from '../audio.js';
 import { animateCoinFly } from '../components/celebration.js';
 
-export function renderMagelangScene(container, { onBackHome, onOpenMap }) {
+export function renderMagelangScene(container) {
   const sceneEl = document.createElement('div');
   sceneEl.className = 'scene scene-destination scene-magelang';
 
@@ -78,9 +78,6 @@ export function renderMagelangScene(container, { onBackHome, onOpenMap }) {
     <!-- PHASE 2: Counting Game View -->
     <div class="magelang-counting-view hidden" id="magelang-counting-view">
       <div class="counting-top-bar">
-        <button class="btn btn-exit-game" id="btn-exit-magelang">
-          <span>❌ Selesai</span>
-        </button>
         <div class="tree-round-badge">
           Pohon: <strong id="tree-round-num">1</strong> / 3
         </div>
@@ -151,12 +148,6 @@ export function renderMagelangScene(container, { onBackHome, onOpenMap }) {
         <div class="result-actions">
           <button class="btn btn-replay" id="btn-magelang-replay">
             <span>🔄 Main Lagi</span>
-          </button>
-          <button class="btn btn-other-game" id="btn-magelang-home">
-            <span>🏡 Ke Cisauk</span>
-          </button>
-          <button class="btn btn-primary" id="btn-magelang-map">
-            <span>🗺️ Ke Peta</span>
           </button>
         </div>
       </div>
@@ -334,17 +325,5 @@ export function renderMagelangScene(container, { onBackHome, onOpenMap }) {
   // Summary Modal Buttons
   sceneEl.querySelector('#btn-magelang-replay').addEventListener('click', () => {
     initCountingGame();
-  });
-  sceneEl.querySelector('#btn-magelang-home').addEventListener('click', () => {
-    sound.playPop();
-    if (onBackHome) onBackHome();
-  });
-  sceneEl.querySelector('#btn-magelang-map').addEventListener('click', () => {
-    sound.playPop();
-    if (onOpenMap) onOpenMap();
-  });
-  sceneEl.querySelector('#btn-exit-magelang').addEventListener('click', () => {
-    sound.playPop();
-    if (onBackHome) onBackHome();
   });
 }

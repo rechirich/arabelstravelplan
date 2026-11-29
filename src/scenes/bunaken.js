@@ -14,7 +14,7 @@ const seaCreatures = [
 const foodReactions = ['Nyam!', 'Enak!', 'Yummy!', 'Lezat!', 'Kriuk!', 'Makasih!', 'Wah, enak!', 'Sedap!'];
 const arabelReactions = ['Wah, indah sekali!', 'Lihat karang warna-warni!', 'Hai, teman laut!', 'Bunaken cantik sekali!', 'Aku suka menyelam!'];
 
-export function renderBunakenScene(container, { onBackHome }) {
+export function renderBunakenScene(container) {
   const sceneEl = document.createElement('div');
   sceneEl.className = 'scene scene-destination scene-bunaken';
   let remainingSeconds = 60;
@@ -71,7 +71,6 @@ export function renderBunakenScene(container, { onBackHome }) {
         <p class="bunaken-total-coins">Total koin Arabel: <strong id="bunaken-total-coins">0</strong> 🪙</p>
         <div class="bunaken-finish-actions">
           <button class="btn btn-secondary btn-large" id="bunaken-again">Menyelam lagi 🐟</button>
-          <button class="btn btn-primary btn-large" id="bunaken-finish-home">Pulang ke Cisauk 🏡</button>
         </div>
       </div>
     </section>
@@ -294,7 +293,6 @@ export function renderBunakenScene(container, { onBackHome }) {
 
   sceneEl.querySelector('#bunaken-start').addEventListener('click', startRound);
   sceneEl.querySelector('#bunaken-again').addEventListener('click', startRound);
-  sceneEl.querySelector('#bunaken-finish-home').addEventListener('click', () => onBackHome?.());
 
   const resizeObserver = new ResizeObserver(() => {
     if (!isRunning || isFinished) return;

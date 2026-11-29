@@ -12,7 +12,7 @@ import { gameState } from '../state.js';
 import { sound } from '../audio.js';
 import { animateCoinFly } from '../components/celebration.js';
 
-export function renderJogjaScene(container, { onBackHome, onOpenMap }) {
+export function renderJogjaScene(container) {
   const sceneEl = document.createElement('div');
   sceneEl.className = 'scene scene-destination scene-jogja';
 
@@ -92,16 +92,6 @@ export function renderJogjaScene(container, { onBackHome, onOpenMap }) {
       </div>
     </div>
 
-    <!-- Bottom Navigation Bar -->
-    <div class="dest-bottom-bar">
-      <button class="btn btn-secondary btn-large" id="btn-jogja-home">
-        <span>🏡 Kembali ke Cisauk</span>
-      </button>
-
-      <button class="btn btn-primary btn-large" id="btn-jogja-map">
-        <span>🗺️ Buka Peta Lain</span>
-      </button>
-    </div>
   `;
 
   container.innerHTML = '';
@@ -162,14 +152,4 @@ export function renderJogjaScene(container, { onBackHome, onOpenMap }) {
   cardOma.addEventListener('click', (e) => handleGreet('oma', e));
   cardOpa.addEventListener('click', (e) => handleGreet('opa', e));
 
-  // Navigation
-  sceneEl.querySelector('#btn-jogja-home').addEventListener('click', () => {
-    sound.playPop();
-    if (onBackHome) onBackHome();
-  });
-
-  sceneEl.querySelector('#btn-jogja-map').addEventListener('click', () => {
-    sound.playPop();
-    if (onOpenMap) onOpenMap();
-  });
 }

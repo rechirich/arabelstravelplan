@@ -16,7 +16,7 @@ import { gameState } from '../state.js';
 import { sound } from '../audio.js';
 import { animateCoinFly } from '../components/celebration.js';
 
-export function renderSerangScene(container, { onBackHome, onOpenMap }) {
+export function renderSerangScene(container) {
   const sceneEl = document.createElement('div');
   sceneEl.className = 'scene scene-destination scene-serang';
 
@@ -74,9 +74,6 @@ export function renderSerangScene(container, { onBackHome, onOpenMap }) {
     <!-- PHASE 2: Penalty Shootout Mini-Game -->
     <div class="serang-penalty-view hidden" id="serang-penalty-view">
       <div class="penalty-top-bar">
-        <button class="btn btn-exit-game" id="btn-exit-penalty">
-          <span>❌ Selesai</span>
-        </button>
         <div class="penalty-score-pill">
           <span>Ronde: <strong id="penalty-round-num">1</strong> / 3</span>
           <span class="score-divider">|</span>
@@ -133,12 +130,6 @@ export function renderSerangScene(container, { onBackHome, onOpenMap }) {
         <div class="result-actions">
           <button class="btn btn-replay" id="btn-penalty-replay">
             <span>🔄 Main Lagi</span>
-          </button>
-          <button class="btn btn-other-game" id="btn-penalty-return">
-            <span>🏡 Ke Cisauk</span>
-          </button>
-          <button class="btn btn-primary" id="btn-penalty-map">
-            <span>🗺️ Ke Peta</span>
           </button>
         </div>
       </div>
@@ -355,17 +346,5 @@ export function renderSerangScene(container, { onBackHome, onOpenMap }) {
   // Summary Modal Buttons
   sceneEl.querySelector('#btn-penalty-replay').addEventListener('click', () => {
     initPenaltyGame();
-  });
-  sceneEl.querySelector('#btn-penalty-return').addEventListener('click', () => {
-    sound.playPop();
-    if (onBackHome) onBackHome();
-  });
-  sceneEl.querySelector('#btn-penalty-map').addEventListener('click', () => {
-    sound.playPop();
-    if (onOpenMap) onOpenMap();
-  });
-  sceneEl.querySelector('#btn-exit-penalty').addEventListener('click', () => {
-    sound.playPop();
-    if (onBackHome) onBackHome();
   });
 }

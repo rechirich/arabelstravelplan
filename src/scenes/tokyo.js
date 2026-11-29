@@ -74,7 +74,7 @@ function ramenResultImage(noodles, selected) {
   return `${ASSET}/finished/ramen/ramen-${ranked[0].image}.png`;
 }
 
-export function renderTokyoScene(container, { onBackHome, onOpenMap }) {
+export function renderTokyoScene(container) {
   const sceneEl = document.createElement('div');
   sceneEl.className = 'scene scene-destination scene-tokyo';
   let restaurant = null;
@@ -106,10 +106,6 @@ export function renderTokyoScene(container, { onBackHome, onOpenMap }) {
             </button>
           `).join('')}
         </section>
-        <div class="tokyo-bottom-nav">
-          <button class="btn btn-secondary btn-large" id="tokyo-choice-map">🗺️ Peta</button>
-          <button class="btn btn-primary btn-large" id="tokyo-choice-home">🏡 Kembali ke Cisauk</button>
-        </div>
       </div>
     `;
     sceneEl.querySelectorAll('[data-shop]').forEach(button => button.addEventListener('click', () => {
@@ -120,8 +116,6 @@ export function renderTokyoScene(container, { onBackHome, onOpenMap }) {
       selectedBroth = 'kaldu';
       renderBuilder();
     }));
-    sceneEl.querySelector('#tokyo-choice-map').addEventListener('click', () => onOpenMap?.());
-    sceneEl.querySelector('#tokyo-choice-home').addEventListener('click', () => onBackHome?.());
   }
 
   function renderBuilder() {
@@ -195,7 +189,6 @@ export function renderTokyoScene(container, { onBackHome, onOpenMap }) {
             </div>
           </section>
         </div>
-        <div class="tokyo-bottom-nav"><button class="btn btn-secondary" id="tokyo-builder-map">🗺️ Peta</button><button class="btn btn-secondary" id="tokyo-builder-home">🏡 Pulang</button></div>
       </div>
       <div class="tokyo-served-overlay hidden" id="tokyo-served-overlay" role="dialog" aria-modal="true" aria-labelledby="tokyo-served-title">
         <div class="tokyo-served-card bounce-in"><div class="served-sparkles">🌸 ✨ 🍽️</div><h2 id="tokyo-served-title">Pesanan Arabel siap!</h2><p id="tokyo-served-copy"></p><div class="tokyo-served-arabel"><img src="public/assets/characters/arabel/arabel.png" alt="Arabel menikmati makanan"/><span>Itadakimasu! Nyam! 💛</span></div><div class="tokyo-served-actions"><button class="btn btn-secondary btn-large" id="tokyo-again">Racik lagi</button><button class="btn btn-primary btn-large" id="tokyo-another-shop">Pilih toko lain</button></div></div>
@@ -204,8 +197,6 @@ export function renderTokyoScene(container, { onBackHome, onOpenMap }) {
     `;
 
     sceneEl.querySelector('#tokyo-back-shops').addEventListener('click', () => { sound.playPop(); renderRestaurantChoice(); });
-    sceneEl.querySelector('#tokyo-builder-map').addEventListener('click', () => onOpenMap?.());
-    sceneEl.querySelector('#tokyo-builder-home').addEventListener('click', () => onBackHome?.());
     sceneEl.querySelectorAll('[data-noodle]').forEach(button => button.addEventListener('click', () => {
       sound.playPop();
       selectedNoodles = button.dataset.noodle;
