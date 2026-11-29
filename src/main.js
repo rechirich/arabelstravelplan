@@ -20,6 +20,7 @@ import { renderBaliScene } from './scenes/bali.js';
 import { renderBunakenScene } from './scenes/bunaken.js';
 import { renderTokyoScene } from './scenes/tokyo.js';
 import { renderSaharaScene } from './scenes/sahara.js';
+import { renderKalimantanScene } from './scenes/kalimantan.js';
 
 class GameApp {
   constructor() {
@@ -157,6 +158,9 @@ class GameApp {
         break;
       case 'sahara':
         renderSaharaScene(this.contentContainer);
+        break;
+      case 'kalimantan':
+        renderKalimantanScene(this.contentContainer);
         break;
       default:
         this.renderCisauk();

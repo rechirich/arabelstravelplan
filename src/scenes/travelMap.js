@@ -197,22 +197,31 @@ export function renderTravelMapScene(container, { onSelectDestination, onBackHom
       ['peru', 'Peru · Machu Picchu', 'Peru', 'Machu Picchu, Peru', 'public/assets/locations/peru.png', 'Jelajahi teras batu Machu Picchu dan pegunungan Andes.', -72.5, -13.2],
       ['mexico', 'Meksiko', 'Meksiko', 'Piramida Maya, Meksiko', 'public/assets/locations/mexico.png', 'Temukan piramida kuno, musik, dan warna-warna ceria di Meksiko.', -99.1, 19.4],
       ['hawaii', 'Hawaii', 'Hawaii', 'Pulau Hawaii', 'public/assets/locations/hawaii.png', 'Nikmati pantai, bunga tropis, dan gunung berapi di Hawaii.', -157.8, 21.3]
-    ].map(([id, name, shortName, landmarkName, logo, description, lon, lat]) => ({
-      id,
-      name,
-      shortName,
-      title: name,
-      landmark: logo,
-      logo,
-      landmarkName,
-      description,
-      cost: 0,
-      coords: { x: 50, y: 50 },
-      geo: { lon, lat },
-      vehicle: 'airplane',
-      characters: [],
-      underDevelopment: true
-    }))
+    ].map(([id, name, shortName, landmarkName, logo, description, lon, lat]) => {
+      const isKalimantan = id === 'kalimantan';
+      return {
+        id,
+        name,
+        shortName,
+        title: name,
+        landmark: logo,
+        logo,
+        landmarkName,
+        description: isKalimantan
+          ? 'Bebaskan pesut Mahakam, bekantan, orangutan, burung enggang, macan dahan, dan beruang madu. Ketuk setiap kurungan lima kali; setiap hewan memberi 10 koin.'
+          : description,
+        cost: 0,
+        coords: { x: 50, y: 50 },
+        geo: { lon, lat },
+        vehicle: 'airplane',
+        characters: isKalimantan ? [
+          { name: 'Bekantan', avatar: 'public/assets/kalimantan/saved-bekantan.png', role: 'Teman hutan', fit: 'contain' },
+          { name: 'Orangutan', avatar: 'public/assets/kalimantan/saved-orangutan.png', role: 'Teman hutan', fit: 'contain' },
+          { name: 'Pesut Mahakam', avatar: 'public/assets/kalimantan/saved-pesut.png', role: 'Teman sungai', fit: 'contain' }
+        ] : [],
+        underDevelopment: !isKalimantan
+      };
+    })
   ];
 
   let currentSelectedId = 'serang';

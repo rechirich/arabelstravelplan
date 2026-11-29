@@ -11,7 +11,8 @@ const LOCATION_MUSIC = {
   bali: { bpm: 116, root: 67, scale: [0, 2, 4, 7, 11, 12, 14], voice: 'gamelan-bright', melody: [[4, .5], [2, .5], [4, .5], [5, .5], [4, 1], [2, .5], [4, .5], [0, 1], [2, .5], [4, .5], [5, .5], [4, .5], [2, 1], [4, .5], [2, .5], [0, 1]], bass: [0, 4, 2, 4] },
   bunaken: { bpm: 100, root: 64, scale: [0, 2, 4, 7, 9, 12, 14], voice: 'water', melody: [[0, 1], [4, .5], [5, .5], [4, 1], [2, 1], [0, .5], [2, .5], [4, 1], [5, 1], [4, .5], [2, .5], [0, 1], [2, .5], [4, .5], [2, 1], [0, 1]], bass: [0, 3, 4, 3] },
   tokyo: { bpm: 98, root: 62, scale: [0, 2, 4, 7, 9, 12, 14], voice: 'koto', melody: [[4, .5], [5, .5], [4, 1], [2, 1], [0, .5], [2, .5], [4, 1], [5, 1], [4, .5], [2, .5], [0, 1], [2, 1], [4, .5], [5, .5], [4, 1], [2, 1]], bass: [0, 4, 2, 4] },
-  sahara: { bpm: 104, root: 57, scale: [0, 3, 5, 7, 10, 12, 15], voice: 'kalimba', melody: [[0, .5], [2, .5], [4, 1], [3, .5], [2, .5], [0, 1], [4, .5], [5, .5], [4, 1], [2, 1], [0, .5], [2, .5], [3, 1], [2, .5], [0, .5], [4, 1]], bass: [0, 3, 4, 3] }
+  sahara: { bpm: 104, root: 57, scale: [0, 3, 5, 7, 10, 12, 15], voice: 'kalimba', melody: [[0, .5], [2, .5], [4, 1], [3, .5], [2, .5], [0, 1], [4, .5], [5, .5], [4, 1], [2, 1], [0, .5], [2, .5], [3, 1], [2, .5], [0, .5], [4, 1]], bass: [0, 3, 4, 3] },
+  kalimantan: { bpm: 94, root: 62, scale: [0, 2, 4, 7, 9, 12, 14], voice: 'sape', melody: [[0, 1], [2, .5], [4, .5], [2, 1], [5, .5], [4, .5], [2, 1], [0, .5], [2, .5], [4, 1], [5, 1], [4, .5], [2, .5], [0, 1], [2, 1], [0, 1]], bass: [0, 4, 3, 4] }
 };
 
 class SoundManager {
@@ -150,7 +151,7 @@ class SoundManager {
     this.bgmVoices.set(oscillator, { oscillator, gain });
     oscillator.onended = () => this.bgmVoices.delete(oscillator);
 
-    if (!isBass && ['gamelan', 'gamelan-bright', 'koto', 'kalimba'].includes(voice)) {
+    if (!isBass && ['gamelan', 'gamelan-bright', 'koto', 'kalimba', 'sape'].includes(voice)) {
       const overtone = this.ctx.createOscillator();
       const overtoneGain = this.ctx.createGain();
       overtone.type = 'sine';
