@@ -38,7 +38,7 @@
   --radius-lg: 32px;
   --radius-full: 9999px;
   
-  --header-height: 64px;
+  --header-height: 0px;
 }
 
 /* Reset & Box Sizing */
@@ -76,22 +76,34 @@ html, body {
    ========================================================================== */
 
 .top-bar {
-  height: var(--header-height);
-  min-height: var(--header-height);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 20px;
-  background: #FFFFFF;
-  border-bottom: 2px solid #E7E5E4;
+  position: absolute;
+  inset: 0 0 auto;
+  height: 0;
+  min-height: 0;
+  display: block;
+  padding: 0;
+  background: transparent;
+  border: 0;
   z-index: 100;
-  box-shadow: 0 3px 12px rgba(61, 46, 36, 0.06);
+  box-shadow: none;
+  pointer-events: none;
 }
 
 .top-bar-left, .top-bar-right {
   display: flex;
   align-items: center;
   gap: 12px;
+  position: absolute;
+  top: 10px;
+  pointer-events: auto;
+}
+
+.top-bar-left { left: 12px; }
+.top-bar-right { right: 12px; }
+
+.top-bar .btn,
+.top-bar .coin-pill {
+  backdrop-filter: blur(5px);
 }
 
 /* Common Buttons */
@@ -228,10 +240,11 @@ html, body {
    ========================================================================== */
 
 .game-viewport {
-  flex: 1;
+  position: absolute;
+  inset: 0;
+  flex: none;
   width: 100%;
-  height: calc(100vh - var(--header-height));
-  position: relative;
+  height: 100%;
   overflow: hidden;
 }
 
@@ -1790,7 +1803,7 @@ html, body {
 /* Tablet & iPad Portrait / Medium Screen */
 @media (max-width: 900px) {
   :root {
-    --header-height: 58px;
+    --header-height: 0px;
   }
 
   .btn-nav {
@@ -4369,14 +4382,23 @@ html, body {
 }
 
 .map-top-bar {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(66% - 28px);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 8px 24px;
+  gap: 12px;
+  padding: 8px 16px;
   z-index: 30;
   background: rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(6px);
-  border-bottom: 2px solid #BAE6FD;
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  border-radius: 999px;
+  box-shadow: 0 4px 14px rgba(25, 92, 108, 0.16);
 }
 
 .map-badge-title {
@@ -4403,10 +4425,10 @@ html, body {
 }
 
 .map-split-layout {
-  flex: 1;
+  flex: 1 1 100%;
   display: flex;
   width: 100%;
-  height: calc(100% - 50px);
+  height: 100%;
   position: relative;
   overflow: hidden;
 }
@@ -4559,7 +4581,7 @@ html, body {
   flex: 0 0 34%;
   max-width: 34%;
   height: 100%;
-  padding: 16px;
+  padding: 12px 12px 12px 4px;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
@@ -4571,7 +4593,9 @@ html, body {
   background: rgba(255, 255, 255, 0.97);
   border: 4px solid var(--c-outline);
   border-radius: 28px;
-  padding: 18px 20px;
+  height: 100%;
+  max-height: 100%;
+  padding: 72px 20px 18px;
   box-shadow: 0 14px 32px rgba(0,0,0,0.16);
   display: flex;
   flex-direction: column;
@@ -4582,15 +4606,18 @@ html, body {
 
 .info-header {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 12px;
+  text-align: center;
+  gap: 8px;
   border-bottom: 2px dashed #E2E8F0;
-  padding-bottom: 10px;
+  padding-bottom: 12px;
 }
 
 .info-landmark-thumb {
-  width: 60px;
-  height: 60px;
+  width: clamp(132px, 19vh, 210px);
+  height: clamp(132px, 19vh, 210px);
+  flex: 0 0 auto;
   background: #F8FAFC;
   border: 2.5px solid #CBD5E1;
   border-radius: 18px;
@@ -4601,13 +4628,15 @@ html, body {
 }
 
 .info-landmark-thumb img {
-  max-width: 90%;
-  max-height: 90%;
+  width: 94%;
+  height: 94%;
+  max-width: 94%;
+  max-height: 94%;
   object-fit: contain;
 }
 
 .info-title-wrap {
-  flex: 1;
+  flex: 0 0 auto;
 }
 
 .info-landmark-sub {
@@ -4618,7 +4647,7 @@ html, body {
 }
 
 .info-title {
-  font-size: 18px;
+  font-size: clamp(17px, 1.25vw, 21px);
   font-weight: 800;
   color: #1E293B;
   margin: 2px 0 0 0;
@@ -5065,8 +5094,8 @@ html, body {
 .world-globe-loading span{font-size:38px;animation:globe-load-spin 2.5s linear infinite}
 @keyframes globe-load-spin{to{transform:rotate(360deg)}}
 .globe-data-error::after{content:'Globe gagal dimuat. Muat ulang permainan untuk mencoba lagi.';position:absolute;z-index:15;left:12px;right:12px;bottom:12px;padding:10px;border-radius:12px;background:#fff;color:#8e3c3c;text-align:center;font-weight:800}
-@media(max-width:760px){.map-split-layout{flex-direction:column}.map-left-col{flex:0 0 55%;max-width:100%;width:100%;min-height:280px}.map-right-col{flex:1 1 auto;max-width:100%;width:100%;height:auto;min-height:0;padding:8px 12px 12px}.info-card-box{max-height:100%;padding:12px 14px;gap:8px}.map-top-bar{padding:7px 12px}.map-hint-pill{font-size:10px;padding:4px 9px}.map-badge-title h2{font-size:16px}.globe-marker-badge{font-size:10px}.globe-marker-name{max-width:66px}}
-@media(max-width:430px){.map-left-col{flex-basis:48%;min-height:235px}.globe-zoom-controls{top:9px;right:9px;gap:6px}.globe-zoom-controls button{width:36px;height:36px;border-radius:12px}.globe-marker-badge{gap:2px;padding:2px 4px;font-size:9px}.globe-marker-pin{width:16px;height:16px;font-size:10px}.globe-marker-lock{font-size:8px}}
+@media(max-width:760px){.map-split-layout{flex-direction:column}.map-left-col{flex:0 0 53%;max-width:100%;width:100%;min-height:0}.map-right-col{flex:1 1 47%;max-width:100%;width:100%;height:auto;min-height:0;padding:6px 8px 8px}.info-card-box{max-height:100%;padding:58px 14px 12px;gap:8px;border-radius:22px}.info-header{gap:5px;padding-bottom:8px}.info-landmark-thumb{width:clamp(96px,17vh,142px);height:clamp(96px,17vh,142px);border-radius:16px}.info-title{font-size:18px}.info-desc{font-size:12px}.info-section-meet{padding:7px 10px}.section-meet-heading{margin-bottom:5px}.face-avatars-row{gap:8px}.face-avatar-frame{width:44px;height:44px}.map-top-bar{top:58px;left:8px;transform:none;width:max-content;max-width:calc(100% - 16px);padding:6px 10px;gap:6px}.map-hint-pill{font-size:10px;padding:4px 9px}.map-badge-title h2{font-size:15px}.globe-marker-badge{font-size:10px}.globe-marker-name{max-width:66px}}
+@media(max-width:430px){.map-left-col{flex-basis:47%;min-height:0}.map-right-col{flex-basis:53%}.info-card-box{padding:56px 10px 9px;gap:6px}.info-landmark-thumb{width:clamp(86px,14vh,116px);height:clamp(86px,14vh,116px)}.info-title{font-size:16px}.info-desc{font-size:11px}.face-avatar-frame{width:38px;height:38px}.face-avatar-name{font-size:10px}.face-avatar-role{font-size:9px}.globe-zoom-controls{top:9px;right:9px;gap:6px}.globe-zoom-controls button{width:36px;height:36px;border-radius:12px}.globe-marker-badge{gap:2px;padding:2px 4px;font-size:9px}.globe-marker-lock{font-size:8px}}
 
 /* Destination logos keep the expanded world map readable while pins remain easy to identify. */
 .globe-destination-marker{width:30px;height:30px}
@@ -5084,6 +5113,14 @@ html, body {
 .status-badge-development{display:flex;align-items:center;justify-content:center;gap:8px;padding:9px 13px;border:2px solid #f4c55f;border-radius:999px;background:#fff7dc;color:#805310;font-size:12px;font-weight:800;text-align:center;line-height:1.25}
 .status-badge-development>span{font-size:16px}
 @media(max-width:430px){.globe-destination-marker{width:25px;height:25px}.globe-marker-pin{width:23px;height:23px}.globe-marker-pin img{width:19px;height:19px}}
+
+/* Full-screen scenes keep the navigation floating while map details use the whole right column. */
+.globe-destination-marker{width:48px;height:48px}
+.globe-marker-pin{width:46px;height:46px;border-width:2px}
+.globe-marker-pin img{width:40px;height:40px}
+.info-card-box{justify-content:space-between}
+@media(max-width:760px){.globe-destination-marker{width:40px;height:40px}.globe-marker-pin{width:38px;height:38px}.globe-marker-pin img{width:32px;height:32px}.info-card-box{justify-content:space-between}}
+@media(max-width:430px){.globe-destination-marker{width:36px;height:36px}.globe-marker-pin{width:34px;height:34px}.globe-marker-pin img{width:28px;height:28px}}
 
 /* Keep ingredient art inside compact cards, leaving clear space for its label. */
 .tokyo-food-option{box-sizing:border-box;overflow:hidden}
