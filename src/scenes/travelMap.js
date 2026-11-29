@@ -201,7 +201,8 @@ export function renderTravelMapScene(container, { onSelectDestination, onBackHom
       const isKalimantan = id === 'kalimantan';
       const isSumatra = id === 'sumatra';
       const isPapua = id === 'papua';
-      const isPlayable = isKalimantan || isSumatra || isPapua;
+      const isKomodo = id === 'komodo';
+      const isPlayable = isKalimantan || isSumatra || isPapua || isKomodo;
       return {
         id,
         name,
@@ -216,6 +217,8 @@ export function renderTravelMapScene(container, { onSelectDestination, onBackHom
             ? 'Cocokkan enam gambar khas Sumatera. Seret setiap objek berwarna ke gambar bayangannya. Hadiah 100 koin jika semua berhasil dicocokkan.'
             : isPapua
               ? 'Menarilah bersama Arabel sambil mendengarkan lagu Apuse, Sajojo, dan Yamko Rambe Yamko. Hadiah 100 koin setelah ketiga lagu selesai.'
+              : isKomodo
+                ? 'Dengarkan enam cerita Arabel tentang komodo. Urutan faktanya berbeda setiap kali kamu berkunjung.'
               : description,
         cost: 0,
         coords: { x: 50, y: 50 },
@@ -229,6 +232,8 @@ export function renderTravelMapScene(container, { onSelectDestination, onBackHom
           { name: 'Arabel', avatar: 'public/assets/sumatra/arabel.png', role: 'Teman perjalanan', fit: 'contain' }
         ] : isPapua ? [
           { name: 'Arabel', avatar: 'public/assets/papua/apuse-1.png', role: 'Teman menari', fit: 'contain' }
+        ] : isKomodo ? [
+          { name: 'Arabel', avatar: 'public/assets/komodo/arabel-welcome.png', role: 'Pemandu cerita', fit: 'contain' }
         ] : [],
         underDevelopment: !isPlayable
       };

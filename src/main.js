@@ -23,6 +23,7 @@ import { renderSaharaScene } from './scenes/sahara.js';
 import { renderKalimantanScene } from './scenes/kalimantan.js';
 import { renderSumatraScene } from './scenes/sumatra.js';
 import { renderPapuaScene } from './scenes/papua.js';
+import { renderKomodoScene } from './scenes/komodo.js';
 
 class GameApp {
   constructor() {
@@ -88,7 +89,7 @@ class GameApp {
     // Island and international destinations use the airplane transition.
     sound.stopPapuaSong();
     sound.startBGM();
-    const flightDestinations = ['bali', 'bunaken', 'tokyo', 'sahara', 'sumatra', 'papua'];
+    const flightDestinations = ['bali', 'bunaken', 'tokyo', 'sahara', 'sumatra', 'papua', 'komodo'];
     const isFlight = flightDestinations.includes(fromId) || flightDestinations.includes(toId);
     const vehicle = isFlight ? 'airplane' : 'car';
 
@@ -173,6 +174,9 @@ class GameApp {
         break;
       case 'papua':
         renderPapuaScene(this.contentContainer);
+        break;
+      case 'komodo':
+        renderKomodoScene(this.contentContainer);
         break;
       default:
         this.renderCisauk();

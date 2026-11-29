@@ -5499,3 +5499,71 @@ html, body {
 }
 @media(orientation:landscape) and (max-height:560px){.papua-song-list{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(0,1fr);padding-top:108px;gap:5px}}
 @media(prefers-reduced-motion:reduce){.papua-song-card::before,.papua-dancer{transition:none!important}}
+
+/* Komodo storybook scene: one shuffled fact and illustration at a time. */
+.scene-komodo{isolation:isolate;overflow:hidden;color:#fff}
+.komodo-backdrop,.komodo-shade{position:absolute;inset:0;pointer-events:none}
+.komodo-backdrop{z-index:0;background:url('public/assets/komodo/background.jpg') center 57%/cover no-repeat;transform:scale(1.015)}
+.komodo-shade{z-index:1;background:linear-gradient(90deg,#092c3acc 0%,#123b3a91 45%,#132f376e 100%),linear-gradient(180deg,#1028334a 0%,transparent 46%,#0a262c70 100%)}
+.komodo-intro,.komodo-story{position:absolute;z-index:2;inset:0;overflow:hidden}
+.komodo-intro{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(300px,.95fr);align-items:center;gap:clamp(18px,4vw,62px);padding:clamp(74px,9vh,96px) clamp(18px,5vw,76px) 24px}
+.komodo-welcome-copy{position:relative;z-index:2;width:min(100%,690px);justify-self:start;padding:clamp(20px,3vw,40px);border:2px solid #ffffffb7;border-radius:30px;background:linear-gradient(145deg,#123a39ed,#102e35e8);box-shadow:0 18px 44px #071f2a8a;backdrop-filter:blur(7px)}
+.komodo-eyebrow{display:inline-flex;align-items:center;color:#ffe7a4;font-size:clamp(10px,.9vw,12px);font-weight:900;letter-spacing:.06em;text-transform:uppercase}
+.komodo-welcome-copy h1,.komodo-story-header h1{margin:7px 0 15px;color:#fff;font-size:clamp(30px,4.2vw,54px);font-weight:900;line-height:1.06;text-wrap:balance}
+.komodo-greeting{display:flex;flex-direction:column;gap:5px;width:fit-content;max-width:100%;margin:0 0 13px;padding:12px 15px;border:1px solid #e9f1cf;border-radius:18px;background:#fff8e7;color:#23453e;box-shadow:0 5px 0 #604a35}
+.komodo-greeting small{color:#16805c;font-size:10px;font-weight:900;letter-spacing:.05em;text-transform:uppercase}
+.komodo-greeting strong{font-size:clamp(16px,1.8vw,23px);line-height:1.25}
+.komodo-greeting span{color:#64766c;font-size:12px;font-weight:800}
+.komodo-welcome-copy>p{margin:0 0 18px;color:#f2fbf1;font-size:clamp(14px,1.4vw,18px);font-weight:700;line-height:1.45}
+.komodo-start{min-height:52px;padding:11px 20px;border-color:#087451;background:#11a875;box-shadow:0 5px 0 #087250;color:#fff;font-size:clamp(15px,1.4vw,18px)}
+.komodo-welcome-art{display:grid;place-items:end center;align-self:stretch;min-width:0;min-height:0}
+.komodo-welcome-art img{display:block;width:auto;height:min(80vh,790px);max-width:100%;max-height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 18px 14px #071a2388)}
+.komodo-story{display:flex;flex-direction:column;gap:clamp(8px,1.3vh,14px);padding:clamp(70px,8vh,88px) clamp(12px,3vw,42px) clamp(10px,1.7vh,20px)}
+.komodo-story-header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:0 0 auto;padding:0 5px;text-shadow:0 2px 10px #082b3480}
+.komodo-story-header h1{margin:4px 0 0;font-size:clamp(22px,2.5vw,34px)}
+.komodo-progress{display:grid;place-items:center;min-width:74px;min-height:48px;padding:6px 13px;border:2px solid #fff;border-radius:18px;background:#fff8e7;color:#604327;box-shadow:0 5px 15px #08272138;font-size:18px;font-weight:900;text-shadow:none}
+.komodo-story-layout{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(310px,.88fr);align-items:stretch;gap:clamp(10px,2.5vw,34px);flex:1 1 auto;min-width:0;min-height:0}
+.komodo-fact-image{appearance:none;display:grid;place-items:end center;min-width:0;min-height:0;overflow:visible;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;cursor:pointer;touch-action:manipulation}
+.komodo-fact-image img{display:block;width:auto;height:min(76vh,730px);max-width:100%;max-height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 14px 12px #081e2980);animation:komodo-fact-arrive .3s ease-out both}
+.komodo-fact-card{display:flex;flex-direction:column;align-self:center;width:100%;padding:clamp(19px,3vw,38px);border:2px solid #fff;border-radius:28px;background:linear-gradient(145deg,#fffdf2f5,#f1f5e8ed);color:#29483d;box-shadow:0 16px 38px #071e2b66}
+.komodo-fact-kicker{color:#13805b;font-size:11px;font-weight:900;letter-spacing:.07em}
+.komodo-fact-kicker strong{display:inline-grid;place-items:center;width:22px;height:22px;margin:0 3px;border-radius:50%;background:#16815a;color:#fff;font-size:12px}
+.komodo-fact-card h2{margin:12px 0 9px;color:#234638;font-size:clamp(25px,3vw,40px);font-weight:900;line-height:1.1;text-wrap:balance}
+.komodo-fact-card>p{margin:0;color:#51695d;font-size:clamp(15px,1.45vw,20px);font-weight:700;line-height:1.55}
+.komodo-story-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:clamp(18px,3vh,32px)}
+.komodo-story-footer>span{color:#738076;font-size:12px;font-weight:800;line-height:1.35}
+.komodo-next{flex:0 0 auto;min-height:44px;padding:9px 16px;border-color:#087451;background:#11a875;box-shadow:0 4px 0 #087250;color:#fff;font-size:15px}
+.komodo-fact-image:focus-visible,.komodo-next:focus-visible,.komodo-start:focus-visible{outline:4px solid #ffe46c;outline-offset:3px}
+.komodo-complete{position:absolute;z-index:20;inset:0;display:grid;place-items:center;overflow:auto;padding:clamp(12px,3vw,28px);background:#09242ad1;backdrop-filter:blur(5px)}
+.komodo-complete-card{display:grid;grid-template-columns:minmax(180px,.75fr) minmax(280px,1.25fr);align-items:center;gap:clamp(16px,3vw,38px);width:min(940px,100%);max-height:calc(100dvh - 36px);padding:clamp(18px,3vw,36px);border:2px solid #fff;border-radius:30px;background:linear-gradient(135deg,#fffdf1,#e9f5e9);color:#24463b;box-shadow:0 24px 70px #041b22a8}
+.komodo-complete-card img{display:block;width:100%;height:min(66vh,570px);object-fit:contain;filter:drop-shadow(0 12px 8px #243a3255)}
+.komodo-complete-card h2{margin:10px 0;color:#254737;font-size:clamp(28px,3.7vw,45px);line-height:1.08}
+.komodo-complete-card p{color:#557062;font-size:16px;font-weight:700}
+.komodo-complete-card .btn{min-height:48px;margin-top:12px;padding:10px 18px;border-color:#087451;background:#11a875;box-shadow:0 5px 0 #087250;color:#fff;font-size:16px}
+@keyframes komodo-fact-arrive{from{opacity:.45;transform:translateY(12px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:760px){
+  .komodo-intro{grid-template-columns:minmax(0,1fr) minmax(190px,.75fr);gap:8px;padding:72px 14px 12px}
+  .komodo-welcome-copy{padding:19px;border-radius:23px}.komodo-welcome-copy h1{font-size:clamp(24px,4vw,36px)}
+  .komodo-welcome-art img{height:min(74vh,620px)}
+  .komodo-story{padding:64px 9px 8px;gap:7px}.komodo-story-header h1{font-size:22px}
+  .komodo-story-layout{grid-template-columns:minmax(0,1.05fr) minmax(210px,.95fr);gap:8px}
+  .komodo-fact-card{padding:16px;border-radius:21px}.komodo-fact-card h2{font-size:clamp(21px,3.5vw,30px)}.komodo-fact-card>p{font-size:14px}
+  .komodo-story-footer{align-items:flex-start;flex-direction:column;margin-top:14px}.komodo-next{align-self:flex-end;min-height:40px;font-size:14px}
+  .komodo-complete-card{grid-template-columns:minmax(120px,.7fr) minmax(0,1.3fr);gap:10px;padding:14px;border-radius:22px}.komodo-complete-card img{height:min(50vh,390px)}
+}
+@media(max-width:540px){
+  .komodo-intro{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:0;padding:66px 12px 10px}
+  .komodo-welcome-art{flex:0 0 min(34vh,250px);width:100%}.komodo-welcome-art img{height:100%;max-width:75%;object-position:center 35%}
+  .komodo-welcome-copy{width:100%;max-width:460px;margin-top:-10px;padding:15px;border-radius:19px}.komodo-welcome-copy h1{margin:5px 0 9px;font-size:clamp(24px,7vw,31px)}
+  .komodo-greeting{gap:4px;margin-bottom:9px;padding:8px 10px;border-radius:14px}.komodo-greeting strong{font-size:16px}.komodo-greeting span{font-size:10px}.komodo-welcome-copy>p{margin-bottom:10px;font-size:13px}.komodo-start{min-height:42px;padding:8px 13px;font-size:14px}
+  .komodo-story{padding:62px 7px 7px;gap:5px}.komodo-story-header{align-items:flex-start}.komodo-story-header h1{font-size:18px}.komodo-eyebrow{font-size:9px}.komodo-progress{min-width:58px;min-height:38px;padding:4px 8px;border-radius:13px;font-size:14px}
+  .komodo-story-layout{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:5px}
+  .komodo-fact-image{min-height:0}.komodo-fact-image img{height:min(48vh,420px);max-height:100%}
+  .komodo-fact-card{padding:12px 14px;border-radius:17px}.komodo-fact-kicker{font-size:9px}.komodo-fact-kicker strong{width:18px;height:18px;font-size:10px}.komodo-fact-card h2{margin:5px 0 4px;font-size:20px}.komodo-fact-card>p{font-size:12px;line-height:1.35}.komodo-story-footer{flex-direction:row;align-items:center;margin-top:8px}.komodo-story-footer>span{font-size:9px}.komodo-next{min-height:34px;padding:6px 11px;font-size:12px}
+  .komodo-complete{padding:8px}.komodo-complete-card{grid-template-columns:minmax(90px,.6fr) minmax(0,1.4fr);gap:6px;padding:10px;border-radius:19px}.komodo-complete-card img{height:min(43vh,300px)}.komodo-complete-card h2{font-size:clamp(20px,5vw,27px)}.komodo-complete-card p{font-size:12px}.komodo-complete-card .btn{min-height:38px;margin-top:5px;padding:7px 11px;font-size:12px}
+}
+@media(orientation:landscape) and (max-height:560px){
+  .komodo-intro{padding-top:62px}.komodo-welcome-copy{padding:14px}.komodo-welcome-copy h1{font-size:28px}.komodo-welcome-art img{height:min(78vh,420px)}
+  .komodo-story{padding-top:58px}.komodo-story-layout{grid-template-columns:minmax(0,1.1fr) minmax(250px,.9fr)}.komodo-fact-image img{height:min(72vh,420px)}.komodo-fact-card{padding:15px}.komodo-fact-card h2{font-size:25px}.komodo-fact-card>p{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){.komodo-fact-image img{animation:none!important}}
