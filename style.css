@@ -5081,3 +5081,43 @@ html, body {
 @media(max-width:700px){.tokyo-page-shell{padding:5px 0 12px}.tokyo-shop-grid-art{gap:10px}.tokyo-shop-card-art{min-height:300px;padding:12px 8px}.tokyo-shop-art{height:175px}.tokyo-shop-card-art .tokyo-shop-title{font-size:18px}.tokyo-builder-layout-art{grid-template-columns:1fr}.tokyo-meal-preview-art{position:relative;top:0;min-height:unset;order:0}.tokyo-ingredient-panel-art{order:1}.tokyo-plate-wrap{height:205px}.tokyo-plate-wrap.is-ramen{height:205px}.tokyo-builder-header{align-items:flex-start;flex-direction:row}.tokyo-builder-header h2{font-size:22px}.tokyo-back-shops{white-space:nowrap;font-size:13px}}
 @media(max-width:460px){.tokyo-shop-art{height:130px}.tokyo-shop-card-art{min-height:270px}.tokyo-shop-card-art .tokyo-shop-copy{font-size:12px}.tokyo-shop-card-art .tokyo-shop-go{font-size:13px;padding:8px 11px}.tokyo-ingredients-grid-art{grid-template-columns:repeat(2,minmax(0,1fr))}.tokyo-builder-header{flex-direction:column}.tokyo-price-tag{font-size:13px}.tokyo-plate-wrap{height:190px}.tokyo-plate-wrap.is-ramen{height:190px}}
 .tokyo-sushi-pieces{position:absolute;inset:0;display:flex;justify-content:center;align-items:center;gap:3%;padding:15%;box-sizing:border-box}.tokyo-sushi-piece{position:relative;width:48%;height:75%;display:grid;place-items:center}.tokyo-sushi-piece img{position:absolute;object-fit:contain;filter:drop-shadow(0 4px 3px #604b3450)}.tokyo-sushi-piece .piece-rice{width:100%;height:82%;bottom:0}.tokyo-sushi-piece .piece-topping{width:92%;height:66%;top:0}
+
+/* Interactive 3D diorama globe, centered inside the existing fixed map viewport. */
+.map-left-col{flex:0 0 66%;max-width:66%;overflow:hidden!important;touch-action:pan-y}
+.map-canvas-container{position:relative!important;display:block!important;width:100%!important;height:100%!important;max-width:none!important;min-width:0;border-radius:24px;overflow:hidden;background:radial-gradient(ellipse at 48% 42%,#c3f5e8 0,#82e1dd 42%,#43becd 100%);box-shadow:0 8px 24px #163a4a32}
+.world-globe-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none;outline:none}
+.world-globe-canvas.is-grabbing{cursor:grabbing}
+.globe-marker-layer{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.globe-destination-marker{position:absolute;z-index:3;width:20px;height:20px;padding:0;border:0;background:transparent;box-shadow:none;overflow:visible;pointer-events:auto;cursor:pointer}
+.globe-marker-pin{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:20px;height:20px;border:1px solid #fff;border-radius:50%;background:#fff0d0;font-size:12px;box-shadow:0 2px 8px #164b4e66}
+.globe-marker-leader{position:absolute;left:50%;top:50%;height:2px;transform-origin:0 50%;background:#fff;border-bottom:1px solid #609191;pointer-events:none}
+.globe-marker-badge{position:absolute;left:calc(50% + var(--label-x));top:calc(50% + var(--label-y));transform:translate(-50%,-50%);display:flex;align-items:center;gap:3px;padding:3px 6px;border:1px solid #ffffffdb;border-radius:999px;background:#fffefaed;box-shadow:0 3px 9px #21474247;color:#31564d;font-family:inherit;font-size:11px;font-weight:800;line-height:1.15;white-space:nowrap;transition:transform .16s ease,background .16s ease,border-color .16s ease}
+.globe-destination-marker:hover{z-index:7}
+.globe-destination-marker:hover .globe-marker-badge{transform:translate(-50%,-50%) scale(1.08)}
+.globe-destination-marker.is-selected{z-index:6}
+.globe-destination-marker.is-selected .globe-marker-badge{background:#fff0b8;border-color:#efaa35;color:#754c13;box-shadow:0 0 0 3px #ffc24757,0 4px 10px #21474255}
+.globe-destination-marker.is-locked .globe-marker-lock{filter:grayscale(1)}
+.globe-marker-name{max-width:76px;overflow:hidden;text-overflow:ellipsis}
+.globe-marker-lock{font-size:10px}
+.globe-zoom-controls{position:absolute;z-index:10;top:14px;right:14px;display:grid;gap:8px;pointer-events:auto}
+.globe-zoom-controls button{width:42px;height:42px;border:2px solid #fff;border-radius:14px;background:#fffefa;color:#28636a;font-family:inherit;font-size:27px;font-weight:900;line-height:1;box-shadow:0 4px 12px #164d5950;cursor:pointer;transition:transform .15s,background .15s}
+.globe-zoom-controls button:hover{transform:scale(1.08);background:#fff0bd}
+.world-globe-loading{position:absolute;z-index:12;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:#b7edebcc;color:#245c61;font-size:14px}
+.world-globe-loading span{font-size:38px;animation:globe-load-spin 2.5s linear infinite}
+@keyframes globe-load-spin{to{transform:rotate(360deg)}}
+.globe-data-error::after{content:'Globe gagal dimuat. Muat ulang permainan untuk mencoba lagi.';position:absolute;z-index:15;left:12px;right:12px;bottom:12px;padding:10px;border-radius:12px;background:#fff;color:#8e3c3c;text-align:center;font-weight:800}
+@media(max-width:760px){.map-split-layout{flex-direction:column}.map-left-col{flex:0 0 55%;max-width:100%;width:100%;min-height:280px}.map-right-col{flex:1 1 auto;max-width:100%;width:100%;height:auto;min-height:0;padding:8px 12px 12px}.info-card-box{max-height:100%;padding:12px 14px;gap:8px}.map-top-bar{padding:7px 12px}.map-hint-pill{font-size:10px;padding:4px 9px}.map-badge-title h2{font-size:16px}.globe-marker-badge{font-size:10px}.globe-marker-name{max-width:66px}}
+@media(max-width:430px){.map-left-col{flex-basis:48%;min-height:235px}.globe-zoom-controls{top:9px;right:9px;gap:6px}.globe-zoom-controls button{width:36px;height:36px;border-radius:12px}.globe-marker-badge{gap:2px;padding:2px 4px;font-size:9px}.globe-marker-pin{width:16px;height:16px;font-size:10px}.globe-marker-lock{font-size:8px}}
+
+/* Keep ingredient art inside compact cards, leaving clear space for its label. */
+.tokyo-food-option{box-sizing:border-box;overflow:hidden}
+.tokyo-option-art{flex:0 0 54px!important;width:min(100%,118px)!important;height:54px!important;max-height:54px!important;overflow:hidden}
+.tokyo-option-art img{display:block;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain}
+.tokyo-ingredients-grid-art .tokyo-food-option{min-height:96px!important;gap:2px;padding:5px!important}
+.tokyo-ingredients-grid-art .tokyo-option-art{flex-basis:50px!important;height:50px!important;max-height:50px!important}
+.tokyo-noodle-options .tokyo-option-art{flex-basis:58px!important;height:58px!important;max-height:58px!important}
+.tokyo-finished-meal{position:absolute;inset:4%;display:grid;place-items:center;z-index:2;overflow:hidden;border-radius:50%}
+.tokyo-finished-meal img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 9px 8px #45332640)}
+.tokyo-plate-wrap.is-ready{background:transparent!important;box-shadow:none!important;overflow:visible}
+.tokyo-plate-wrap.is-ready .tokyo-finished-meal{inset:0}
+@media(max-width:700px){.tokyo-ingredients-grid-art .tokyo-food-option{min-height:92px!important}.tokyo-ingredients-grid-art .tokyo-option-art{flex-basis:48px!important;height:48px!important;max-height:48px!important}}

@@ -39,6 +39,41 @@ const menu = {
   }
 };
 
+const ramenFinishedRecipes = [
+  { image: 1, noodles: 'curly', extras: ['chicken', 'egg', 'garlic'] },
+  { image: 2, noodles: 'straight', extras: ['beef', 'egg', 'nori'] },
+  { image: 3, noodles: 'curly', extras: ['chicken', 'beef', 'egg'] },
+  { image: 4, noodles: 'straight', extras: ['chicken', 'nori', 'garlic'] },
+  { image: 5, noodles: 'straight', extras: ['beef', 'nori', 'egg'] },
+  { image: 6, noodles: 'curly', extras: ['chicken', 'egg', 'garlic'] },
+  { image: 7, noodles: 'curly', extras: ['beef', 'nori', 'garlic'] },
+  { image: 8, noodles: 'straight', extras: ['chicken', 'egg', 'garlic'] },
+  { image: 9, noodles: 'curly', extras: ['beef', 'egg', 'nori'] },
+  { image: 10, noodles: 'curly', extras: ['chicken', 'beef', 'nori'] }
+];
+
+function sushiResultImage(selected) {
+  if (selected.has('salmon') && (selected.has('cucumber') || selected.has('avocado'))) return 10;
+  if (selected.has('shrimp') && (selected.has('cucumber') || selected.has('avocado'))) return 12;
+  if (selected.has('roe')) return 7;
+  if (selected.has('salmon')) return 1;
+  if (selected.has('tuna')) return selected.has('nori') ? 8 : 2;
+  if (selected.has('shrimp')) return 4;
+  if (selected.has('tamago')) return 5;
+  if (selected.has('avocado') || selected.has('cucumber')) return 10;
+  if (selected.has('nori')) return 9;
+  return 1;
+}
+
+function ramenResultImage(noodles, selected) {
+  const ranked = ramenFinishedRecipes.map(recipe => ({
+    ...recipe,
+    score: recipe.extras.reduce((score, id) => score + (selected.has(id) ? 2 : -1), 0)
+      + (recipe.noodles === noodles ? 3 : -2)
+  })).sort((a, b) => b.score - a.score);
+  return `${ASSET}/finished/ramen/ramen-${ranked[0].image}.png`;
+}
+
 export function renderTokyoScene(container, { onBackHome, onOpenMap }) {
   const sceneEl = document.createElement('div');
   sceneEl.className = 'scene scene-destination scene-tokyo';
@@ -96,6 +131,9 @@ export function renderTokyoScene(container, { onBackHome, onOpenMap }) {
     const pickedItems = isSushi
       ? [shop.base, ...shop.extras.filter(item => selectedExtras.has(item.id))]
       : [shop.noodles.find(item => item.id === selectedNoodles), ...shop.extras.filter(item => selectedExtras.has(item.id))].filter(Boolean);
+    const finishedImage = ready
+      ? (isSushi ? `${ASSET}/finished/sushi/sushi-${sushiResultImage(selectedExtras)}.png` : ramenResultImage(selectedNoodles, selectedExtras))
+      : null;
 
     sceneEl.innerHTML = `
       ${background}
@@ -111,18 +149,17 @@ export function renderTokyoScene(container, { onBackHome, onOpenMap }) {
         <div class="tokyo-builder-layout tokyo-builder-layout-art">
           <section class="tokyo-meal-preview tokyo-meal-preview-art" aria-live="polite">
             <div class="tokyo-preview-topline"><span>Simulasi hidangan Arabel</span><span class="tokyo-price-tag">🪙 ${shop.price} koin</span></div>
-            <div class="tokyo-plate-wrap ${isSushi ? 'is-sushi' : 'is-ramen'} ${selectedBroth === 'pedas' ? 'is-spicy' : ''}">
-              <div class="tokyo-food-bowl">
-                <div class="tokyo-noodle-bed ${isSushi ? 'hidden' : ''}">${selectedNoodles ? `<img src="${shop.noodles.find(item => item.id === selectedNoodles).image}" alt="${shop.noodles.find(item => item.id === selectedNoodles).name}" />` : '<span class="tokyo-preview-placeholder">Pilih mie</span>'}</div>
-                <div class="tokyo-sushi-rice ${isSushi && selectedExtras.size === 0 ? '' : 'hidden'}"><img src="${menu.sushi.base.image}" alt="Nasi putih wajib" /></div>
-                <div class="tokyo-sushi-pieces ${isSushi && selectedExtras.size ? '' : 'hidden'}">
-                  ${shop.extras.filter(item => selectedExtras.has(item.id)).map(item => `<div class="tokyo-sushi-piece"><img class="piece-rice" src="${menu.sushi.base.image}" alt=""/><img class="piece-topping" src="${item.image}" alt="${item.name}" /></div>`).join('')}
+            <div class="tokyo-plate-wrap ${isSushi ? 'is-sushi' : 'is-ramen'} ${selectedBroth === 'pedas' ? 'is-spicy' : ''} ${ready ? 'is-ready' : ''}">
+              ${ready ? `<div class="tokyo-finished-meal ${isSushi ? 'finished-sushi' : 'finished-ramen'}"><img src="${finishedImage}" alt="Ilustrasi ${isSushi ? 'sushi' : 'ramen'} dengan bahan pilihan Arabel" /></div>` : `
+                <div class="tokyo-food-bowl">
+                  <div class="tokyo-noodle-bed ${isSushi ? 'hidden' : ''}">${selectedNoodles ? `<img src="${shop.noodles.find(item => item.id === selectedNoodles).image}" alt="${shop.noodles.find(item => item.id === selectedNoodles).name}" />` : '<span class="tokyo-preview-placeholder">Pilih mie</span>'}</div>
+                  <div class="tokyo-sushi-rice ${isSushi ? '' : 'hidden'}"><img src="${menu.sushi.base.image}" alt="Nasi putih wajib" /></div>
+                  <div class="tokyo-topping-layer ramen-toppings ${isSushi ? 'hidden' : ''}">
+                    ${shop.extras.filter(item => selectedExtras.has(item.id)).map((item, index) => `<img class="tokyo-topping topping-${index + 1}" src="${item.image}" alt="${item.name}" />`).join('')}
+                  </div>
                 </div>
-                <div class="tokyo-topping-layer ramen-toppings ${isSushi ? 'hidden' : ''}">
-                  ${shop.extras.filter(item => selectedExtras.has(item.id)).map((item, index) => `<img class="tokyo-topping topping-${index + 1}" src="${item.image}" alt="${item.name}" />`).join('')}
-                </div>
-              </div>
-              <div class="tokyo-broth-caption ${isSushi ? 'hidden' : ''}">${selectedBroth === 'kaldu' ? 'Kuah kaldu gurih' : 'Kuah pedas ringan'}</div>
+                <div class="tokyo-broth-caption ${isSushi ? 'hidden' : ''}">${selectedBroth === 'kaldu' ? 'Kuah kaldu gurih' : 'Kuah pedas ringan'}</div>
+              `}
             </div>
             <div class="tokyo-preview-copy" id="tokyo-preview-copy">
               ${ready ? `<strong>Siap disajikan!</strong><span>${pickedItems.map(item => item.name).join(' + ')}</span>` : `<strong>${isSushi ? `${selectedExtras.size}/2 bahan tambahan` : `${selectedNoodles ? 'Mie dipilih' : 'Pilih mie'} · ${selectedExtras.size}/3 bahan`}</strong><span>${isSushi ? 'Nasi putih selalu menjadi dasar sushi.' : 'Hidangan akan muncul setelah semua pilihan lengkap.'}</span>`}

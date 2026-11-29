@@ -15,6 +15,7 @@ import { CONFIG } from '../config.js';
 import { gameState } from '../state.js';
 import { sound } from '../audio.js';
 import { createConfettiBurst } from '../components/celebration.js';
+import { mountWorldGlobe } from './worldGlobe.js';
 
 export function renderTravelMapScene(container, { onSelectDestination, onBackHome }) {
   const mapEl = document.createElement('div');
@@ -32,6 +33,7 @@ export function renderTravelMapScene(container, { onSelectDestination, onBackHom
       description: 'Bermain tendangan penalti sepak bola bersama Mas Gavin, Mbak Adish, dan Mas Kinand!',
       cost: 10,
       coords: { x: 30, y: 68 }, // Percentage on the illustrated regional map
+      geo: { lon: 106.15, lat: -6.12 },
       vehicle: 'car',
       characters: [
         { name: 'Mas Gavin', avatar: 'public/assets/characters/avatars/gavin.png', role: 'Sepupu' },
@@ -49,6 +51,7 @@ export function renderTravelMapScene(container, { onSelectDestination, onBackHom
       description: 'Rumah Arabel bersama Mama, Papa, dan 4 kucing kesayangan!',
       cost: 0,
       coords: { x: 35, y: 65 },
+      geo: { lon: 106.67, lat: -6.32 },
       vehicle: 'car',
       characters: [
         { name: 'Arabel', avatar: 'public/assets/characters/avatars/arabel.png', role: 'Aku!' },
@@ -66,6 +69,7 @@ export function renderTravelMapScene(container, { onSelectDestination, onBackHom
       description: 'Menghitung buah apel, jeruk, dan mangga lebat di kebun bersama Eyang tercinta!',
       cost: 20,
       coords: { x: 42, y: 67 },
+      geo: { lon: 110.22, lat: -7.48 },
       vehicle: 'car',
       characters: [
         { name: 'Kungbah', avatar: 'public/assets/characters/avatars/kungbah.png', role: 'Eyang Kakung' },
@@ -82,6 +86,7 @@ export function renderTravelMapScene(container, { onSelectDestination, onBackHom
       description: 'Babak bonus penuh berkah! Sapa Oma dan Opa untuk mengumpulkan hingga 20 koin!',
       cost: 30,
       coords: { x: 47, y: 69 },
+      geo: { lon: 110.36, lat: -7.80 },
       vehicle: 'car',
       characters: [
         { name: 'Oma', avatar: 'public/assets/characters/avatars/oma.png', role: 'Nenek' },
@@ -98,6 +103,7 @@ export function renderTravelMapScene(container, { onSelectDestination, onBackHom
       description: 'Berlibur bersama Mama dan Papa ke danau yang indah serta memilih 8 permen manis di toko permen!',
       cost: 40,
       coords: { x: 55, y: 72 },
+      geo: { lon: 115.09, lat: -8.34 },
       vehicle: 'airplane',
       characters: [
         { name: 'Mama', avatar: 'public/assets/characters/avatars/mama.png', role: 'Mama' },
@@ -115,6 +121,7 @@ export function renderTravelMapScene(container, { onSelectDestination, onBackHom
       description: 'Snorkeling selama 60 detik dan beri makan penyu serta ikan yang berenang di sekeliling Arabel. Setiap hewan memberi 1 koin.',
       cost: 0,
       coords: { x: 68, y: 42 },
+      geo: { lon: 124.76, lat: 1.62 },
       vehicle: 'airplane',
       characters: [
         { name: 'Penyu', avatar: 'public/assets/ui/avatars/marine-turtle.svg', role: 'Teman laut' },
@@ -132,6 +139,7 @@ export function renderTravelMapScene(container, { onSelectDestination, onBackHom
       description: 'Pilih restoran sushi tradisional atau ramen tradisional, lalu susun bahan makanan yang ingin Arabel nikmati.',
       cost: 0,
       coords: { x: 87, y: 20 },
+      geo: { lon: 139.69, lat: 35.68 },
       vehicle: 'airplane',
       characters: [
         { name: 'Sushi', avatar: 'public/assets/ui/avatars/sushi-shop.svg', role: 'Restoran tradisional' },
@@ -158,32 +166,8 @@ export function renderTravelMapScene(container, { onSelectDestination, onBackHom
     <div class="map-split-layout">
       <!-- 2/3 Left: Full Map (Non-scroll, fully visible) -->
       <div class="map-left-col" id="map-scroll-viewport">
-        <div class="map-canvas-container" id="map-canvas">
-          <img src="public/assets/ui/travel-map-indonesia-japan.svg" class="map-bg-image" alt="Peta ilustrasi Indonesia dan Jepang" />
-
-          <!-- 5 Landmark Location Pins -->
-          <div class="landmarks-layer">
-            ${destinationsData.map(dest => {
-              const unlocked = dest.id === 'cisauk' || gameState.isUnlocked(dest.id);
-              const isSelected = dest.id === currentSelectedId;
-              return `
-                <div 
-                  class="landmark-pin-node ${unlocked ? 'is-unlocked' : 'is-locked'} ${isSelected ? 'is-selected' : ''}" 
-                  style="left: ${dest.coords.x}%; top: ${dest.coords.y}%;"
-                  data-id="${dest.id}"
-                >
-                  <div class="landmark-figure-wrap">
-                    <img src="${dest.landmark}" class="landmark-img" alt="${dest.landmarkName}" />
-                    <span class="landmark-status-icon">${unlocked ? '⭐' : '🔒'}</span>
-                  </div>
-                  <div class="landmark-name-pill">
-                    <span class="pill-dot">📍</span>
-                    <span class="pill-title">${dest.shortName}</span>
-                  </div>
-                </div>
-              `;
-            }).join('')}
-          </div>
+        <div class="map-canvas-container" id="map-canvas" aria-label="Globe interaktif">
+          <div class="world-globe-loading" aria-live="polite"><span>🌏</span><b>Menyiapkan globe Arabel…</b></div>
         </div>
       </div>
 
@@ -198,27 +182,19 @@ export function renderTravelMapScene(container, { onSelectDestination, onBackHom
   container.appendChild(mapEl);
 
   const infoPanel = mapEl.querySelector('#map-info-panel');
-
-  // Pin Click handlers
-  mapEl.querySelectorAll('.landmark-pin-node').forEach(pin => {
-    pin.addEventListener('click', () => {
-      sound.playPop();
-      const id = pin.dataset.id;
-      selectDestination(id);
-    });
-  });
+  const globe = mountWorldGlobe(
+    mapEl.querySelector('#map-canvas'),
+    destinationsData.map(dest => ({ ...dest, unlocked: dest.id === 'cisauk' || gameState.isUnlocked(dest.id) })),
+    {
+      onSelect: id => { sound.playPop(); selectDestination(id); },
+      onUnlockStatus: id => id === 'cisauk' || gameState.isUnlocked(id)
+    }
+  );
+  globe.ready.then(() => mapEl.querySelector('.world-globe-loading')?.remove());
 
   function selectDestination(destId) {
     currentSelectedId = destId;
-
-    // Update active pin visual
-    mapEl.querySelectorAll('.landmark-pin-node').forEach(pin => {
-      if (pin.dataset.id === destId) {
-        pin.classList.add('is-selected');
-      } else {
-        pin.classList.remove('is-selected');
-      }
-    });
+    globe.setSelected(destId);
 
     updateDetailPanel(destId);
   }
@@ -326,14 +302,7 @@ export function renderTravelMapScene(container, { onSelectDestination, onBackHom
 
         createConfettiBurst(window.innerWidth * 0.8, window.innerHeight * 0.6);
 
-        // Update pin
-        const pin = mapEl.querySelector(`.landmark-pin-node[data-id="${dest.id}"]`);
-        if (pin) {
-          pin.classList.remove('is-locked');
-          pin.classList.add('is-unlocked');
-          const icon = pin.querySelector('.landmark-status-icon');
-          if (icon) icon.textContent = '⭐';
-        }
+        globe.refreshDestinations();
 
         // Re-render info panel
         updateDetailPanel(dest.id);
