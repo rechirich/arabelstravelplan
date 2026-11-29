@@ -150,13 +150,17 @@ function makeMarker(dest) {
     portugal: [-38, -20], argentina: [38, 22], england: [-36, -18], italy: [38, 24],
     vancouver: [-38, -20], egypt: [38, 24], minnesota: [-38, -20], seattle: [38, 24],
     china: [38, -20], russia: [-38, -20], antarctica: [0, -32], sumatra: [-38, -20],
-    kalimantan: [38, 24], papua: [40, -18], komodo: [-38, 26], germany: [38, -20]
+    kalimantan: [38, 24], papua: [40, -18], komodo: [-38, 26], germany: [38, -20],
+    india: [38, 22], greenland: [-38, -20], ghana: [38, 22], 'south-africa': [38, 22],
+    madagascar: [38, -18], kazakhstan: [-38, -20], peru: [-38, 20], mexico: [38, -20], hawaii: [-38, -20]
   };
   const pinOffsets = {
     serang: [-30, -5], cisauk: [18, -14], magelang: [-22, 20], jogja: [18, 28],
     bali: [42, 3], bunaken: [30, -30], sumatra: [-42, -35], kalimantan: [-4, -46],
     papua: [54, 2], komodo: [18, 44], vancouver: [-18, -10], seattle: [18, 12],
-    portugal: [-24, 12], england: [-30, -24], italy: [20, 20], germany: [30, -17]
+    portugal: [-24, 12], england: [-30, -24], italy: [20, 20], germany: [30, -17],
+    india: [24, 40], greenland: [-34, -28], ghana: [28, -26], 'south-africa': [28, 32],
+    madagascar: [35, 18], kazakhstan: [-28, 30], peru: [-35, -16], mexico: [30, -28], hawaii: [-32, 20]
   };
   const [dx, dy] = offsets[dest.id] || [34, -20];
   const [pinX, pinY] = pinOffsets[dest.id] || [0, 0];

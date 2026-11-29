@@ -187,7 +187,16 @@ export function renderTravelMapScene(container, { onSelectDestination, onBackHom
       ['kalimantan', 'Pulau Kalimantan, Indonesia', 'Kalimantan', 'Hutan Kalimantan', 'public/assets/locations/kalimantan.png', 'Jelajahi hutan hujan Kalimantan dan cari orangutan di pepohonan.', 113.9, -0.8],
       ['papua', 'Pulau Papua, Indonesia', 'Papua', 'Pulau Papua', 'public/assets/locations/papua.png', 'Kenali rumah pohon, burung cenderawasih, dan budaya Papua.', 138.0, -4.3],
       ['komodo', 'Pulau Komodo, Indonesia', 'Komodo', 'Taman Nasional Komodo', 'public/assets/locations/komodo.png', 'Kunjungi Pulau Komodo dan lihat komodo di alamnya.', 119.5, -8.6],
-      ['germany', 'Berlin, Jerman', 'Jerman', 'Kota-kota di Jerman', 'public/assets/locations/germany.png', 'Jelajahi kastil, gerbang, dan desa-desa cantik di Jerman.', 13.4, 52.5]
+      ['germany', 'Berlin, Jerman', 'Jerman', 'Kota-kota di Jerman', 'public/assets/locations/germany.png', 'Jelajahi kastil, gerbang, dan desa-desa cantik di Jerman.', 13.4, 52.5],
+      ['india', 'India · Agra', 'India', 'Taj Mahal, Agra', 'public/assets/locations/india.png', 'Jelajahi taman Taj Mahal dan cari harimau serta gajah pada ilustrasi India.', 78.0, 27.2],
+      ['greenland', 'Greenland', 'Greenland', 'Pesisir Greenland', 'public/assets/locations/greenland.png', 'Lihat rumah-rumah warna-warni, gunung es, dan paus di Greenland.', -42.6, 72.0],
+      ['ghana', 'Ghana · Accra', 'Ghana', 'Accra, Ghana', 'public/assets/locations/ghana.png', 'Kenali musik, kain warna-warni, dan alam Ghana bersama Arabel.', -0.2, 5.6],
+      ['south-africa', 'Afrika Selatan · Cape Town', 'Afrika Selatan', 'Cape Town, Afrika Selatan', 'public/assets/locations/south-africa.png', 'Lihat pantai, pegunungan, dan satwa khas Afrika Selatan.', 18.4, -33.9],
+      ['madagascar', 'Madagaskar', 'Madagaskar', 'Hutan Baobab Madagaskar', 'public/assets/locations/madagascar.png', 'Temukan lemur dan pohon baobab tinggi di Madagaskar.', 47.5, -18.9],
+      ['kazakhstan', 'Kazakhstan · Astana', 'Kazakhstan', 'Astana, Kazakhstan', 'public/assets/locations/kazakhstan.png', 'Jelajahi pegunungan dan bangunan unik di Kazakhstan.', 71.4, 51.1],
+      ['peru', 'Peru · Machu Picchu', 'Peru', 'Machu Picchu, Peru', 'public/assets/locations/peru.png', 'Jelajahi teras batu Machu Picchu dan pegunungan Andes.', -72.5, -13.2],
+      ['mexico', 'Meksiko', 'Meksiko', 'Piramida Maya, Meksiko', 'public/assets/locations/mexico.png', 'Temukan piramida kuno, musik, dan warna-warna ceria di Meksiko.', -99.1, 19.4],
+      ['hawaii', 'Hawaii', 'Hawaii', 'Pulau Hawaii', 'public/assets/locations/hawaii.png', 'Nikmati pantai, bunga tropis, dan gunung berapi di Hawaii.', -157.8, 21.3]
     ].map(([id, name, shortName, landmarkName, logo, description, lon, lat]) => ({
       id,
       name,

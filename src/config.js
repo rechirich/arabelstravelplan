@@ -234,7 +234,16 @@ export const CONFIG = {
       ['kalimantan', 'Pulau Kalimantan, Indonesia', 'Kalimantan', 113.9, -0.8],
       ['papua', 'Pulau Papua, Indonesia', 'Papua', 138.0, -4.3],
       ['komodo', 'Pulau Komodo, Indonesia', 'Komodo', 119.5, -8.6],
-      ['germany', 'Berlin, Jerman', 'Jerman', 13.4, 52.5]
+      ['germany', 'Berlin, Jerman', 'Jerman', 13.4, 52.5],
+      ['india', 'India · Agra', 'India', 78.0, 27.2],
+      ['greenland', 'Greenland', 'Greenland', -42.6, 72.0],
+      ['ghana', 'Ghana · Accra', 'Ghana', -0.2, 5.6],
+      ['south-africa', 'Afrika Selatan · Cape Town', 'Afrika Selatan', 18.4, -33.9],
+      ['madagascar', 'Madagaskar', 'Madagaskar', 47.5, -18.9],
+      ['kazakhstan', 'Kazakhstan · Astana', 'Kazakhstan', 71.4, 51.1],
+      ['peru', 'Peru · Machu Picchu', 'Peru', -72.5, -13.2],
+      ['mexico', 'Meksiko', 'Meksiko', -99.1, 19.4],
+      ['hawaii', 'Hawaii', 'Hawaii', -157.8, 21.3]
     ].map(([id, name, shortName, lon, lat]) => ({
       id,
       name,
