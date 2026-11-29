@@ -199,6 +199,8 @@ export function renderTravelMapScene(container, { onSelectDestination, onBackHom
       ['hawaii', 'Hawaii', 'Hawaii', 'Pulau Hawaii', 'public/assets/locations/hawaii.png', 'Nikmati pantai, bunga tropis, dan gunung berapi di Hawaii.', -157.8, 21.3]
     ].map(([id, name, shortName, landmarkName, logo, description, lon, lat]) => {
       const isKalimantan = id === 'kalimantan';
+      const isSumatra = id === 'sumatra';
+      const isPlayable = isKalimantan || isSumatra;
       return {
         id,
         name,
@@ -209,7 +211,9 @@ export function renderTravelMapScene(container, { onSelectDestination, onBackHom
         landmarkName,
         description: isKalimantan
           ? 'Bebaskan pesut Mahakam, bekantan, orangutan, burung enggang, macan dahan, dan beruang madu. Ketuk setiap kurungan lima kali; setiap hewan memberi 10 koin.'
-          : description,
+          : isSumatra
+            ? 'Cocokkan enam gambar khas Sumatera. Seret setiap objek berwarna ke gambar bayangannya. Hadiah 100 koin jika semua berhasil dicocokkan.'
+            : description,
         cost: 0,
         coords: { x: 50, y: 50 },
         geo: { lon, lat },
@@ -218,8 +222,10 @@ export function renderTravelMapScene(container, { onSelectDestination, onBackHom
           { name: 'Bekantan', avatar: 'public/assets/kalimantan/saved-bekantan.png', role: 'Teman hutan', fit: 'contain' },
           { name: 'Orangutan', avatar: 'public/assets/kalimantan/saved-orangutan.png', role: 'Teman hutan', fit: 'contain' },
           { name: 'Pesut Mahakam', avatar: 'public/assets/kalimantan/saved-pesut.png', role: 'Teman sungai', fit: 'contain' }
+        ] : isSumatra ? [
+          { name: 'Arabel', avatar: 'public/assets/sumatra/arabel.png', role: 'Teman perjalanan', fit: 'contain' }
         ] : [],
-        underDevelopment: !isKalimantan
+        underDevelopment: !isPlayable
       };
     })
   ];

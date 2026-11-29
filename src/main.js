@@ -21,6 +21,7 @@ import { renderBunakenScene } from './scenes/bunaken.js';
 import { renderTokyoScene } from './scenes/tokyo.js';
 import { renderSaharaScene } from './scenes/sahara.js';
 import { renderKalimantanScene } from './scenes/kalimantan.js';
+import { renderSumatraScene } from './scenes/sumatra.js';
 
 class GameApp {
   constructor() {
@@ -84,7 +85,7 @@ class GameApp {
     const toName = this.getLocationName(toId);
 
     // Island and international destinations use the airplane transition.
-    const flightDestinations = ['bali', 'bunaken', 'tokyo', 'sahara'];
+    const flightDestinations = ['bali', 'bunaken', 'tokyo', 'sahara', 'sumatra'];
     const isFlight = flightDestinations.includes(fromId) || flightDestinations.includes(toId);
     const vehicle = isFlight ? 'airplane' : 'car';
 
@@ -161,6 +162,9 @@ class GameApp {
         break;
       case 'kalimantan':
         renderKalimantanScene(this.contentContainer);
+        break;
+      case 'sumatra':
+        renderSumatraScene(this.contentContainer);
         break;
       default:
         this.renderCisauk();
