@@ -77,7 +77,7 @@ powershell -ExecutionPolicy Bypass -File .\server.ps1
 
 Game ini dapat dimainkan langsung secara online di browser (tanpa perlu install atau menjalankan server lokal) melalui alamat:
 
-👉 **[https://rechirich.github.io/ArabelsTravelPlan/](https://rechirich.github.io/ArabelsTravelPlan/)**
+👉 **[https://rechirich.github.io/arabelstravelplan/](https://rechirich.github.io/arabelstravelplan/)**
 
 ### Cara Mengaktifkan GitHub Pages (Hanya 1 Kali):
 1. Buka repository Anda di browser: [https://github.com/rechirich/ArabelsTravelPlan](https://github.com/rechirich/ArabelsTravelPlan)
@@ -86,7 +86,7 @@ Game ini dapat dimainkan langsung secara online di browser (tanpa perlu install 
 4. Pada bagian **Build and deployment**:
    - **Source:** Pilih **GitHub Actions** *(disarankan, alur otomatis sudah disiapkan di `.github/workflows/deploy.yml`)*
    - *Atau* pilih **Deploy from a branch** > branch **`main`** / folder **`/(root)`** > klik **Save**.
-5. Tunggu sekitar 1 menit. Game Anda resmi aktif online di `https://rechirich.github.io/ArabelsTravelPlan/`!
+5. Tunggu sekitar 1 menit. Game Anda resmi aktif online di `https://rechirich.github.io/arabelstravelplan/`!
 
 ---
 
