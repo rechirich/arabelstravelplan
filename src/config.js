@@ -146,11 +146,11 @@ export const CONFIG = {
       description: 'Snorkeling selama 60 detik, menyapa penyu dan ikan warna-warni, lalu memberi mereka makan.',
       cost: 0,
       unlockedByDefault: true,
-      familyMet: ['Penyu laut', 'Ikan badut', 'Ikan kupu-kupu'],
+      familyMet: ['Penyu laut', 'Ikan badut', 'Bintang laut'],
       familyPreviewImages: [
-        'public/assets/ui/avatars/marine-turtle.svg',
-        'public/assets/ui/avatars/marine-fish.svg',
-        'public/assets/ui/avatars/marine-starfish.svg'
+        'public/assets/bunaken/creatures/creature-02.png',
+        'public/assets/bunaken/creatures/creature-03.png',
+        'public/assets/bunaken/creatures/creature-07.png'
       ],
       bg: 'public/assets/backgrounds/bunaken-bg.svg',
       coords: { x: 67, y: 42 },
@@ -174,8 +174,8 @@ export const CONFIG = {
       unlockedByDefault: true,
       familyMet: ['Restoran Sushi Tradisional', 'Restoran Ramen Tradisional'],
       familyPreviewImages: [
-        'public/assets/ui/avatars/sushi-shop.svg',
-        'public/assets/ui/avatars/ramen-shop.svg'
+        'public/assets/tokyo/shops/sushi-shop.png',
+        'public/assets/tokyo/shops/ramen-shop.png'
       ],
       bg: 'public/assets/backgrounds/tokyo-bg.svg',
       coords: { x: 87, y: 20 },
@@ -213,7 +213,45 @@ export const CONFIG = {
         rounds: 10,
         rewardCoinsPerCorrectAnswer: 1
       }
-    }
+    },
+    ...[
+      ['australia', 'Savannah Australia', 'Australia', 131.0, -25.3],
+      ['saudi-arabia', 'Makkah & Madinah, Arab Saudi', 'Arab Saudi', 39.8, 21.4],
+      ['new-york', 'New York, Amerika Serikat', 'New York', -74.0, 40.7],
+      ['brazil', 'Rio de Janeiro, Brazil', 'Brazil', -43.2, -22.9],
+      ['portugal', 'Lisbon, Portugal', 'Portugal', -9.1, 38.7],
+      ['argentina', 'Buenos Aires, Argentina', 'Argentina', -58.4, -34.6],
+      ['england', 'London, Inggris', 'Inggris', -0.1, 51.5],
+      ['italy', 'Rome, Italia', 'Italia', 12.5, 41.9],
+      ['vancouver', 'Vancouver, Canada', 'Vancouver', -123.1, 49.3],
+      ['egypt', 'Cairo, Mesir', 'Mesir', 31.2, 30.0],
+      ['minnesota', 'Minnesota, Amerika Serikat', 'Minnesota', -93.3, 45.0],
+      ['seattle', 'Seattle, Amerika Serikat', 'Seattle', -122.3, 47.6],
+      ['china', 'Beijing, China', 'China', 116.4, 39.9],
+      ['russia', 'Moscow, Rusia', 'Rusia', 37.6, 55.8],
+      ['antarctica', 'Antarktika', 'Antarktika', 0.0, -82.0],
+      ['sumatra', 'Pulau Sumatera, Indonesia', 'Sumatera', 98.7, 3.6],
+      ['kalimantan', 'Pulau Kalimantan, Indonesia', 'Kalimantan', 113.9, -0.8],
+      ['papua', 'Pulau Papua, Indonesia', 'Papua', 138.0, -4.3],
+      ['komodo', 'Pulau Komodo, Indonesia', 'Komodo', 119.5, -8.6],
+      ['germany', 'Berlin, Jerman', 'Jerman', 13.4, 52.5]
+    ].map(([id, name, shortName, lon, lat]) => ({
+      id,
+      name,
+      shortName,
+      title: name,
+      description: 'Permainan di destinasi ini sedang disiapkan. Nanti Arabel akan mengajakmu menjelajah dan bermain di sini!',
+      cost: 0,
+      unlockedByDefault: true,
+      familyMet: [],
+      familyPreviewImages: [],
+      bg: 'public/assets/backgrounds/tokyo-bg.svg',
+      coords: { x: 50, y: 50 },
+      geo: { lon, lat },
+      vehicle: 'airplane',
+      themeColor: '#38BDF8',
+      underDevelopment: true
+    }))
   ],
 
   // Stickers and Souvenirs that Arabel can collect

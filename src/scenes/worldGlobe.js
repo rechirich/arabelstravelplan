@@ -140,20 +140,40 @@ function installLandGeometry(group, buffers) {
 
 function makeMarker(dest) {
   const button = document.createElement('button');
-  button.className = `globe-destination-marker ${dest.unlocked ? 'is-unlocked' : 'is-locked'}`;
+  button.className = `globe-destination-marker ${dest.unlocked ? 'is-unlocked' : 'is-locked'} ${dest.underDevelopment ? 'is-development' : ''}`;
   button.type = 'button';
   button.dataset.destination = dest.id;
   const offsets = {
-    serang: [-34, -27], cisauk: [42, -30], magelang: [-38, 30],
-    jogja: [45, 34], bali: [55, -5], bunaken: [38, -17], tokyo: [36, -10], sahara: [-43, -25]
+    serang: [-34, -27], cisauk: [42, -30], magelang: [-38, 30], jogja: [45, 34],
+    bali: [55, -5], bunaken: [38, -17], tokyo: [36, -10], sahara: [-43, -25],
+    australia: [38, -22], 'saudi-arabia': [38, -18], 'new-york': [-38, -20], brazil: [38, 26],
+    portugal: [-38, -20], argentina: [38, 22], england: [-36, -18], italy: [38, 24],
+    vancouver: [-38, -20], egypt: [38, 24], minnesota: [-38, -20], seattle: [38, 24],
+    china: [38, -20], russia: [-38, -20], antarctica: [0, -32], sumatra: [-38, -20],
+    kalimantan: [38, 24], papua: [40, -18], komodo: [-38, 26], germany: [38, -20]
+  };
+  const pinOffsets = {
+    serang: [-30, -5], cisauk: [18, -14], magelang: [-22, 20], jogja: [18, 28],
+    bali: [42, 3], bunaken: [30, -30], sumatra: [-42, -35], kalimantan: [-4, -46],
+    papua: [54, 2], komodo: [18, 44], vancouver: [-18, -10], seattle: [18, 12],
+    portugal: [-24, 12], england: [-30, -24], italy: [20, 20], germany: [30, -17]
   };
   const [dx, dy] = offsets[dest.id] || [34, -20];
+  const [pinX, pinY] = pinOffsets[dest.id] || [0, 0];
   button.dataset.labelX = String(dx);
   button.dataset.labelY = String(dy);
+  button.dataset.pinX = String(pinX);
+  button.dataset.pinY = String(pinY);
   button.style.setProperty('--label-x', `${dx}px`);
   button.style.setProperty('--label-y', `${dy}px`);
-  button.innerHTML = `<span class="globe-marker-pin">${dest.id === 'cisauk' ? '🏠' : '📍'}</span><span class="globe-marker-leader" style="width:${Math.hypot(dx, dy)}px;transform:rotate(${Math.atan2(dy, dx)}rad)"></span><span class="globe-marker-badge"><span class="globe-marker-name">${dest.shortName}</span><span class="globe-marker-lock">${dest.unlocked ? '⭐' : '🔒'}</span></span>`;
-  button.setAttribute('aria-label', `Pilih ${dest.shortName}${dest.unlocked ? '' : ', terkunci'}`);
+  const markerArt = dest.logo || dest.landmark;
+  const pinContent = markerArt
+    ? `<img src="${markerArt}" alt="" draggable="false" />`
+    : (dest.id === 'cisauk' ? '🏠' : '📍');
+  button.innerHTML = `<span class="globe-marker-tether"></span><span class="globe-marker-pin">${pinContent}</span><span class="globe-marker-leader" style="width:${Math.hypot(dx, dy)}px;transform:rotate(${Math.atan2(dy, dx)}rad)"></span><span class="globe-marker-badge"><span class="globe-marker-name">${dest.shortName}</span><span class="globe-marker-lock">${dest.underDevelopment ? '🛠️' : dest.unlocked ? '✨' : '🔒'}</span></span>`;
+  button.setAttribute('aria-label', dest.underDevelopment
+    ? `${dest.shortName}, permainan sedang dalam pengembangan`
+    : `Pilih ${dest.shortName}${dest.unlocked ? '' : ', terkunci'}`);
   return button;
 }
 
@@ -232,7 +252,8 @@ export function mountWorldGlobe(host, destinations, { onSelect, onUnlockStatus }
       dest,
       labelOffset: [Number(element.dataset.labelX), Number(element.dataset.labelY)],
       badge: element.querySelector('.globe-marker-badge'),
-      leader: element.querySelector('.globe-marker-leader')
+      leader: element.querySelector('.globe-marker-leader'),
+      tether: element.querySelector('.globe-marker-tether')
     };
   });
 
@@ -317,23 +338,31 @@ export function mountWorldGlobe(host, destinations, { onSelect, onUnlockStatus }
     camera.fov = 2 * Math.atan(Math.tan(DEFAULT_FOV * RAD / 2) / lensZoom) / RAD;
     camera.updateProjectionMatrix();
     renderer.render(scene, camera);
-    markerRows.forEach(({ element, vector, labelOffset, badge, leader }) => {
+    markerRows.forEach(({ element, vector, labelOffset, badge, leader, tether }) => {
       projected.copy(vector).multiplyScalar(worldScale).applyQuaternion(world.quaternion).project(camera);
       const visible = projected.z < 1 && vector.clone().applyQuaternion(world.quaternion).dot(camera.position) > 0;
       element.style.display = visible ? 'flex' : 'none';
       if (!visible) return;
       const markerX = (projected.x * 0.5 + 0.5) * host.clientWidth;
       const markerY = (-projected.y * 0.5 + 0.5) * host.clientHeight;
-      element.style.left = `${markerX}px`;
-      element.style.top = `${markerY}px`;
+      const pinX = Number(element.dataset.pinX) || 0;
+      const pinY = Number(element.dataset.pinY) || 0;
+      element.style.left = `${markerX + pinX}px`;
+      element.style.top = `${markerY + pinY}px`;
+      const tetherLength = Math.hypot(pinX, pinY);
+      tether.style.width = `${tetherLength}px`;
+      tether.style.transform = `rotate(${Math.atan2(-pinY, -pinX)}rad)`;
+      tether.style.opacity = tetherLength ? '1' : '0';
 
       const [preferredX, preferredY] = labelOffset;
       const halfBadgeWidth = (badge.offsetWidth || 88) / 2;
       const halfBadgeHeight = (badge.offsetHeight || 22) / 2;
-      const badgeCenterX = THREE.MathUtils.clamp(markerX + 10 + preferredX, halfBadgeWidth + 5, host.clientWidth - halfBadgeWidth - 5);
-      const badgeCenterY = THREE.MathUtils.clamp(markerY + 10 + preferredY, halfBadgeHeight + 5, host.clientHeight - halfBadgeHeight - 5);
-      const labelX = badgeCenterX - markerX - 10;
-      const labelY = badgeCenterY - markerY - 10;
+      const pinCenterX = markerX + pinX + 15;
+      const pinCenterY = markerY + pinY + 15;
+      const badgeCenterX = THREE.MathUtils.clamp(pinCenterX + preferredX, halfBadgeWidth + 5, host.clientWidth - halfBadgeWidth - 5);
+      const badgeCenterY = THREE.MathUtils.clamp(pinCenterY + preferredY, halfBadgeHeight + 5, host.clientHeight - halfBadgeHeight - 5);
+      const labelX = badgeCenterX - pinCenterX;
+      const labelY = badgeCenterY - pinCenterY;
       badge.style.left = `calc(50% + ${labelX}px)`;
       badge.style.top = `calc(50% + ${labelY}px)`;
       leader.style.width = `${Math.hypot(labelX, labelY)}px`;
@@ -349,8 +378,10 @@ export function mountWorldGlobe(host, destinations, { onSelect, onUnlockStatus }
         const isUnlocked = onUnlockStatus ? onUnlockStatus(dest.id) : dest.unlocked;
         element.classList.toggle('is-unlocked', isUnlocked);
         element.classList.toggle('is-locked', !isUnlocked);
-        element.querySelector('.globe-marker-lock').textContent = isUnlocked ? '⭐' : '🔒';
-        element.setAttribute('aria-label', `Pilih ${dest.shortName}${isUnlocked ? '' : ', terkunci'}`);
+        element.querySelector('.globe-marker-lock').textContent = dest.underDevelopment ? '🛠️' : isUnlocked ? '✨' : '🔒';
+        element.setAttribute('aria-label', dest.underDevelopment
+          ? `${dest.shortName}, permainan sedang dalam pengembangan`
+          : `Pilih ${dest.shortName}${isUnlocked ? '' : ', terkunci'}`);
       });
     },
     dispose() {

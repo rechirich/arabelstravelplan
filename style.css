@@ -5109,6 +5109,23 @@ html, body {
 @media(max-width:760px){.map-split-layout{flex-direction:column}.map-left-col{flex:0 0 55%;max-width:100%;width:100%;min-height:280px}.map-right-col{flex:1 1 auto;max-width:100%;width:100%;height:auto;min-height:0;padding:8px 12px 12px}.info-card-box{max-height:100%;padding:12px 14px;gap:8px}.map-top-bar{padding:7px 12px}.map-hint-pill{font-size:10px;padding:4px 9px}.map-badge-title h2{font-size:16px}.globe-marker-badge{font-size:10px}.globe-marker-name{max-width:66px}}
 @media(max-width:430px){.map-left-col{flex-basis:48%;min-height:235px}.globe-zoom-controls{top:9px;right:9px;gap:6px}.globe-zoom-controls button{width:36px;height:36px;border-radius:12px}.globe-marker-badge{gap:2px;padding:2px 4px;font-size:9px}.globe-marker-pin{width:16px;height:16px;font-size:10px}.globe-marker-lock{font-size:8px}}
 
+/* Destination logos keep the expanded world map readable while pins remain easy to identify. */
+.globe-destination-marker{width:30px;height:30px}
+.globe-marker-pin{width:28px;height:28px;border:2px solid #fff;border-radius:50%;background:#fffefa;box-shadow:0 2px 8px #164b4e66;overflow:hidden}
+.globe-marker-tether{position:absolute;left:50%;top:50%;height:2px;transform-origin:0 50%;background:#fff;border-bottom:1px solid #609191;pointer-events:none;z-index:0}
+.globe-marker-pin{z-index:2}
+.globe-marker-leader{z-index:1}
+.globe-marker-badge{z-index:3}
+.globe-marker-pin img{display:block;width:23px;height:23px;object-fit:contain;pointer-events:none}
+.globe-marker-badge,.globe-marker-leader{visibility:hidden;opacity:0;transition:opacity .14s ease,visibility .14s ease}
+.globe-destination-marker:hover .globe-marker-badge,.globe-destination-marker.is-selected .globe-marker-badge,
+.globe-destination-marker:hover .globe-marker-leader,.globe-destination-marker.is-selected .globe-marker-leader{visibility:visible;opacity:1}
+.globe-destination-marker.is-development .globe-marker-pin{border-color:#f7c65c}
+.face-avatar-img.has-transparent-avatar{object-fit:contain;padding:3px}
+.status-badge-development{display:flex;align-items:center;justify-content:center;gap:8px;padding:9px 13px;border:2px solid #f4c55f;border-radius:999px;background:#fff7dc;color:#805310;font-size:12px;font-weight:800;text-align:center;line-height:1.25}
+.status-badge-development>span{font-size:16px}
+@media(max-width:430px){.globe-destination-marker{width:25px;height:25px}.globe-marker-pin{width:23px;height:23px}.globe-marker-pin img{width:19px;height:19px}}
+
 /* Keep ingredient art inside compact cards, leaving clear space for its label. */
 .tokyo-food-option{box-sizing:border-box;overflow:hidden}
 .tokyo-option-art{flex:0 0 54px!important;width:min(100%,118px)!important;height:54px!important;max-height:54px!important;overflow:hidden}

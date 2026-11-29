@@ -116,7 +116,8 @@ export function renderTravelMapScene(container, { onSelectDestination, onBackHom
       name: 'Bunaken, Sulawesi Utara',
       shortName: 'Bunaken',
       title: 'Snorkeling di Taman Laut Bunaken',
-      landmark: 'public/assets/ui/landmarks/landmark-bunaken.svg',
+      landmark: 'public/assets/locations/bunaken.png',
+      logo: 'public/assets/locations/bunaken.png',
       landmarkName: 'Terumbu Karang Bunaken',
       description: 'Snorkeling selama 60 detik dan beri makan penyu serta ikan yang berenang di sekeliling Arabel. Setiap hewan memberi 1 koin.',
       cost: 0,
@@ -124,9 +125,9 @@ export function renderTravelMapScene(container, { onSelectDestination, onBackHom
       geo: { lon: 124.76, lat: 1.62 },
       vehicle: 'airplane',
       characters: [
-        { name: 'Penyu', avatar: 'public/assets/ui/avatars/marine-turtle.svg', role: 'Teman laut' },
-        { name: 'Ikan badut', avatar: 'public/assets/ui/avatars/marine-fish.svg', role: 'Teman laut' },
-        { name: 'Bintang laut', avatar: 'public/assets/ui/avatars/marine-starfish.svg', role: 'Teman laut' }
+        { name: 'Penyu', avatar: 'public/assets/bunaken/creatures/creature-02.png', role: 'Teman laut', fit: 'contain' },
+        { name: 'Ikan badut', avatar: 'public/assets/bunaken/creatures/creature-03.png', role: 'Teman laut', fit: 'contain' },
+        { name: 'Bintang laut', avatar: 'public/assets/bunaken/creatures/creature-07.png', role: 'Teman laut', fit: 'contain' }
       ]
     },
     {
@@ -134,7 +135,8 @@ export function renderTravelMapScene(container, { onSelectDestination, onBackHom
       name: 'Tokyo, Jepang',
       shortName: 'Tokyo',
       title: 'Restoran Sushi & Ramen',
-      landmark: 'public/assets/ui/landmarks/landmark-tokyo.svg',
+      landmark: 'public/assets/locations/tokyo.png',
+      logo: 'public/assets/locations/tokyo.png',
       landmarkName: 'Kota Tokyo',
       description: 'Pilih restoran sushi tradisional atau ramen tradisional, lalu susun bahan makanan yang ingin Arabel nikmati.',
       cost: 0,
@@ -142,8 +144,8 @@ export function renderTravelMapScene(container, { onSelectDestination, onBackHom
       geo: { lon: 139.69, lat: 35.68 },
       vehicle: 'airplane',
       characters: [
-        { name: 'Sushi', avatar: 'public/assets/ui/avatars/sushi-shop.svg', role: 'Restoran tradisional' },
-        { name: 'Ramen', avatar: 'public/assets/ui/avatars/ramen-shop.svg', role: 'Restoran tradisional' }
+        { name: 'Sushi', avatar: 'public/assets/tokyo/shops/sushi-shop.png', role: 'Restoran tradisional', fit: 'contain' },
+        { name: 'Ramen', avatar: 'public/assets/tokyo/shops/ramen-shop.png', role: 'Restoran tradisional', fit: 'contain' }
       ]
     },
     {
@@ -151,7 +153,8 @@ export function renderTravelMapScene(container, { onSelectDestination, onBackHom
       name: 'Gurun Sahara, Afrika',
       shortName: 'Sahara',
       title: 'Safari Hitung Hewan Afrika',
-      landmark: 'public/assets/sahara/savannah.jpg',
+      landmark: 'public/assets/locations/sahara.png',
+      logo: 'public/assets/locations/sahara.png',
       landmarkName: 'Padang Savana Afrika',
       description: 'Amati hewan-hewan Afrika di savana, hitung jumlahnya, dan jawab 10 soal untuk mengumpulkan koin.',
       cost: 0,
@@ -163,7 +166,44 @@ export function renderTravelMapScene(container, { onSelectDestination, onBackHom
         { name: 'Gajah', avatar: 'public/assets/sahara/animals/animal-02.png', role: 'Teman Afrika' },
         { name: 'Jerapah', avatar: 'public/assets/sahara/animals/animal-03.png', role: 'Teman Afrika' }
       ]
-    }
+    },
+    ...[
+      ['australia', 'Savannah Australia', 'Australia', 'Hutan dan satwa Australia', 'public/assets/locations/australia-savannah.png', 'Jelajahi savana Australia dan kenali hewan khas seperti kanguru dan koala.', 131.0, -25.3],
+      ['saudi-arabia', 'Makkah & Madinah, Arab Saudi', 'Arab Saudi', 'Makkah & Madinah', 'public/assets/locations/saudi-arabia.png', 'Kunjungi dua kota bersejarah Makkah dan Madinah bersama Arabel.', 39.8, 21.4],
+      ['new-york', 'New York, Amerika Serikat', 'New York', 'Kota New York', 'public/assets/locations/new-york.png', 'Lihat Patung Liberty dan suasana kota New York bersama Arabel.', -74.0, 40.7],
+      ['brazil', 'Rio de Janeiro, Brazil', 'Brazil', 'Rio de Janeiro', 'public/assets/locations/brazil.png', 'Lihat patung Cristo Redentor dan pemandangan indah Rio de Janeiro.', -43.2, -22.9],
+      ['portugal', 'Lisbon, Portugal', 'Portugal', 'Kota Lisbon', 'public/assets/locations/portugal.png', 'Naik trem dan menjelajahi jalan-jalan warna-warni di Lisbon.', -9.1, 38.7],
+      ['argentina', 'Buenos Aires, Argentina', 'Argentina', 'Kota Buenos Aires', 'public/assets/locations/argentina.png', 'Jelajahi Buenos Aires dan temukan obelisk serta suasana kotanya.', -58.4, -34.6],
+      ['england', 'London, Inggris', 'Inggris', 'Kota London', 'public/assets/locations/england.png', 'Lihat Big Ben dan bus merah ikonik yang berkeliling kota London.', -0.1, 51.5],
+      ['italy', 'Rome, Italia', 'Italia', 'Kota Roma', 'public/assets/locations/italy.png', 'Temukan Colosseum dan sudut-sudut bersejarah di Roma.', 12.5, 41.9],
+      ['vancouver', 'Vancouver, Canada', 'Vancouver', 'Vancouver, Canada', 'public/assets/locations/vancouver.png', 'Nikmati alam, jembatan, dan satwa laut di Vancouver.', -123.1, 49.3],
+      ['egypt', 'Cairo, Mesir', 'Mesir', 'Piramida Mesir', 'public/assets/locations/egypt.png', 'Lihat piramida dan Sphinx di Mesir bersama Arabel.', 31.2, 30.0],
+      ['minnesota', 'Minnesota, Amerika Serikat', 'Minnesota', 'Danau Minnesota', 'public/assets/locations/minnesota.png', 'Temukan hutan, danau, dan burung loon di Minnesota.', -93.3, 45.0],
+      ['seattle', 'Seattle, Amerika Serikat', 'Seattle', 'Kota Seattle', 'public/assets/locations/seattle.png', 'Lihat Space Needle dan pegunungan di sekitar Seattle.', -122.3, 47.6],
+      ['china', 'Beijing, China', 'China', 'Tembok Besar China', 'public/assets/locations/china.png', 'Jelajahi Tembok Besar dan kenali satwa China seperti panda.', 116.4, 39.9],
+      ['russia', 'Moscow, Rusia', 'Rusia', 'Moskow, Rusia', 'public/assets/locations/russia.png', 'Lihat bangunan warna-warni dan landmark terkenal di Moskow.', 37.6, 55.8],
+      ['antarctica', 'Antarktika', 'Antarktika', 'Benua Antarktika', 'public/assets/locations/antarctica.png', 'Jelajahi hamparan es Antarktika dan sapa penguin serta anjing laut.', 0.0, -82.0],
+      ['sumatra', 'Pulau Sumatera, Indonesia', 'Sumatera', 'Pulau Sumatera', 'public/assets/locations/sumatra.png', 'Kenali rumah gadang dan satwa khas Sumatera bersama Arabel.', 98.7, 3.6],
+      ['kalimantan', 'Pulau Kalimantan, Indonesia', 'Kalimantan', 'Hutan Kalimantan', 'public/assets/locations/kalimantan.png', 'Jelajahi hutan hujan Kalimantan dan cari orangutan di pepohonan.', 113.9, -0.8],
+      ['papua', 'Pulau Papua, Indonesia', 'Papua', 'Pulau Papua', 'public/assets/locations/papua.png', 'Kenali rumah pohon, burung cenderawasih, dan budaya Papua.', 138.0, -4.3],
+      ['komodo', 'Pulau Komodo, Indonesia', 'Komodo', 'Taman Nasional Komodo', 'public/assets/locations/komodo.png', 'Kunjungi Pulau Komodo dan lihat komodo di alamnya.', 119.5, -8.6],
+      ['germany', 'Berlin, Jerman', 'Jerman', 'Kota-kota di Jerman', 'public/assets/locations/germany.png', 'Jelajahi kastil, gerbang, dan desa-desa cantik di Jerman.', 13.4, 52.5]
+    ].map(([id, name, shortName, landmarkName, logo, description, lon, lat]) => ({
+      id,
+      name,
+      shortName,
+      title: name,
+      landmark: logo,
+      logo,
+      landmarkName,
+      description,
+      cost: 0,
+      coords: { x: 50, y: 50 },
+      geo: { lon, lat },
+      vehicle: 'airplane',
+      characters: [],
+      underDevelopment: true
+    }))
   ];
 
   let currentSelectedId = 'serang';
@@ -228,10 +268,10 @@ export function renderTravelMapScene(container, { onSelectDestination, onBackHom
 
     infoPanel.innerHTML = `
       <div class="info-card-box bounce-in">
-        <!-- Landmark Header -->
+        <!-- Destination logo and name -->
         <div class="info-header">
           <div class="info-landmark-thumb">
-            <img src="${dest.landmark}" alt="${dest.landmarkName}" />
+            <img src="${dest.logo || dest.landmark}" alt="Logo ${dest.landmarkName}" />
           </div>
           <div class="info-title-wrap">
             <span class="info-landmark-sub">${dest.landmarkName}</span>
@@ -241,29 +281,34 @@ export function renderTravelMapScene(container, { onSelectDestination, onBackHom
 
         <p class="info-desc">${dest.description}</p>
 
-        <!-- Akan Bertemu Section (Face Avatars) -->
-        <div class="info-section-meet">
-          <div class="section-meet-heading">
-            <span class="meet-icon">👥</span>
-            <span>Akan Bertemu:</span>
-          </div>
-
-          <div class="face-avatars-row">
-            ${dest.characters.map(char => `
-              <div class="face-avatar-item">
-                <div class="face-avatar-frame">
-                  <img src="${char.avatar}" class="face-avatar-img" alt="${char.name}" />
+        ${dest.characters?.length ? `
+          <div class="info-section-meet">
+            <div class="section-meet-heading">
+              <span class="meet-icon">👥</span>
+              <span>Akan Bertemu:</span>
+            </div>
+            <div class="face-avatars-row">
+              ${dest.characters.map(char => `
+                <div class="face-avatar-item">
+                  <div class="face-avatar-frame">
+                    <img src="${char.avatar}" class="face-avatar-img ${char.fit === 'contain' ? 'has-transparent-avatar' : ''}" alt="${char.name}" />
+                  </div>
+                  <span class="face-avatar-name">${char.name}</span>
+                  <span class="face-avatar-role">${char.role}</span>
                 </div>
-                <span class="face-avatar-name">${char.name}</span>
-                <span class="face-avatar-role">${char.role}</span>
-              </div>
-            `).join('')}
+              `).join('')}
+            </div>
           </div>
-        </div>
+        ` : ''}
 
         <!-- Status & Cost Info -->
         <div class="info-status-box">
-          ${isUnlocked ? `
+          ${dest.underDevelopment ? `
+            <div class="status-badge-development">
+              <span>🛠️</span>
+              <strong>Permainan sedang dalam pengembangan</strong>
+            </div>
+          ` : isUnlocked ? `
             <div class="status-badge-unlocked">
               <span>✨ Destinasi Sudah Terbuka!</span>
             </div>
@@ -280,7 +325,7 @@ export function renderTravelMapScene(container, { onSelectDestination, onBackHom
 
         <!-- Action Button -->
         <div class="info-action-wrap">
-          ${isUnlocked ? `
+          ${dest.underDevelopment ? '' : isUnlocked ? `
             <button class="btn btn-primary btn-large btn-berangkat" id="btn-go-destination">
               <span>${isCisauk ? '🏡 Kembali ke Rumah' : `Yuk Berangkat! ${dest.vehicle === 'airplane' ? '✈️' : '🚗'}`}</span>
             </button>
