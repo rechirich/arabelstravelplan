@@ -5245,16 +5245,16 @@ html, body {
 .kalimantan-score{display:grid;grid-template-columns:auto auto;align-items:center;gap:1px 10px;flex:0 0 auto;padding:9px 14px;border:2px solid #fff;border-radius:18px;background:#fff9e9;color:#634421;box-shadow:0 5px 14px #0b261e35;text-align:right}
 .kalimantan-score span{font-size:11px;font-weight:800}.kalimantan-score strong{font-size:17px;font-weight:900}
 .kalimantan-cage-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:clamp(8px,1.2vw,16px);flex:1 1 auto;min-height:0}
-.kalimantan-animal-card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;min-width:0;min-height:0;padding:9px 10px 8px;border:2px solid #fff;border-radius:22px;background:#fffffff0;color:#294235;box-shadow:0 9px 24px #09281f42;text-align:center;transition:background .2s,border-color .2s,transform .2s}
+.kalimantan-animal-card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;min-width:0;min-height:0;overflow:hidden;padding:9px 10px 8px;border:2px solid #fff;border-radius:22px;background:#fffffff0;color:#294235;box-shadow:0 9px 24px #09281f42;text-align:center;transition:background .2s,border-color .2s,transform .2s}
 .kalimantan-animal-card h2{width:100%;overflow:hidden;color:#294235;font-size:clamp(13px,1.25vw,17px);font-weight:900;line-height:1.25;text-overflow:ellipsis;white-space:nowrap}
-.kalimantan-cage-button{display:flex;flex:1 1 auto;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:100%;min-height:0;padding:0;border:0;background:transparent;color:#557264;cursor:pointer;touch-action:manipulation}
+.kalimantan-cage-button{display:flex;flex:1 1 0;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:100%;min-height:0;overflow:hidden;padding:0;border:0;background:transparent;color:#557264;cursor:pointer;touch-action:manipulation}
 .kalimantan-cage-button:disabled{cursor:default}
-.kalimantan-animal-art{position:relative;display:grid;place-items:center;width:100%;height:clamp(96px,20vh,220px);min-height:0;overflow:visible}
-.kalimantan-animal-art>img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 5px 5px #1d352524)}
+.kalimantan-animal-art{position:relative;display:grid;flex:0 0 clamp(100px,20vh,190px);place-items:center;width:100%;height:clamp(100px,20vh,190px);max-height:100%;min-height:0;overflow:hidden}
+.kalimantan-animal-art>img{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 5px 5px #1d352524)}
 .kalimantan-tap-count{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:25px;color:#476553;font-size:12px;font-weight:900}
 .kalimantan-animal-status{min-height:18px;color:#8b651d;font-size:12px;font-weight:900}
 .kalimantan-animal-card.is-rescued{border-color:#72d99d;background:#f0fff3}
-.kalimantan-animal-card.is-rescued .kalimantan-animal-art{height:clamp(100px,21vh,232px)}
+.kalimantan-animal-card.is-rescued .kalimantan-animal-art{flex-basis:clamp(100px,20vh,190px);height:clamp(100px,20vh,190px)}
 .kalimantan-animal-card.is-rescued .kalimantan-animal-status{color:#14804d}
 .kalimantan-freed-sticker{position:absolute;right:2%;bottom:2%;padding:5px 9px;border:2px solid #fff;border-radius:999px;background:#20aa69;color:#fff;box-shadow:0 3px 9px #123c2e50;font-size:12px;font-weight:900;rotate:-5deg}
 .kalimantan-animal-art.is-shaking{animation:kalimantan-cage-rattle .38s ease-in-out}
@@ -5280,8 +5280,8 @@ html, body {
   .kalimantan-game-screen{padding:74px 10px 10px;gap:7px}.kalimantan-game-heading{gap:8px}.kalimantan-game-heading p{max-width:360px;font-size:12px}
   .kalimantan-score{gap:0 6px;padding:7px 9px}.kalimantan-score span{font-size:10px}.kalimantan-score strong{font-size:15px}
   .kalimantan-cage-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:7px}
-  .kalimantan-animal-card{padding:6px;border-radius:16px}.kalimantan-animal-card h2{font-size:13px}.kalimantan-animal-art{height:clamp(72px,15vh,135px)}
-  .kalimantan-animal-card.is-rescued .kalimantan-animal-art{height:clamp(76px,16vh,145px)}.kalimantan-tap-count,.kalimantan-animal-status{font-size:10px;min-height:16px}.kalimantan-game-tip{font-size:11px;padding:6px 9px}
+  .kalimantan-animal-card{padding:6px;border-radius:16px}.kalimantan-animal-card h2{font-size:13px}.kalimantan-animal-art{flex-basis:clamp(72px,15vh,135px);height:clamp(72px,15vh,135px)}
+  .kalimantan-animal-card.is-rescued .kalimantan-animal-art{flex-basis:clamp(76px,16vh,145px);height:clamp(76px,16vh,145px)}.kalimantan-tap-count,.kalimantan-animal-status{font-size:10px;min-height:16px}.kalimantan-game-tip{font-size:11px;padding:6px 9px}
   .kalimantan-result{padding:14px}.kalimantan-result-card{grid-template-columns:minmax(140px,.7fr) minmax(0,1fr);gap:12px;padding:15px;border-radius:24px}.kalimantan-capture-art{height:min(46vh,420px)}
 }
 @media(max-width:500px){
@@ -5295,7 +5295,7 @@ html, body {
   .kalimantan-game-heading p{max-width:205px;font-size:10px;line-height:1.25}.kalimantan-game-heading .kalimantan-eyebrow{font-size:9px}
   .kalimantan-score{max-width:142px;padding:5px 6px;border-radius:13px}.kalimantan-score span{font-size:8px}.kalimantan-score strong{font-size:12px}
   .kalimantan-cage-grid{gap:5px}.kalimantan-animal-card{padding:4px;border-width:1px;border-radius:12px}.kalimantan-animal-card h2{font-size:11px}
-  .kalimantan-animal-art{height:clamp(62px,12vh,100px)}.kalimantan-animal-card.is-rescued .kalimantan-animal-art{height:clamp(66px,13vh,108px)}
+  .kalimantan-animal-art{flex-basis:clamp(62px,12vh,100px);height:clamp(62px,12vh,100px)}.kalimantan-animal-card.is-rescued .kalimantan-animal-art{flex-basis:clamp(66px,13vh,108px);height:clamp(66px,13vh,108px)}
   .kalimantan-tap-count{font-size:9px;min-height:14px}.kalimantan-animal-status{font-size:9px;min-height:13px}
   .kalimantan-freed-sticker{right:0;bottom:0;padding:3px 5px;font-size:9px}.kalimantan-game-tip{font-size:9px;padding:5px 6px}
   .kalimantan-result{padding:8px}.kalimantan-result-card{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:8px;max-height:calc(100vh - 16px);padding:12px;border-width:2px;border-radius:18px}
@@ -5306,7 +5306,7 @@ html, body {
 @media(max-width:760px) and (orientation:landscape){
   .kalimantan-game-screen{padding-top:62px;gap:5px}.kalimantan-game-heading h1{font-size:20px}.kalimantan-game-heading p{font-size:10px}
   .kalimantan-cage-grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:5px}
-  .kalimantan-animal-art{height:clamp(42px,15vh,105px)}.kalimantan-animal-card.is-rescued .kalimantan-animal-art{height:clamp(46px,16vh,112px)}
+  .kalimantan-animal-art{flex-basis:clamp(42px,15vh,105px);height:clamp(42px,15vh,105px)}.kalimantan-animal-card.is-rescued .kalimantan-animal-art{flex-basis:clamp(46px,16vh,112px);height:clamp(46px,16vh,112px)}
   .kalimantan-animal-card{padding:4px;border-radius:12px}.kalimantan-tap-count,.kalimantan-animal-status{font-size:9px;min-height:13px}
 }
 @media(prefers-reduced-motion:reduce){.kalimantan-animal-art.is-shaking{animation:none!important}}
