@@ -259,7 +259,7 @@ export const CONFIG = {
       geo: { lon, lat },
       vehicle: 'airplane',
       themeColor: '#38BDF8',
-      underDevelopment: id !== 'kalimantan' && id !== 'sumatra'
+      underDevelopment: id !== 'kalimantan' && id !== 'sumatra' && id !== 'papua'
     }))
   ],
 

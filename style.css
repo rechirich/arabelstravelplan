@@ -5397,3 +5397,83 @@ html, body {
   .sumatra-target-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr))}
 }
 @media(prefers-reduced-motion:reduce){.sumatra-greeting-card,.sumatra-greeting-card>img,.sumatra-success-phrase,.sumatra-object,.sumatra-target{transition:none!important}.sumatra-result-art img,.sumatra-target.is-matched,.sumatra-target.is-wrong,.sumatra-object.is-wrong{animation:none!important}}
+
+/* Papua dance game: three equal-height rows with transparent character poses. */
+.scene-papua{isolation:isolate;color:#fff}
+.papua-backdrop,.papua-shade{position:absolute;inset:0;pointer-events:none}
+.papua-backdrop{z-index:0;background:url('public/assets/papua/raja-ampat.jpg') center 56%/cover no-repeat}
+.papua-shade{z-index:1;background:linear-gradient(180deg,#102b286e 0%,#102b281b 45%,#102b2848 100%)}
+.papua-game{position:absolute;z-index:2;inset:0;overflow:hidden}
+.papua-heading{position:absolute;z-index:3;top:clamp(70px,8vh,86px);left:clamp(12px,2vw,30px);right:clamp(12px,2vw,30px);display:flex;align-items:center;justify-content:space-between;gap:18px;pointer-events:none;text-shadow:0 2px 10px #0d2e2b85}
+.papua-heading-copy{min-width:0}
+.papua-eyebrow{display:inline-block;color:#fff0b6;font-size:11px;font-weight:900;letter-spacing:.06em;text-transform:uppercase}
+.papua-heading h1{margin:3px 0 2px;font-size:clamp(20px,2.4vw,32px);line-height:1.08;font-weight:900}
+.papua-heading p{margin:0;color:#f5fff7;font-size:clamp(11px,1.1vw,14px);font-weight:700}
+.papua-progress{display:grid;grid-template-columns:auto auto;align-items:center;gap:1px 9px;flex:0 0 auto;padding:8px 12px;border:2px solid #fff;border-radius:17px;background:#fff8e7ed;color:#604327;box-shadow:0 5px 15px #08272138;text-align:right;text-shadow:none}
+.papua-progress span{font-size:10px;font-weight:800}.papua-progress strong{font-size:15px;font-weight:900}
+.papua-song-list{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(3,minmax(0,1fr));gap:clamp(6px,1vh,11px);padding:clamp(146px,16vh,162px) clamp(12px,2vw,30px) clamp(9px,1.3vh,14px)}
+.papua-song-card{appearance:none;position:relative;display:grid;grid-template-columns:clamp(120px,16vw,218px) minmax(0,1fr) clamp(42px,5vw,62px);align-items:center;gap:clamp(8px,1.5vw,22px);min-width:0;min-height:0;overflow:hidden;padding:clamp(5px,.8vh,11px) clamp(10px,2vw,28px);border:2px solid #ffffffd9;border-radius:clamp(18px,2vw,28px);background:linear-gradient(108deg,#fbfff2e8,#ffffffe0 54%,#e8faf0dc);color:#254439;box-shadow:0 9px 24px #092d2b48;cursor:pointer;text-align:left;touch-action:manipulation;transition:transform .17s,border-color .17s,background .17s,box-shadow .17s}
+.papua-song-card:hover{transform:translateY(-2px);box-shadow:0 13px 27px #092d2b56}
+.papua-song-card.is-playing{border-color:#ffe17b;background:linear-gradient(108deg,#fff9dfef,#f5fff7ef 56%,#d9ffebed);box-shadow:0 0 0 3px #fff2b263,0 12px 28px #092d2b61}
+.papua-song-card.is-complete{border-color:#a7f4c5}
+.papua-song-art{position:relative;display:flex;align-self:stretch;align-items:flex-end;justify-content:center;min-width:0;min-height:0;width:100%;overflow:visible}
+.papua-dancer{display:block;width:auto;height:100%;max-width:100%;max-height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 7px 5px #163b2e40);transform-origin:center bottom}
+.papua-song-card.is-dancing .papua-dancer{animation:papua-dance-step .48s ease-in-out infinite alternate}
+.papua-dance-sparkle{position:absolute;right:12%;top:20%;color:#f1b329;font-size:25px;opacity:0;transform:scale(.5);transition:opacity .2s,transform .2s}
+.papua-song-card.is-dancing .papua-dance-sparkle{opacity:1;transform:scale(1);animation:papua-sparkle .9s ease-in-out infinite alternate}
+.papua-song-copy{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}
+.papua-song-copy>small{max-width:100%;overflow:hidden;color:#16815a;font-size:clamp(9px,.85vw,11px);font-weight:900;letter-spacing:.04em;text-overflow:ellipsis;text-transform:uppercase;white-space:nowrap}
+.papua-song-copy>strong{color:#234638;font-size:clamp(22px,2.7vw,36px);font-weight:900;line-height:1.08}
+.papua-song-copy>span{color:#536f60;font-size:clamp(11px,1vw,14px);font-weight:700;line-height:1.35}
+.papua-song-copy>.papua-song-status{margin-top:3px;color:#95600e;font-size:clamp(10px,.9vw,12px);font-style:normal;font-weight:900;line-height:1.25}
+.papua-song-card.is-playing .papua-song-status{color:#087c59}
+.papua-song-card.is-complete:not(.is-playing) .papua-song-status{color:#16815a}
+.papua-song-action{display:grid;place-items:center;width:clamp(38px,4vw,54px);aspect-ratio:1;border:2px solid #d0e7d8;border-radius:50%;background:#fffdf2;color:#167c58;box-shadow:0 4px 0 #d3e9d9;font-size:17px}
+.papua-done-icon{display:none;font-size:21px;font-weight:900}
+.papua-song-card.is-complete .papua-done-icon{display:block}
+.papua-song-card.is-complete .papua-play-icon{display:none}
+.papua-song-card:focus-visible,.papua-replay:focus-visible{outline:4px solid #ffe46c;outline-offset:3px}
+.papua-result{position:absolute;z-index:20;inset:0;display:grid;place-items:center;overflow-y:auto;padding:clamp(12px,3vw,28px);background:#09251fbd;backdrop-filter:blur(5px)}
+.papua-result-card{display:grid;grid-template-columns:minmax(190px,.8fr) minmax(280px,1.2fr);align-items:center;gap:clamp(14px,3vw,38px);width:min(920px,100%);max-height:calc(100dvh - 36px);padding:clamp(16px,3vw,34px);border:2px solid #fff;border-radius:30px;background:linear-gradient(130deg,#fffdf0f5,#e8f6dff2);color:#234638;box-shadow:0 24px 70px #061e19a8}
+.papua-result-art{display:grid;place-items:center;min-width:0;height:min(68vh,600px)}
+.papua-result-art img{display:block;width:auto;height:100%;max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 14px 10px #26433045);animation:papua-result-bounce .8s ease-out both}
+.papua-result-copy{min-width:0}
+.papua-result-copy .papua-eyebrow{padding:6px 10px;border-radius:999px;background:#15835d;color:#fff}
+.papua-result-copy h2{margin:12px 0 7px;color:#254737;font-size:clamp(27px,3.5vw,43px);line-height:1.08}
+.papua-result-copy>p{margin:0;color:#557062;font-size:15px;font-weight:700}
+.papua-reward{display:flex;align-items:center;gap:9px;margin:22px 0 5px;color:#80540f}
+.papua-reward>span{font-size:25px}.papua-reward strong{font-size:27px}.papua-reward small{color:#627466;font-size:12px;font-weight:800}
+.papua-result-copy>.papua-total{margin:5px 0 18px;color:#516a5a;font-size:14px}.papua-total strong{color:#14815b;font-size:20px}
+.papua-replay{min-height:48px;padding:10px 19px;border-color:#087451;background:#11a875;box-shadow:0 5px 0 #087250;color:#fff;font-size:16px}
+@keyframes papua-dance-step{from{transform:translateY(1px) rotate(-3deg) scale(.99)}to{transform:translateY(-5px) rotate(3deg) scale(1.015)}}
+@keyframes papua-sparkle{from{transform:scale(.75) rotate(-12deg)}to{transform:scale(1.18) rotate(15deg)}}
+@keyframes papua-result-bounce{0%{transform:translateY(22px) scale(.92)}65%{transform:translateY(-7px) scale(1.02)}100%{transform:translateY(0) scale(1)}}
+@media(max-width:760px){
+  .papua-heading{top:64px;left:9px;right:9px;gap:8px}
+  .papua-eyebrow{font-size:9px}.papua-heading h1{font-size:clamp(17px,4vw,25px)}.papua-heading p{max-width:370px;font-size:10px;line-height:1.25}
+  .papua-progress{gap:0 5px;padding:5px 7px;border-width:1px;border-radius:12px}.papua-progress span{font-size:8px}.papua-progress strong{font-size:12px}
+  .papua-song-list{gap:5px;padding:clamp(116px,17vh,140px) 7px 7px}
+  .papua-song-card{grid-template-columns:clamp(84px,21vw,142px) minmax(0,1fr) 34px;gap:7px;padding:3px 8px;border-width:1px;border-radius:15px}
+  .papua-song-copy{gap:3px}.papua-song-copy>small{font-size:8px}.papua-song-copy>strong{font-size:clamp(17px,4vw,24px)}.papua-song-copy>span{font-size:9px}.papua-song-copy>.papua-song-status{font-size:9px}
+  .papua-song-action{width:31px;border-width:1px;font-size:13px}.papua-done-icon{font-size:17px}.papua-dance-sparkle{font-size:18px}
+  .papua-result{padding:8px}.papua-result-card{grid-template-columns:minmax(105px,.65fr) minmax(0,1.35fr);gap:8px;padding:12px;border-radius:22px}
+  .papua-result-art{height:min(50vh,410px)}.papua-result-copy h2{margin:8px 0 5px;font-size:clamp(21px,5vw,30px)}.papua-result-copy>p{font-size:12px}
+  .papua-reward{flex-wrap:wrap;gap:5px;margin:14px 0 3px}.papua-reward>span{font-size:18px}.papua-reward strong{font-size:21px}.papua-reward small{font-size:10px}
+  .papua-result-copy>.papua-total{margin:4px 0 10px;font-size:11px}.papua-total strong{font-size:16px}.papua-replay{min-height:39px;padding:7px 12px;font-size:13px}
+}
+@media(max-width:440px){
+  .papua-heading{align-items:flex-start}.papua-heading p{max-width:235px}
+  .papua-song-list{padding-top:122px}
+  .papua-song-card{grid-template-columns:clamp(76px,23vw,100px) minmax(0,1fr) 30px;gap:5px;padding:2px 6px}
+  .papua-song-copy>small{font-size:7px}.papua-song-copy>strong{font-size:17px}.papua-song-copy>span{font-size:8px}.papua-song-copy>.papua-song-status{font-size:8px}
+  .papua-song-action{width:27px}
+  .papua-result-card{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:5px;padding:9px}
+  .papua-result-copy .papua-eyebrow{font-size:8px}.papua-result-copy h2{font-size:20px}.papua-result-art{height:min(43vh,310px)}
+}
+@media(orientation:landscape) and (max-height:560px){
+  .papua-heading{top:56px}.papua-heading h1{font-size:20px}.papua-heading p{font-size:10px}
+  .papua-song-list{padding-top:108px;gap:5px}
+  .papua-song-card{padding-top:2px;padding-bottom:2px}
+  .papua-result-art{height:min(68vh,270px)}
+}
+@media(prefers-reduced-motion:reduce){.papua-song-card,.papua-replay{transition:none!important}.papua-song-card.is-dancing .papua-dancer,.papua-song-card.is-dancing .papua-dance-sparkle,.papua-result-art img{animation:none!important}}
