@@ -5477,3 +5477,25 @@ html, body {
   .papua-result-art{height:min(68vh,270px)}
 }
 @media(prefers-reduced-motion:reduce){.papua-song-card,.papua-replay{transition:none!important}.papua-song-card.is-dancing .papua-dancer,.papua-song-card.is-dancing .papua-dance-sparkle,.papua-result-art img{animation:none!important}}
+
+/* Papua: three unobstructed, full-height dancers across the Raja Ampat scene. */
+.papua-song-list{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(0,1fr);gap:clamp(4px,1.5vw,24px);padding:clamp(150px,18vh,190px) clamp(12px,2.5vw,42px) clamp(8px,1.5vh,18px)}
+.papua-song-card{display:flex;align-items:flex-end;justify-content:center;min-width:0;min-height:0;overflow:visible;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;color:inherit;cursor:pointer;text-align:center}
+.papua-song-card::before{content:"";position:absolute;z-index:0;right:8%;bottom:5%;left:8%;height:54%;border-radius:50%;background:radial-gradient(ellipse,#ffeaa655 0%,#d4ffe52b 44%,transparent 72%);filter:blur(8px);opacity:0;transform:scale(.78);transition:opacity .25s,transform .25s}
+.papua-song-card:hover{transform:translateY(-3px);box-shadow:none}
+.papua-song-card.is-playing{border:0;background:transparent;box-shadow:none}
+.papua-song-card.is-playing::before{opacity:1;transform:scale(1)}
+.papua-song-card.is-complete{border:0}
+.papua-song-card.is-complete:not(.is-playing) .papua-dancer{filter:drop-shadow(0 8px 7px #163b2e52) drop-shadow(0 0 13px #b5f7ce8c)}
+.papua-dancer{position:relative;z-index:1;width:auto;height:100%;max-width:100%;max-height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 8px 7px #163b2e52);transform-origin:center bottom;transition:filter .2s}
+.papua-song-card.is-playing .papua-dancer{filter:drop-shadow(0 8px 7px #163b2e52) drop-shadow(0 0 16px #fff0a8c9)}
+.papua-song-card:focus-visible{outline:3px solid #ffe46c;outline-offset:-8px;border-radius:20px}
+@media(max-width:760px){
+  .papua-song-list{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(0,1fr);gap:2px;padding:clamp(116px,17vh,140px) 5px 6px}
+  .papua-song-card{display:flex;align-items:flex-end;justify-content:center;padding:0;border:0;border-radius:0}
+}
+@media(max-width:440px){
+  .papua-song-list{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(0,1fr);padding-top:122px}
+}
+@media(orientation:landscape) and (max-height:560px){.papua-song-list{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(0,1fr);padding-top:108px;gap:5px}}
+@media(prefers-reduced-motion:reduce){.papua-song-card::before,.papua-dancer{transition:none!important}}

@@ -17,18 +17,21 @@ const LOCATION_MUSIC = {
   papua: { bpm: 98, root: 60, scale: [0, 2, 4, 5, 7, 9, 11], voice: 'bamboo', melody: [[0, 1], [4, 1], [5, 1], [4, 1], [2, 1], [0, 1], [2, 1], [4, 1], [5, 2], [4, 1], [2, 1], [0, 2]], bass: [0, 4, 2, 4] }
 };
 
-// Short instrumental excerpts mapped from familiar numeric-score phrases.
+// Instrumental dance phrases mapped from familiar numeric-score phrases.
 const PAPUA_SONGS = {
   apuse: {
     bpm: 94,
+    loops: 3,
     notes: [[5,.75],[1,.75],[3,.5],[2,.5],[3,.5],[2,.5],[1,1],[5,.75],[1,.75],[3,.5],[3,.5],[2,.5],[3,.5],[4,.75],[2,.75],[5,.75],[7,.5],[2,.75],[4,.5],[5,.5],[4,.5],[3,.5],[2,.5],[3,.5],[2,.5],[1,1]]
   },
   sajojo: {
     bpm: 110,
+    loops: 2,
     notes: [[5,.75],[1,.5],[1,1],[3,.5],[5,.5],[5,1],[6,.5],[6,.5],[6,.5],[6,.5],[6,.5],[6,.5],[6,.5],[6,.5],[5,.5],[6,.5],[6,.5],[6,.5],[6,.5],[5,.5],[5,.5],[3,.5],[2,.5],[2,.5],[2,.5],[1,.5],[1,1]]
   },
   yamko: {
     bpm: 108,
+    loops: 2,
     notes: [[1,1],[5,.5],[5,.5],[6,.5],[3,.5],[5,.5],[6,1],[5,.5],[5,.5],[6,.5],[2,1],[3,1],[1,1],[5,.5],[5,.5],[5,.5],[6,.5],[5,.5],[6,.5],[5,.5],[6,.5],[1,.5],[2,.5],[3,1],[2,.5],[3,.5],[2,.5],[3,.5],[1,1.5]]
   }
 };
@@ -208,16 +211,18 @@ class SoundManager {
 
     this.papuaSongId = songId;
     this.papuaSongCallback = typeof onComplete === 'function' ? onComplete : null;
-    song.notes.forEach(([degree, beats]) => {
-      const duration = beat * beats;
-      if (degree > 0) {
-        const midi = 60 + scale[degree - 1];
-        const frequency = 440 * (2 ** ((midi - 69) / 12));
-        this.playPapuaTone(frequency, time, duration * 0.84, 0.34);
-      }
-      time += duration;
-      totalBeats += beats;
-    });
+    for (let loop = 0; loop < song.loops; loop += 1) {
+      song.notes.forEach(([degree, beats]) => {
+        const duration = beat * beats;
+        if (degree > 0) {
+          const midi = 60 + scale[degree - 1] + (loop === 1 ? 12 : 0);
+          const frequency = 440 * (2 ** ((midi - 69) / 12));
+          this.playPapuaTone(frequency, time, duration * 0.84, 0.34);
+        }
+        time += duration;
+        totalBeats += beats;
+      });
+    }
 
     for (let beatIndex = 0; beatIndex < Math.ceil(totalBeats); beatIndex += 1) {
       const strength = beatIndex % 4 === 0 ? 0.48 : beatIndex % 2 === 0 ? 0.27 : 0.13;

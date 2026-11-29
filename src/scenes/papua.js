@@ -3,9 +3,9 @@ import { sound } from '../audio.js';
 import { createConfettiBurst } from '../components/celebration.js';
 
 const songs = [
-  { id: 'apuse', name: 'Apuse', region: 'Nyanyian Papua', cue: 'Melodi lembut, mari menari bersama.' },
-  { id: 'sajojo', name: 'Sajojo', region: 'Lagu dan tari Papua', cue: 'Ikuti irama ceria dengan langkah ringan.' },
-  { id: 'yamko', name: 'Yamko Rambe Yamko', region: 'Lagu yang dikenal luas sebagai lagu Papua', cue: 'Dengarkan iramanya dan ikut bergerak.' }
+  { id: 'apuse', name: 'Apuse' },
+  { id: 'sajojo', name: 'Sajojo' },
+  { id: 'yamko', name: 'Yamko Rambe Yamko' }
 ];
 
 const asset = file => `public/assets/papua/${file}`;
@@ -32,19 +32,9 @@ export function renderPapuaScene(container) {
       </header>
 
       <div class="papua-song-list" id="papua-song-list" role="group" aria-label="Pilih satu lagu untuk menari">
-        ${songs.map((song, index) => `
-          <button class="papua-song-card" type="button" data-song="${song.id}" aria-pressed="false">
-            <span class="papua-song-art" aria-hidden="true">
-              <img class="papua-dancer" src="${poseAsset(song.id, 1)}" alt="" draggable="false" />
-              <span class="papua-dance-sparkle">✦</span>
-            </span>
-            <span class="papua-song-copy">
-              <small>${String(index + 1).padStart(2, '0')} · ${song.region}</small>
-              <strong>${song.name}</strong>
-              <span>${song.cue}</span>
-              <em class="papua-song-status" aria-live="polite">Ketuk untuk mulai menari</em>
-            </span>
-            <span class="papua-song-action" aria-hidden="true"><span class="papua-play-icon">▶</span><span class="papua-done-icon">✓</span></span>
+        ${songs.map(song => `
+          <button class="papua-song-card" type="button" data-song="${song.id}" aria-label="Menari mengikuti lagu ${song.name}" aria-pressed="false">
+            <img class="papua-dancer" src="${poseAsset(song.id, 1)}" alt="" draggable="false" />
           </button>
         `).join('')}
       </div>
@@ -83,11 +73,6 @@ export function renderPapuaScene(container) {
     count.textContent = `${completedSongs.size} / ${songs.length}`;
   }
 
-  function setStatus(song, text) {
-    const status = getCard(song.id)?.querySelector('.papua-song-status');
-    if (status) status.textContent = text;
-  }
-
   function stopDance(stopSound = true) {
     const previousSongId = activeSongId;
     activeSongId = null;
@@ -108,11 +93,9 @@ export function renderPapuaScene(container) {
 
   function completeSong(songId) {
     completedSongs.add(songId);
-    const song = songs.find(item => item.id === songId);
     const card = getCard(songId);
     card?.classList.add('is-complete');
     card?.setAttribute('aria-pressed', 'false');
-    setStatus(song, 'Lagu selesai! Ketuk lagi jika ingin mendengar ulang. ✓');
     updateProgress();
     if (completedSongs.size === songs.length) finishGame();
   }
@@ -132,7 +115,6 @@ export function renderPapuaScene(container) {
     if (activeSongId === song.id) {
       stopDance();
       if (sound.isEnabled()) sound.startBGM('papua');
-      setStatus(song, completedSongs.has(song.id) ? 'Lagu sudah selesai. Ketuk untuk mendengar ulang. ✓' : 'Dijeda. Ketuk untuk mulai lagi.');
       return;
     }
 
@@ -140,14 +122,9 @@ export function renderPapuaScene(container) {
     const card = getCard(song.id);
     const dancer = card.querySelector('.papua-dancer');
     let pose = 1;
-    const playingStatus = completedSongs.has(song.id)
-      ? 'Diputar ulang. Lagu ini sudah selesai. ↺'
-      : 'Sedang diputar. Ikuti gerakan Arabel! ♪';
-
     activeSongId = song.id;
     card.classList.add('is-dancing', 'is-playing');
     card.setAttribute('aria-pressed', 'true');
-    setStatus(song, playingStatus);
     poseTimer = window.setInterval(() => {
       pose = (pose % 3) + 1;
       dancer.src = poseAsset(song.id, pose);
@@ -157,12 +134,10 @@ export function renderPapuaScene(container) {
       if (activeSongId !== song.id) return;
       stopDance(false);
       if (didFinish) completeSong(song.id);
-      else setStatus(song, completedSongs.has(song.id) ? 'Lagu sudah selesai. Ketuk untuk mendengar ulang. ✓' : 'Suara berhenti. Ketuk untuk mulai lagi.');
     });
 
     if (!started) {
       stopDance(false);
-      setStatus(song, 'Aktifkan suara untuk mendengarkan lagu dan menari.');
     }
   }
 
@@ -175,7 +150,6 @@ export function renderPapuaScene(container) {
       card.classList.remove('is-complete', 'is-playing', 'is-dancing');
       card.setAttribute('aria-pressed', 'false');
       card.querySelector('.papua-dancer').src = poseAsset(card.dataset.song, 1);
-      card.querySelector('.papua-song-status').textContent = 'Ketuk untuk mulai menari';
     });
     result.classList.add('hidden');
     updateProgress();
