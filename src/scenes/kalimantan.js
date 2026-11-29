@@ -62,8 +62,7 @@ export function renderKalimantanScene(container) {
           <span>🪙 Koin didapat</span><strong id="kalimantan-earned-count">0</strong>
         </div>
       </header>
-      <div class="kalimantan-cage-grid" id="kalimantan-cage-grid" role="group" aria-label="Pilih kurungan hewan"></div>
-      <p class="kalimantan-game-tip" id="kalimantan-game-tip" aria-live="polite">Ayo bantu teman-teman hewan kembali ke rumah mereka! 🌳</p>
+      <div class="kalimantan-cage-grid" id="kalimantan-cage-grid" role="group" aria-label="Pilih gambar kurungan hewan"></div>
     </main>
 
     <section class="kalimantan-result hidden" id="kalimantan-result" role="dialog" aria-modal="true" aria-labelledby="kalimantan-result-title">
@@ -88,7 +87,6 @@ export function renderKalimantanScene(container) {
   const game = scene.querySelector('#kalimantan-game');
   const result = scene.querySelector('#kalimantan-result');
   const grid = scene.querySelector('#kalimantan-cage-grid');
-  const tip = scene.querySelector('#kalimantan-game-tip');
   let villainLine = 0;
   let rescued = 0;
   let earned = 0;
@@ -113,52 +111,38 @@ export function renderKalimantanScene(container) {
     grid.innerHTML = '';
     animals.forEach(animal => {
       let taps = 0;
-      const card = document.createElement('article');
+      const card = document.createElement('button');
       card.className = 'kalimantan-animal-card';
+      card.type = 'button';
       card.dataset.animal = animal.id;
-      card.innerHTML = `
-        <h2>${animal.emoji} ${animal.name}</h2>
-        <button class="kalimantan-cage-button" type="button" aria-label="Kurungan ${animal.name}, ketuk 5 kali untuk membukanya">
-          <span class="kalimantan-animal-art"><img src="${asset(animal.cage)}" alt="${animal.name} di dalam kurungan" /></span>
-          <span class="kalimantan-tap-count">Ketuk <strong>0</strong> / 5</span>
-        </button>
-        <span class="kalimantan-animal-status" aria-live="polite">Ayo bantu!</span>
-      `;
-      const button = card.querySelector('.kalimantan-cage-button');
-      const art = card.querySelector('.kalimantan-animal-art');
-      const count = card.querySelector('.kalimantan-tap-count strong');
-      const status = card.querySelector('.kalimantan-animal-status');
+      card.setAttribute('aria-label', `Kurungan ${animal.name}, ketuk lima kali untuk membebaskannya`);
+      card.innerHTML = `<img src="${asset(animal.cage)}" alt="" draggable="false" />`;
+      const image = card.querySelector('img');
 
-      button.addEventListener('click', () => {
+      card.addEventListener('click', () => {
         if (finished || card.classList.contains('is-rescued')) return;
         taps += 1;
         sound.playPop();
-        count.textContent = String(taps);
-        art.classList.remove('is-shaking');
-        void art.offsetWidth;
-        art.classList.add('is-shaking');
-        window.setTimeout(() => art.classList.remove('is-shaking'), 430);
+        card.classList.remove('is-shaking');
+        void card.offsetWidth;
+        card.classList.add('is-shaking');
+        window.setTimeout(() => card.classList.remove('is-shaking'), 430);
 
         if (taps < 5) {
-          status.textContent = taps === 4 ? 'Satu ketukan lagi! ✨' : 'Tok! Kurungannya bergoyang!';
-          tip.textContent = `${animal.name}: ${5 - taps} ketukan lagi!`;
-          button.setAttribute('aria-label', `Kurungan ${animal.name}, sudah ${taps} dari 5 ketukan`);
+          card.setAttribute('aria-label', `Kurungan ${animal.name}, sudah ${taps} dari lima ketukan`);
           return;
         }
 
         card.classList.add('is-rescued');
-        button.disabled = true;
-        button.setAttribute('aria-label', `${animal.name} sudah bebas dan bersama Arabel`);
-        art.classList.remove('is-shaking');
-        art.innerHTML = `<img src="${asset(animal.saved)}" alt="Arabel bersama ${animal.name} yang sudah diselamatkan" /><span class="kalimantan-freed-sticker">Bebas! 🌿</span>`;
-        card.querySelector('.kalimantan-tap-count').textContent = 'Kembali ke habitat!';
-        status.textContent = '+10 koin! 🪙';
+        card.disabled = true;
+        card.setAttribute('aria-label', `${animal.name} sudah bebas dan bersama Arabel`);
+        image.src = asset(animal.saved);
+        image.alt = '';
         rescued += 1;
         earned += 10;
         gameState.addCoins(10);
         scene.querySelector('#kalimantan-rescued-count').textContent = `${rescued} / ${animals.length}`;
         scene.querySelector('#kalimantan-earned-count').textContent = String(earned);
-        tip.textContent = `Hore! ${animal.name} sudah bebas. Terima kasih sudah menolong!`;
         sound.playVictory();
 
         if (rescued === animals.length) {
@@ -184,7 +168,6 @@ export function renderKalimantanScene(container) {
     finished = false;
     scene.querySelector('#kalimantan-rescued-count').textContent = `0 / ${animals.length}`;
     scene.querySelector('#kalimantan-earned-count').textContent = '0';
-    tip.textContent = 'Ayo bantu teman-teman hewan kembali ke rumah mereka! 🌳';
     buildCages();
   });
 }
