@@ -47,10 +47,6 @@ export function renderSaharaScene(container) {
           <div><h1>Safari Hitung Hewan</h1><p>Hitung hewan yang terlihat di padang savana!</p></div>
         </div>
         <div class="sahara-animal-layer" id="sahara-animal-layer" aria-live="polite" aria-label="Gambar hewan Afrika"></div>
-        <div class="sahara-helper">
-          <img src="public/assets/characters/arabel/arabel.png" alt="Arabel" />
-          <p id="sahara-helper-text">Ayo hitung bersama! Lihat baik-baik, ada berapa hewan? 🐾</p>
-        </div>
       </section>
 
       <aside class="sahara-answer-panel">
@@ -59,6 +55,7 @@ export function renderSaharaScene(container) {
         <p>Pilih satu angka yang benar.</p>
         <div class="sahara-choices" id="sahara-choices" role="group" aria-label="Pilihan jumlah hewan"></div>
         <div class="sahara-answer-note">Jawaban benar mendapat 1 koin ✨</div>
+        <p class="sahara-feedback" id="sahara-feedback" aria-live="polite"></p>
       </aside>
     </main>
 
@@ -83,7 +80,7 @@ export function renderSaharaScene(container) {
   const questionNumberEl = sceneEl.querySelector('#sahara-question-number');
   const scoreEl = sceneEl.querySelector('#sahara-score');
   const animalLayer = sceneEl.querySelector('#sahara-animal-layer');
-  const helperText = sceneEl.querySelector('#sahara-helper-text');
+  const feedbackEl = sceneEl.querySelector('#sahara-feedback');
   const choicesEl = sceneEl.querySelector('#sahara-choices');
   const resultEl = sceneEl.querySelector('#sahara-result');
   let roundIndex = 0;
@@ -125,7 +122,8 @@ export function renderSaharaScene(container) {
     currentAnswer = count;
     roundEl.textContent = String(roundIndex + 1);
     questionNumberEl.textContent = String(roundIndex + 1);
-    helperText.textContent = 'Ayo hitung bersama! Lihat baik-baik, ada berapa hewan? 🐾';
+    feedbackEl.textContent = '';
+    feedbackEl.className = 'sahara-feedback';
     animalLayer.innerHTML = '';
     animalLayer.dataset.count = String(count);
     const herd = Array.from({ length: count }, () => nextAnimal());
@@ -152,7 +150,8 @@ export function renderSaharaScene(container) {
     allChoices.forEach(choice => { choice.disabled = true; });
     if (chosenNumber === currentAnswer) {
       tappedChoice.classList.add('is-correct');
-      helperText.textContent = `Benar! Ada ${currentAnswer} hewan. Kamu dapat 1 koin! 🌟`;
+      feedbackEl.textContent = `Benar! Ada ${currentAnswer} hewan. Kamu dapat 1 koin! 🌟`;
+      feedbackEl.classList.add('is-correct');
       correctAnswers += 1;
       gameState.addCoins(1);
       scoreEl.textContent = String(correctAnswers);
@@ -162,7 +161,8 @@ export function renderSaharaScene(container) {
     } else {
       tappedChoice.classList.add('is-wrong');
       allChoices.find(choice => Number(choice.textContent) === currentAnswer)?.classList.add('is-correct');
-      helperText.textContent = `Hampir benar! Di gambar ada ${currentAnswer} hewan. Coba soal berikutnya! 💛`;
+      feedbackEl.textContent = `Hampir benar! Di gambar ada ${currentAnswer} hewan. Coba soal berikutnya! 💛`;
+      feedbackEl.classList.add('is-wrong');
       sound.playPop();
     }
 
