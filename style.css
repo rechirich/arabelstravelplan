@@ -5121,3 +5121,39 @@ html, body {
 .tokyo-plate-wrap.is-ready{background:transparent!important;box-shadow:none!important;overflow:visible}
 .tokyo-plate-wrap.is-ready .tokyo-finished-meal{inset:0}
 @media(max-width:700px){.tokyo-ingredients-grid-art .tokyo-food-option{min-height:92px!important}.tokyo-ingredients-grid-art .tokyo-option-art{flex-basis:48px!important;height:48px!important;max-height:48px!important}}
+
+/* Bunaken free-swimming feeding game */
+.scene-bunaken{position:absolute;inset:0;overflow:hidden;padding:0;color:#fff;background:#08749a}
+.scene-bunaken .bunaken-backdrop{position:absolute;inset:0;background:linear-gradient(180deg,#063b4b33,#03485a1c 42%,#073d5747),url('public/assets/bunaken/bunaken-sea.jpg') center 54%/cover no-repeat;transform:scale(1.025)}
+.scene-bunaken::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#0a43573b,transparent 26%,transparent 68%,#062f4670);z-index:0}
+.bunaken-hud{position:absolute;z-index:4;top:14px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;pointer-events:none}
+.bunaken-location-pill,.bunaken-timer-pill,.bunaken-progress-pill{display:flex;align-items:center;gap:9px;padding:10px 15px;border:1px solid #ffffffc7;border-radius:999px;background:#f8ffffe8;color:#195065;box-shadow:0 5px 18px #063d4d4a;font-weight:900;backdrop-filter:blur(7px)}
+.bunaken-location-pill{white-space:nowrap}.bunaken-timer-pill{font-size:14px}.bunaken-timer-pill strong{font-size:21px;color:#e96c4b}.bunaken-progress-pill{gap:8px}.bunaken-progress-pill strong{font-size:19px;color:#118468}
+.bunaken-playfield{position:absolute;z-index:2;inset:72px 8px 10px;overflow:hidden;touch-action:manipulation;isolation:isolate}
+.bunaken-actor{position:absolute;display:block;padding:0;border:0;background:transparent;color:#173e50;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 7px 6px #073c4f45);animation:bunaken-gentle-float 3.2s ease-in-out infinite;will-change:left,top}
+.bunaken-actor img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none;transition:transform .18s ease}
+.bunaken-actor:hover:not(:disabled){filter:drop-shadow(0 9px 7px #073c4f5c) brightness(1.06)}
+.bunaken-actor:focus-visible{outline:3px solid #fff2a6;outline-offset:3px;border-radius:22px}
+.bunaken-arabel-actor{z-index:3;animation-duration:3.8s}
+.bunaken-character-name{position:absolute;left:50%;bottom:-2px;transform:translate(-50%,100%);padding:3px 10px;border-radius:99px;background:#fffefaed;color:#294e61;font-size:12px;font-weight:900;white-space:nowrap;box-shadow:0 2px 8px #123d4d35}
+.bunaken-creature{z-index:2}.bunaken-creature.is-fed{z-index:1;animation:none;filter:drop-shadow(0 4px 4px #073c4f30) saturate(.86)}
+.bunaken-feed-treat,.bunaken-fed-mark{position:absolute;right:1%;top:0;display:grid;place-items:center;width:27px;height:27px;border:1px solid #ffffffd9;border-radius:50%;background:#fffdf2ed;font-size:16px;box-shadow:0 3px 9px #073c4f35;pointer-events:none}
+.bunaken-fed-mark{display:none;background:#e0ffec;font-size:15px}.bunaken-fed-mark.is-visible{display:grid}
+.bunaken-reaction{position:absolute;left:50%;top:-5px;z-index:5;display:none;max-width:150px;padding:7px 12px;transform:translate(-50%,-100%);border:2px solid #fff;border-radius:16px;background:#fffdf3;color:#14566d;font-size:14px;font-weight:1000;line-height:1;white-space:nowrap;box-shadow:0 5px 16px #063f5150;animation:bunaken-reaction-pop .25s ease-out}
+.bunaken-actor.is-reacting .bunaken-reaction{display:block}.bunaken-arabel-actor .bunaken-reaction{top:7px;max-width:190px;background:#fff5d9;color:#6e4c22}
+.bunaken-intro,.bunaken-finish{position:absolute;z-index:10;inset:0;display:grid;place-items:center;padding:20px;background:#073d5790;backdrop-filter:blur(5px)}
+.bunaken-intro-card{display:grid;grid-template-columns:minmax(155px,.75fr) minmax(260px,1.2fr);align-items:center;gap:18px;width:min(690px,calc(100vw - 36px));padding:22px 26px;border:2px solid #fff;border-radius:30px;background:linear-gradient(145deg,#fffffff5,#edfffff2);color:#284f60;box-shadow:0 22px 65px #06384d70}
+.bunaken-intro-card>img{width:100%;max-height:260px;object-fit:contain;filter:drop-shadow(0 9px 10px #17455a40)}
+.bunaken-intro-copy h2{margin:8px 0;color:#146486;font-size:clamp(24px,4vw,36px)}.bunaken-intro-copy p{margin:0 0 18px;color:#4d6770;font-size:17px;line-height:1.5}.bunaken-intro-copy .btn{min-height:54px}
+.bunaken-countdown{position:absolute;z-index:11;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:#073d5777;color:white;text-shadow:0 4px 18px #063d4d;pointer-events:none}
+.bunaken-countdown span{font-size:clamp(100px,22vw,190px);font-weight:1000;line-height:.9;animation:bunaken-count-pop .8s ease-in-out both}.bunaken-countdown b{font-size:clamp(18px,3vw,26px)}
+.bunaken-finish-card{width:min(540px,calc(100vw - 36px));padding:26px 28px;border:2px solid #fff;background:linear-gradient(145deg,#fffffff7,#efffffed);color:#31525c}
+.bunaken-finish-card h2{margin:5px 0 8px;color:#126b83;font-size:clamp(23px,4vw,32px)}.bunaken-finish-card>p{margin:0 auto 12px;max-width:430px;color:#546c73;line-height:1.45}
+.bunaken-finish-art{font-size:42px}.bunaken-coin-reward{display:grid;grid-template-columns:auto auto;align-items:center;justify-content:center;column-gap:9px;margin:14px auto 7px;color:#986114}.bunaken-coin-reward span{grid-row:span 2;font-size:38px}.bunaken-coin-reward strong{font-size:28px}.bunaken-coin-reward small{grid-column:2;color:#89795f;font-weight:800}.bunaken-finish-card .bunaken-total-coins{margin:10px 0 18px;font-weight:900}.bunaken-total-coins strong{color:#12815f;font-size:19px}.bunaken-finish-actions{justify-content:center}.bunaken-finish-actions .btn{min-width:205px}
+@keyframes bunaken-gentle-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes bunaken-reaction-pop{from{opacity:0;scale:.7}to{opacity:1;scale:1}}
+@keyframes bunaken-count-pop{0%{transform:scale(.6);opacity:0}25%{transform:scale(1.08);opacity:1}70%,100%{transform:scale(1);opacity:1}}
+@media(max-width:680px){.bunaken-hud{top:8px;left:8px;right:8px;gap:6px}.bunaken-location-pill,.bunaken-timer-pill,.bunaken-progress-pill{gap:5px;padding:8px 10px;font-size:11px}.bunaken-timer-pill strong,.bunaken-progress-pill strong{font-size:16px}.bunaken-playfield{inset:58px 2px 6px}.bunaken-intro-card{grid-template-columns:110px 1fr;gap:10px;padding:16px}.bunaken-intro-card>img{max-height:180px}.bunaken-intro-copy p{font-size:14px;margin-bottom:12px}.bunaken-intro-copy h2{font-size:24px}.bunaken-actor{filter:drop-shadow(0 5px 5px #073c4f45)}.bunaken-character-name{font-size:10px}.bunaken-feed-treat,.bunaken-fed-mark{width:22px;height:22px;font-size:13px}.bunaken-finish-card{padding:20px 16px}.bunaken-finish-actions{flex-direction:column}.bunaken-finish-actions .btn{width:100%}}
+@media(max-width:520px){.bunaken-hud{flex-wrap:wrap;justify-content:space-between}.bunaken-playfield{inset:92px 2px 6px}}
+@media(max-width:390px){.bunaken-hud{flex-wrap:wrap;justify-content:center}.bunaken-playfield{inset:88px 2px 6px}.bunaken-location-pill{position:absolute;top:0;left:0}.bunaken-timer-pill{position:absolute;top:0;right:0}.bunaken-progress-pill{position:absolute;top:42px;right:0}.bunaken-intro-card{grid-template-columns:1fr;text-align:center;max-height:calc(100dvh - 36px);overflow:auto}.bunaken-intro-card>img{height:110px}.bunaken-intro-copy .location-badge{display:none}.bunaken-intro-copy p{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.bunaken-actor,.bunaken-reaction,.bunaken-countdown span{animation:none!important;transition:none!important}}
