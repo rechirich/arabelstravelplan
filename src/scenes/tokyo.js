@@ -82,7 +82,6 @@ export function renderTokyoScene(container) {
   let restaurant = null;
   let selectedExtras = new Set();
   let ramenOrder = null;
-  let activeRamenDrag = null;
 
   container.innerHTML = '';
   container.appendChild(sceneEl);
@@ -175,8 +174,8 @@ export function renderTokyoScene(container) {
           <div class="tokyo-ramen-progress" aria-label="Tahap meracik ramen">
             ${['noodles', 'toppings', 'protein', 'scallion', 'broth'].map((step, index) => `<span class="${index === stepIndex ? 'is-current' : ''} ${index < stepIndex ? 'is-done' : ''}" aria-hidden="true"></span>`).join('')}
           </div>
-          <div class="tokyo-ramen-dropzone ${dish.isEmpty ? 'is-empty' : ''}" id="tokyo-ramen-dropzone" role="img" aria-label="Mangkuk ramen, jatuhkan pilihan bahan di sini">
-            <div class="tokyo-ramen-dish ${dish.isEmpty ? 'is-empty' : 'is-filled'} ${activeRamenDrag ? 'is-dragging' : ''}">
+          <div class="tokyo-ramen-dropzone" id="tokyo-ramen-dropzone" role="img" aria-label="Mangkuk ramen">
+            <div class="tokyo-ramen-dish ${dish.isEmpty ? 'is-empty' : 'is-filled'}">
               ${bowlMarkup}
             </div>
           </div>
@@ -197,7 +196,6 @@ export function renderTokyoScene(container) {
 
     sceneEl.querySelector('#tokyo-ramen-back').addEventListener('click', () => {
       sound.playPop();
-      cancelRamenDrag();
       renderRestaurantChoice();
     });
     sceneEl.querySelector('#tokyo-ramen-next')?.addEventListener('click', () => {
@@ -216,15 +214,8 @@ export function renderTokyoScene(container) {
       renderRamenBuilder();
     });
     sceneEl.querySelectorAll('.tokyo-ramen-choice:not(:disabled)').forEach(button => {
-      button.addEventListener('pointerdown', event => startRamenDrag(event, button));
-      button.addEventListener('click', event => {
-        if (event.detail !== 0) return;
-        placeRamenItem(button.dataset.ramenGroup, button.dataset.ramenItem);
-      });
+      button.addEventListener('click', () => placeRamenItem(button.dataset.ramenGroup, button.dataset.ramenItem));
     });
-    const dropzone = sceneEl.querySelector('#tokyo-ramen-dropzone');
-    dropzone.addEventListener('pointerenter', () => dropzone.classList.add('is-hovering'));
-    dropzone.addEventListener('pointerleave', () => dropzone.classList.remove('is-hovering'));
   }
 
   function getRamenDish(order, noodle, protein, broth) {
@@ -240,11 +231,11 @@ export function renderTokyoScene(container) {
   function getRamenChoices(order) {
     if (order.step === 'noodles') return ramenOptions.noodles.map(item => ({ ...item, group: 'noodles', atlas: ramenSheets.noodleChoices, selected: order.noodles === item.id }));
     if (order.step === 'toppings') return [
-      { id: 'egg', name: 'Telur setengah matang', group: 'toppings', image: ramenSheets.egg, selected: order.egg, locked: order.egg },
-      { id: 'nori', name: 'Nori', group: 'toppings', image: ramenSheets.nori, selected: order.nori, locked: !order.egg || order.nori }
+      { id: 'egg', name: 'Telur setengah matang', group: 'toppings', image: ramenSheets.egg, selected: order.egg },
+      { id: 'nori', name: 'Nori', group: 'toppings', image: ramenSheets.nori, selected: order.nori, locked: !order.egg }
     ];
     if (order.step === 'protein') return ramenOptions.proteins.map(item => ({ ...item, group: 'protein', atlas: ramenSheets.proteinChoices, selected: order.protein === item.id }));
-    if (order.step === 'scallion') return [{ id: 'scallion', name: 'Daun bawang', group: 'scallion', image: ramenSheets.scallion, selected: order.scallion, locked: order.scallion }];
+    if (order.step === 'scallion') return [{ id: 'scallion', name: 'Daun bawang', group: 'scallion', image: ramenSheets.scallion, selected: order.scallion }];
     return ramenOptions.broths.map(item => ({ ...item, group: 'broth', atlas: ramenSheets.brothChoices, selected: order.broth === item.id }));
   }
 
@@ -252,67 +243,16 @@ export function renderTokyoScene(container) {
     const order = ramenOrder;
     if (!order) return;
     if (group === 'noodles' && order.step === 'noodles') order.noodles = id;
-    else if (group === 'toppings' && order.step === 'toppings' && id === 'egg' && !order.egg) order.egg = true;
-    else if (group === 'toppings' && order.step === 'toppings' && id === 'nori' && order.egg && !order.nori) order.nori = true;
-    else if (group === 'protein' && order.step === 'protein' && !order.protein) order.protein = id;
-    else if (group === 'scallion' && order.step === 'scallion' && !order.scallion) order.scallion = true;
-    else if (group === 'broth' && order.step === 'broth' && !order.broth) order.broth = id;
+    else if (group === 'toppings' && order.step === 'toppings' && id === 'egg') {
+      order.egg = !order.egg;
+      if (!order.egg) order.nori = false;
+    } else if (group === 'toppings' && order.step === 'toppings' && id === 'nori' && order.egg) order.nori = !order.nori;
+    else if (group === 'protein' && order.step === 'protein') order.protein = id;
+    else if (group === 'scallion' && order.step === 'scallion') order.scallion = !order.scallion;
+    else if (group === 'broth' && order.step === 'broth') order.broth = id;
     else return;
     sound.playPop();
     renderRamenBuilder();
-  }
-
-  function startRamenDrag(event, button) {
-    if (event.button !== 0 || activeRamenDrag) return;
-    event.preventDefault();
-    const group = button.dataset.ramenGroup;
-    const id = button.dataset.ramenItem;
-    const art = button.querySelector('.tokyo-ramen-atlas, img');
-    const ghost = document.createElement('div');
-    ghost.className = `tokyo-ramen-drag-ghost ${art.classList.contains('tokyo-ramen-atlas') ? 'is-atlas' : ''}`;
-    if (art.classList.contains('tokyo-ramen-atlas')) {
-      ghost.style.setProperty('--atlas-image', getComputedStyle(art).getPropertyValue('--atlas-image'));
-      ghost.style.setProperty('--atlas-position', getComputedStyle(art).getPropertyValue('--atlas-position'));
-    } else {
-      ghost.style.backgroundImage = `url("${art.src}")`;
-    }
-    document.body.appendChild(ghost);
-    activeRamenDrag = { group, id, ghost, pointerId: event.pointerId };
-    moveRamenGhost(event);
-    document.addEventListener('pointermove', moveRamenGhost, { passive: false });
-    document.addEventListener('pointerup', finishRamenDrag, { once: true });
-    document.addEventListener('pointercancel', cancelRamenDrag, { once: true });
-  }
-
-  function moveRamenGhost(event) {
-    if (!activeRamenDrag || (event.pointerId && event.pointerId !== activeRamenDrag.pointerId)) return;
-    event.preventDefault();
-    activeRamenDrag.ghost.style.left = `${event.clientX}px`;
-    activeRamenDrag.ghost.style.top = `${event.clientY}px`;
-    const overDropzone = document.elementFromPoint(event.clientX, event.clientY)?.closest('#tokyo-ramen-dropzone');
-    sceneEl.querySelector('#tokyo-ramen-dropzone')?.classList.toggle('is-hovering', !!overDropzone);
-  }
-
-  function finishRamenDrag(event) {
-    if (!activeRamenDrag) return;
-    const target = document.elementFromPoint(event.clientX, event.clientY)?.closest('#tokyo-ramen-dropzone');
-    const { group, id } = activeRamenDrag;
-    cleanupRamenDrag();
-    if (target) placeRamenItem(group, id);
-  }
-
-  function cleanupRamenDrag() {
-    if (!activeRamenDrag) return;
-    activeRamenDrag.ghost.remove();
-    activeRamenDrag = null;
-    document.removeEventListener('pointermove', moveRamenGhost);
-    document.removeEventListener('pointerup', finishRamenDrag);
-    document.removeEventListener('pointercancel', cancelRamenDrag);
-    sceneEl.querySelector('#tokyo-ramen-dropzone')?.classList.remove('is-hovering');
-  }
-
-  function cancelRamenDrag() {
-    cleanupRamenDrag();
   }
 
   function buildRamenReceipt(order, noodle, protein, broth) {
@@ -393,8 +333,8 @@ export function renderTokyoScene(container) {
               <div class="tokyo-section-title"><span>2</span><div><h3>Pilih 2 bahan tambahan</h3><p>${selectedExtras.size}/2 sudah dipilih · ketuk lagi untuk batal</p></div></div>
               <div class="tokyo-ingredients-grid tokyo-ingredients-grid-art">
                 ${shop.extras.map(item => `
-                  <button class="tokyo-ingredient tokyo-food-option ${selectedExtras.has(item.id) ? 'is-selected' : ''}" data-ingredient="${item.id}" aria-pressed="${selectedExtras.has(item.id)}" ${!selectedExtras.has(item.id) && selectedExtras.size >= 2 ? 'disabled' : ''}>
-                    <span class="tokyo-option-art"><img src="${item.image}" alt="" /></span><span class="ingredient-name">${item.name}</span><i>${selectedExtras.has(item.id) ? '✓ Dipilih' : '＋ Pilih'}</i>
+                  <button class="tokyo-ingredient tokyo-food-option tokyo-sushi-ingredient-option ${selectedExtras.has(item.id) ? 'is-selected' : ''}" data-ingredient="${item.id}" aria-label="${item.name}" aria-pressed="${selectedExtras.has(item.id)}" ${!selectedExtras.has(item.id) && selectedExtras.size >= 2 ? 'disabled' : ''}>
+                    <span class="tokyo-option-art"><img src="${item.image}" alt="" /></span><span class="tokyo-sushi-image-check" aria-hidden="true">${selectedExtras.has(item.id) ? '✓' : ''}</span>
                   </button>`).join('')}
               </div>
             </div>
