@@ -149,6 +149,13 @@ export function renderTokyoScene(container) {
       || (order.step === 'toppings' && order.egg && order.nori)
       || (order.step === 'protein' && order.protein)
       || (order.step === 'scallion' && order.scallion);
+    const stepCaption = {
+      noodles: 'Pilih Jenis Mie',
+      toppings: 'Tambahkan Telur dan Nori',
+      protein: 'Pilih Protein Kesukaanmu',
+      scallion: 'Tambah Potongan Daun Bawang',
+      broth: 'Pilih Kuah Kesukaanmu'
+    }[order.step];
     const stepIndex = ['noodles', 'toppings', 'protein', 'scallion', 'broth'].indexOf(order.step);
     const bowlMarkup = dish.isEmpty
       ? `<img src="${ramenSheets.empty}" alt="Mangkuk ramen kosong" draggable="false" />`
@@ -185,6 +192,10 @@ export function renderTokyoScene(container) {
           </div>
         </section>
         <aside class="tokyo-ramen-picker ${choices.length === 1 ? 'has-one-choice' : ''}" aria-label="Pilihan bahan ramen">
+          <header class="tokyo-ramen-picker-heading">
+            <h1>Racik Ramen Kesukaanmu</h1>
+            <h2>${stepCaption}</h2>
+          </header>
           <div class="tokyo-ramen-choice-grid count-${choices.length}">${choicesMarkup}</div>
         </aside>
       </main>
@@ -297,7 +308,7 @@ export function renderTokyoScene(container) {
   function renderSushiBuilder() {
     const shop = menu.sushi;
     const ready = selectedExtras.size === 2;
-    const pickedItems = [shop.base, ...shop.extras.filter(item => selectedExtras.has(item.id))];
+    const pickedItems = shop.extras.filter(item => selectedExtras.has(item.id));
     const finishedImage = ready ? `${ASSET}/finished/sushi/sushi-${sushiResultImage(selectedExtras)}.png` : null;
 
     sceneEl.innerHTML = `
@@ -307,9 +318,10 @@ export function renderTokyoScene(container) {
           <div>
             <span class="location-badge">📍 Tokyo · ${shop.name}</span>
             <h2>Racik sushi Arabel</h2>
-            <p>Nasi putih wajib, lalu pilih tepat 2 bahan tambahan.</p>
           </div>
-          <button class="btn btn-secondary tokyo-back-shops" id="tokyo-back-shops">← Pilih toko</button>
+          <button class="tokyo-back-shops-icon" id="tokyo-back-shops" type="button" aria-label="Kembali ke pilihan toko">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m0 0 7 7m-7-7 7-7" /></svg>
+          </button>
         </header>
         <div class="tokyo-builder-layout tokyo-builder-layout-art">
           <section class="tokyo-meal-preview tokyo-meal-preview-art" aria-live="polite">
@@ -321,16 +333,13 @@ export function renderTokyoScene(container) {
                 </div>
               `}
             </div>
-            <div class="tokyo-preview-copy" id="tokyo-preview-copy">
-              ${ready ? `<strong>Siap disajikan!</strong><span>${pickedItems.map(item => item.name).join(' + ')}</span>` : `<strong>${selectedExtras.size}/2 bahan tambahan</strong><span>Nasi putih selalu menjadi dasar sushi.</span>`}
-            </div>
+            ${ready ? `<div class="tokyo-preview-copy" id="tokyo-preview-copy"><strong>Siap disajikan!</strong><span>${pickedItems.map(item => item.name).join(' + ')}</span></div>` : ''}
             ${ready ? `<button class="btn btn-primary btn-large tokyo-order-button" id="tokyo-order">Pesan & bayar ${shop.price} koin ✨</button>` : '<div class="tokyo-order-placeholder">Lengkapi pilihan untuk melihat tombol pesan</div>'}
             <div class="tokyo-balance">Koin Arabel: <strong>${gameState.getCoins()}</strong> 🪙</div>
           </section>
           <section class="tokyo-ingredient-panel tokyo-ingredient-panel-art">
-            <div class="tokyo-choice-group"><div class="tokyo-section-title"><span>1</span><div><h3>Dasar sushi</h3><p>Nasi putih selalu dipakai</p></div></div><div class="tokyo-rice-required"><img src="${shop.base.image}" alt="Nasi putih" /><span>Nasi putih <b>Wajib</b></span><span class="rice-check">✓</span></div></div>
             <div class="tokyo-choice-group">
-              <div class="tokyo-section-title"><span>2</span><div><h3>Pilih 2 bahan tambahan</h3><p>${selectedExtras.size}/2 sudah dipilih · ketuk lagi untuk batal</p></div></div>
+              <div class="tokyo-section-title"><div><h3>Pilih 2 Bahan</h3></div></div>
               <div class="tokyo-ingredients-grid tokyo-ingredients-grid-art">
                 ${shop.extras.map(item => `
                   <button class="tokyo-ingredient tokyo-food-option tokyo-sushi-ingredient-option ${selectedExtras.has(item.id) ? 'is-selected' : ''}" data-ingredient="${item.id}" aria-label="${item.name}" aria-pressed="${selectedExtras.has(item.id)}" ${!selectedExtras.has(item.id) && selectedExtras.size >= 2 ? 'disabled' : ''}>
